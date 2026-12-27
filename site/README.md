@@ -1,6 +1,6 @@
 # Markflow site
 
-A standalone bilingual React site. Examples use local Markdown and synthetic data. No backend, API key, registry release of Markflow or deployment is required.
+[Markflow](https://hbx12.github.io/Markflow/) is a bilingual React site with [English and Arabic guides](https://hbx12.github.io/Markflow/#docs/start). Examples use local Markdown and synthetic data. No backend, API key, registry release of Markflow or deployment is required.
 
 ## Local development
 
@@ -44,7 +44,7 @@ npm run build
 npm run preview
 ```
 
-Only the contents of `site/dist/` belong in a future static artifact. Relative assets and hash routes such as `./#docs/start` work under a project directory with a trailing slash. No hostname, credentials, routing rewrite or GitHub configuration is embedded. Review the generated files, dependency notices and intended access before any future publication. The [Pages workflow](../.github/workflows/pages.yml) skips private repositories. Follow the [launch checklist](../docs/maintainers.md#github-pages) before enabling Pages.
+Only the contents of `site/dist/` belong in the Pages artifact. Relative assets and hash routes such as `./#docs/start` work under a project directory with a trailing slash. Canonical and social metadata point to the public Pages URL. Runtime assets remain relative. Review the generated files, dependency notices and intended access before any future publication. The [Pages workflow](../.github/workflows/pages.yml) skips private repositories. Follow the [launch checklist](../docs/maintainers.md#github-pages) when updating Pages.
 
 After building, run `python3 check.py` from this folder with the [pinned Playwright browser](../CONTRIBUTING.md#test-your-change). The check serves the generated files at a temporary local `/project/` URL. It exercises controls, reduced motion, layout and links in both languages and **overwrites the clipboard** during the documentation check. It does not execute copied code.
 

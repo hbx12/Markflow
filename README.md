@@ -4,6 +4,8 @@
 
 <p align="center">
   <a href="README.ar.md" lang="ar" dir="rtl">العربية</a> ·
+  <a href="https://hbx12.github.io/Markflow/">Website</a> ·
+  <a href="https://hbx12.github.io/Markflow/#docs/start">Docs</a> ·
   <a href="reference/index.md">API reference</a> ·
   <a href="#stream-your-first-reply">Quickstart</a> ·
   <a href="reference/chat.md">Build a chat</a> ·
@@ -53,7 +55,7 @@ The chat app changes the accent, corners and background for the second turn. Mar
 
 ## Website and playground
 
-The bilingual guides, editable playground, 14 experiments and side-by-side Streamdown comparison are planned for GitHub Pages at `https://hbx12.github.io/Markflow/`. The live address has not been verified yet. Browse the [guides and examples](reference/index.md) here in the meantime.
+Explore the [Markflow website](https://hbx12.github.io/Markflow/) in English or Arabic. Read the [getting started guide](https://hbx12.github.io/Markflow/#docs/start), paste Markdown into the [playground](https://hbx12.github.io/Markflow/#play), or try [14 interactive experiments](https://hbx12.github.io/Markflow/#experiments). The [side-by-side comparison](https://hbx12.github.io/Markflow/#compare) sends identical chunks to Markflow and Streamdown.
 
 ## Stream your first reply
 

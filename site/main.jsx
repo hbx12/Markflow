@@ -81,7 +81,7 @@ function App() {
         {page==='home' && <Showcase t={t} theme={theme}/>}
       </>}
     </main>
-    <footer className="wrap"><span dir="ltr">Markflow / {t('Local preview','معاينة محلية')}</span><bdi dir="ltr" className="signature">HABEB BADER | حبيب بدر</bdi><a href="#docs/safety">{t('Security','الأمان')}</a></footer>
+    <footer className="wrap"><a href="#docs/start">{t('Getting started','دليل البدء')}</a><bdi dir="ltr" className="signature">HABEB BADER | حبيب بدر</bdi><a href="#docs/safety">{t('Security','الأمان')}</a></footer>
   </>
 }
 createRoot(document.querySelector('#root')).render(<App/>)
