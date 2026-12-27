@@ -29,6 +29,8 @@ After building, run `python3 check.py --experiments` with Python Playwright and 
 
 ## Playground
 
+For a mixed Arabic and English reply, open `./#play/rtl` and press Play. Select the opening paragraph while the table streams in. This preset has a separate in-memory draft and leaves the interface language unchanged.
+
 Open `./#play` or follow the home page Playground link. Paste synthetic Markdown. Editing ends playback and previews the full draft. Play starts a new generation. Pause keeps the active document, Cancel retains the received source, and Replay starts over. The visible editor requests one chunk of up to nine code points every 35, 115 or 350 ms. Background tabs and offscreen panels suspend the timer. Reduced motion starts with a static preview and allows manual playback.
 
 The editor keeps its draft in app memory across hash navigation. Reload to clear it. The 4,096 UTF-16 unit preview limit is a site choice to bound repeated parsing. Longer drafts remain editable. Avoid secrets and remember that copying writes to the system clipboard.
