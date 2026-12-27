@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="reference/index.md">API reference</a> ·
-  <a href="#run-the-playground">Local playground</a> ·
+  <a href="#stream-your-first-reply">Quickstart</a> ·
   <a href="reference/chat.md">Build a chat</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="SECURITY.md">Security</a> ·
@@ -43,30 +43,13 @@ This recording comes from a standalone React app installed from the three local 
 
 The host switches layouts and supplies both palettes. Markflow renders the Markdown, copy buttons and diagram. The host draws the bars from the two Data rows. The combined hit ratio is (72 + 18) / (80 + 20) = **0.90**.
 
-## Run the playground
+## Website and playground
 
-Use **Node.js 24 and npm 11** from the checkout root. These commands work in Bash and PowerShell. npm needs third-party dependencies from the registry or a populated cache.
-
-```sh
-cd site
-npm ci
-npm run dev
-```
-
-Open the local URL printed by Vite. Append a route below or use the navigation. Stop Vite with Ctrl+C. Repeat `npm ci` in `site` after changing a package because the site installs local copies.
-
-| Route | Try it |
-| --- | --- |
-| `#play` | Paste Markdown, slow down the stream, cancel midway and replay. |
-| `#experiments` | Pick from 14 experiments. Start with `#experiments/code` and copy an open fence. |
-| `#experiments/diagram` | Switch to Arabic and step through the request below. Change a node or try invalid input. |
-| `#experiments/report` | Filter sales rows, sort them and inspect a zero denominator. |
-| `#compare` | Replay the same chunks through Markflow and Streamdown. Compare rendering behavior without inferring speed. |
-| `#docs/start` | Copy a complete example in English or Arabic. |
+The bilingual guides, editable playground, 14 experiments and side-by-side Streamdown comparison are planned for GitHub Pages at `https://hbx12.github.io/Markflow/`. The site has not launched yet. Browse the [guides and examples](reference/index.md) here in the meantime.
 
 ## Stream your first reply
 
-From a second terminal at the **checkout root**, pack Core into a fresh folder. Choose a new folder name if `reply-demo` already exists next to the checkout. Use one checkout for all related packages.
+Use **Node.js 24 and npm 11** in Bash or PowerShell. npm needs third-party dependencies from the registry or a populated cache. From the **checkout root**, pack Core into a fresh folder. Choose a new folder name if `reply-demo` already exists next to the checkout. Use one checkout for all related packages.
 
 ```sh
 mkdir ../reply-demo
@@ -135,7 +118,7 @@ Follow the [Vanilla JavaScript and TypeScript guide](reference/vanilla.md) to le
 
 Follow the [test setup](CONTRIBUTING.md#test-your-change) in a trusted checkout. Run `python3 scripts/check.py --packages` for unit and archive checks or `python3 scripts/check.py` for the full browser and consumer journey. The full run replaces the browser clipboard.
 
-The [reference index](reference/index.md) includes expanded samples and declarations for developers and agents. [context7.json](context7.json) selects the local reference for potential indexing. See the [site guide](site/README.md) to regenerate it. Run `node site/docs/reference.mjs --check` after installing the site.
+The [reference index](reference/index.md) includes expanded samples and declarations for developers and agents. [context7.json](context7.json) selects the local reference for potential indexing.
 
 [Contributor checks](.github/workflows/checks.yml) skip private repositories. When public and enabled, the workflow checks pull requests, pushes to main and manual runs. The [maintainer checklist](docs/maintainers.md) covers separate release decisions.
 

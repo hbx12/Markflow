@@ -44,7 +44,7 @@ npm run build
 npm run preview
 ```
 
-Only the contents of `site/dist/` belong in a future static artifact. Relative assets and hash routes such as `./#docs/start` work under a project directory with a trailing slash. No hostname, credentials, routing rewrite or GitHub configuration is embedded. Review the generated files, dependency notices and intended access before any future publication. This checkout does not enable Pages or deployment workflows.
+Only the contents of `site/dist/` belong in a future static artifact. Relative assets and hash routes such as `./#docs/start` work under a project directory with a trailing slash. No hostname, credentials, routing rewrite or GitHub configuration is embedded. Review the generated files, dependency notices and intended access before any future publication. The [Pages workflow](../.github/workflows/pages.yml) skips private repositories. Follow the [launch checklist](../docs/maintainers.md#github-pages) before enabling Pages.
 
 After building, run `python3 check.py` from this folder with the [pinned Playwright browser](../CONTRIBUTING.md#test-your-change). The check serves the generated files at a temporary local `/project/` URL. It exercises controls, reduced motion, layout and links in both languages and **overwrites the clipboard** during the documentation check. It does not execute copied code.
 
