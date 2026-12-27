@@ -1,6 +1,6 @@
 # Renderer & Headless
 
-Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
 
 Choose the layer you want to own. The same document can be rendered with default styles or with your own components.
 

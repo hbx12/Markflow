@@ -1,6 +1,6 @@
 # Markdown & RTL
 
-Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
 
 The default entry uses GFM. Try headings, lists, quotes, emphasis, inline and fenced code, links, strikethrough, task lists and tables. Task checkboxes are read-only.
 

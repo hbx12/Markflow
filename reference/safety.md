@@ -1,6 +1,6 @@
 # Security
 
-Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
 
 Treat generated text, URLs, tool output and restored data as untrusted until validated for their intended use. Parsing does not confer authorization.
 

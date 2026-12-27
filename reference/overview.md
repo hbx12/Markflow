@@ -1,12 +1,12 @@
 # Overview
 
-Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
 
 Markflow turns Markdown into a document you can inspect, update and render. Start with one complete reply, then replace the string with events as they arrive.
 
 ## Choose a path
 
-Start with a local checkout. Version `0.0.0` is unpublished. Choose one setup below. Use the editor (local site `#play`) for free-form input or experiments (local site `#experiments`) for guided controls.
+Start with a local checkout. Version `0.1.0` is unpublished. Choose one setup below. Use the editor (local site `#play`) for free-form input or experiments (local site `#experiments`) for guided controls.
 
 - [Start with React](start.md) for the optional UI.
 
@@ -26,7 +26,7 @@ For plain CommonMark, pair [commonmark and basic](react.md#minimal-renderer). Ad
 
 ## What you can rely on
 
-These guides cover the local **0.0.0** snapshot. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](compatibility.md) before integrating and [security](safety.md) before displaying model output.
+These guides cover the local **0.1.0** snapshot. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](compatibility.md) before integrating and [security](safety.md) before displaying model output.
 
 ## Work with a coding assistant
 

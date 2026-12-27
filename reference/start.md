@@ -1,12 +1,12 @@
 # Getting started with React
 
-Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
 
 Render a bilingual message in a clean React application. You need an authorized local checkout, a POSIX shell, Node.js 24 and npm 11. Allow npm to resolve third-party packages or use a warm cache.
 
 ## Install local archives
 
-Use Bash, Git Bash or WSL for these commands. Run the block in the current shell so the directory change persists. If you run it as a script, change into the printed folder afterward. The React package requires the exact Core peer `0.0.0` and React 19. The starter uses React DOM for the browser.
+Use Bash, Git Bash or WSL for these commands. Run the block in the current shell so the directory change persists. If you run it as a script, change into the printed folder afterward. The React package requires the exact Core peer `0.1.0` and React 19. The starter uses React DOM for the browser.
 
 Run this from the checkout root. Keep the printed temporary directory and stay there for the remaining steps. The three Markflow packages come from this checkout. Data is included for later tutorials and can be omitted for a basic React app.
 
@@ -18,12 +18,12 @@ npm pack ./packages/core ./packages/data ./packages/react --pack-destination "$a
 cd "$app"
 pwd
 npm init -y
-npm install ./markflowjs-core-0.0.0.tgz ./markflowjs-data-0.0.0.tgz ./markflowjs-react-0.0.0.tgz react@19.3.1 react-dom@19.3.1
+npm install ./markflowjs-core-0.1.0.tgz ./markflowjs-data-0.1.0.tgz ./markflowjs-react-0.1.0.tgz react@19.3.1 react-dom@19.3.1
 npm install -D vite@8.4.6
 echo '<meta charset="UTF-8"><meta name="viewport" content="width=device-width"><div id="root"></div><script type="module" src="./main.jsx"></script>' > index.html
 ~~~~
 
-Expect three local 0.0.0 archives, an index.html and a node_modules directory. Keep Core and React from the same build. Do not install a registry package by a similar name.
+Expect three local 0.1.0 archives, an index.html and a node_modules directory. Keep Core and React from the same build. Do not install a registry package by a similar name.
 
 ## First render
 

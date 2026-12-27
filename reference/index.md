@@ -1,6 +1,6 @@
 # Markflow developer reference
 
-Markflow 0.0.0 · Local development snapshot · Unpublished
+Markflow 0.1.0 · Release candidate · Unpublished
 
 Generated from the bilingual site catalog. Use this English reference with the matching checkout. Start the local site with `cd site && npm ci && npm run dev` in a trusted checkout. Site fragments open relative to the URL printed by Vite.
 

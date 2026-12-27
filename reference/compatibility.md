@@ -1,8 +1,8 @@
 # Compatibility
 
-Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
 
-The local 0.0.0 snapshot is under development. Keep packages and declarations from the same checkout and pin your tested dependencies.
+The local 0.1.0 snapshot is under development. Keep packages and declarations from the same checkout and pin your tested dependencies.
 
 ## Tested scope
 

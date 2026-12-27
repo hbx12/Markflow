@@ -4,7 +4,7 @@ Markflow turns Markdown into a document you can inspect, update and render. Star
 
 ## Choose a path {#paths}
 
-Start with a local checkout. Version `0.0.0` is unpublished. Choose one setup below. Use [the editor](#play) for free-form input or [experiments](#experiments) for guided controls.
+Start with a local checkout. Version `0.1.0` is unpublished. Choose one setup below. Use [the editor](#play) for free-form input or [experiments](#experiments) for guided controls.
 
 - [Start with React](#docs/start) for the optional UI.
 
@@ -24,7 +24,7 @@ For plain CommonMark, pair [commonmark and basic](#docs/react/basic). Add [copy 
 
 ## What you can rely on {#status}
 
-These guides cover the local **0.0.0** snapshot. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](#docs/compatibility) before integrating and [security](#docs/safety) before displaying model output.
+These guides cover the local **0.1.0** snapshot. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](#docs/compatibility) before integrating and [security](#docs/safety) before displaying model output.
 
 ## Work with a coding assistant {#agents}
 

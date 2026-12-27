@@ -1,6 +1,6 @@
 # AI SDK
 
-Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
 
 The AI SDK returns cumulative UI messages. Replace the previous view after every update. This example uses the real **ai 7.1.20** reader and a local stream of decoded UI chunks.
 

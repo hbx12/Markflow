@@ -2,9 +2,10 @@
   "name": "@markflowjs/data",
   "description": "Validate, sort and project typed rows and calculate exact ratios for interactive reports in JavaScript and TypeScript.",
   "keywords": ["data-tables", "reporting", "typescript", "javascript", "sorting", "ratios"],
-  "version": "0.0.0",
+  "version": "0.1.0",
   "license": "Apache-2.0",
-  "private": true,
+  "publishConfig": { "access": "public" },
+  "homepage": "https://github.com/hbx12/Markflow/blob/main/reference/data.md",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hbx12/Markflow.git",

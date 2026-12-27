@@ -1,6 +1,6 @@
 # @markflowjs/data
 
-A dependency-free local ESM prototype for sharing immutable rows between tables, charts and calculations. Run `npm ci` and `npm test` in this directory.
+A dependency-free ESM library for sharing immutable rows between tables, charts and calculations. Run `npm ci` and `npm test` in the source checkout under `packages/data`.
 
 ```js
 import { createDataset, ratioOfSums, sortRows, projectRows } from '@markflowjs/data'
@@ -29,3 +29,5 @@ console.log(projectRows(data, { fields: ['id', 'revenue'], rowIds: ['002', '001'
 - `projectRows` returns only requested fields, in the requested row order. Include `id` explicitly to export it. An empty ID list returns no rows. Unknown or duplicate IDs and undeclared fields are rejected.
 
 Choose the public projection before computing export summaries. Keep private data off the client even when it is excluded from exports.
+
+[API and examples](https://github.com/hbx12/Markflow/blob/main/reference/data.md) · [Repository](https://github.com/hbx12/Markflow) · [Security](https://github.com/hbx12/Markflow/blob/main/SECURITY.md)

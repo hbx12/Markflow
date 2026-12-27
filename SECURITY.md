@@ -2,7 +2,7 @@
 
 ## Scope
 
-Markflow is in development at 0.0.0. There is no published release or maintained release branch. Include the exact commit you tested. Reports about the current packages, examples, documentation tooling and site are welcome.
+Markflow is in development at 0.1.0. There is no published release or maintained release branch. Include the exact commit you tested. Reports about the current packages, examples, documentation tooling and site are welcome.
 
 ## Report privately
 

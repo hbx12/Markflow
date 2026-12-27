@@ -1,6 +1,6 @@
 # Markflow syntax, document and extension contract
 
-**Scope.** This baseline describes the local 0.0.0 packages. The core rules below are regression targets for this implementation. The semantic profile and React registry are experimental and versioned separately. No 1.0 release, cross-version persistence format or compatibility guarantee is implied.
+**Scope.** This baseline describes the local 0.1.0 packages. The core rules below are regression targets for this implementation. The semantic profile and React registry are experimental and versioned separately. No 1.0 release, cross-version persistence format or compatibility guarantee is implied.
 
 ## Markdown and source
 

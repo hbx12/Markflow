@@ -1,12 +1,12 @@
 # Troubleshooting
 
-Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
 
 Reproduce a problem with a short synthetic message and the exact event sequence. Avoid sharing real prompts, credentials or private IDs.
 
 ## Why is the page blank?
 
-Check the terminal directory, index.html script path and browser console. Repack all archives from the same checkout in a fresh directory after a local package change. A new 0.0.0 archive can differ despite an identical version string.
+Check the terminal directory, index.html script path and browser console. Repack all archives from the same checkout in a fresh directory after a local package change. A new 0.1.0 archive can differ despite an identical version string.
 
 ## Why does my reply repeat or freeze?
 

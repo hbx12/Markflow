@@ -4,7 +4,7 @@ Use Markflow without React or JSX. Core turns Markdown into an immutable documen
 
 ## Install two archives {#install}
 
-From the checkout root, use Node 24, npm 11 and a POSIX shell such as Git Bash. This creates a temporary Vite application using local 0.0.0 archives. Keep the printed directory. Only the tools and third-party dependencies need a registry or warm cache.
+From the checkout root, use Node 24, npm 11 and a POSIX shell such as Git Bash. This creates a temporary Vite application using local 0.1.0 archives. Keep the printed directory. Only the tools and third-party dependencies need a registry or warm cache.
 
 {{sample:vanilla.sh}}
 

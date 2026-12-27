@@ -1,10 +1,10 @@
-# First release proposal · 0.1.0
+# First release candidate · 0.1.0
 
-Review only. The tracked packages remain private at 0.0.0. This plan grants no registry access or release approval. Follow the [maintainer checklist](maintainers.md#package-release) for ownership, 2FA and recovery.
+**Unpublished on npm.** These are final-version candidate archives, not a SemVer prerelease. Public access in a manifest does not publish a package. The site remains private in npm. See the [maintainer checklist](maintainers.md#package-release) for ownership and recovery.
 
-## Manifest changes for owner review
+## Manifest review
 
-Apply these changes together only after approval. For each package set `version` to `0.1.0`, omit `private` and set `"publishConfig": { "access": "public" }`. Keep ESM, Apache-2.0, the existing exports, file lists, development dependencies and `git+https://github.com/hbx12/Markflow.git` with each package's current directory.
+Each library manifest has version `0.1.0`, omits `private` and sets `"publishConfig": { "access": "public" }`. Verify ESM, Apache-2.0, the public declarations, file lists and repository directory under `git+https://github.com/hbx12/Markflow.git`.
 
 | Manifest | Candidate archive | Runtime contract |
 | --- | --- | --- |
@@ -19,6 +19,50 @@ Apply these changes together only after approval. For each package set `version`
 - [ ] Update snapshot assertions in [the checker](../scripts/check.py), [tutorial verification](../site/check_tutorial.py), sample archive paths, bilingual guides, catalog, reference generator, Context7 config, site labels, security policy and README. Regenerate the reference and check for stale version claims. Keep unpublished wording until registry verification.
 - [ ] Run the [full suite](../CONTRIBUTING.md#test-your-change) from a clean checkout using frozen locks. Compare dry-run and actual pack contents, including declarations, notices and license. Inspect the packed manifests for names, versions, public access and no local dependency paths. Confirm one shared Core with `npm ls @markflowjs/core --all` in the archive consumer. Test Core and Data independently without React.
 - [ ] Retain the verified tarballs outside the checkout. Record the commit, approved tag `v0.1.0` and SHA-512 integrity for each archive. Recheck digests before any upload. Bootstrap only the approved real artifacts with interactive 2FA if required. Verify Core before React. Data can ship independently. Check registry integrity and clean installs before announcing availability.
+
+## Reviewed artifacts
+
+Use Node 24 and npm 11. The candidate was packed with Node 24.22.3 and npm 11.19.1. Reproduce from the reviewed checkout with an empty sibling directory. Keep the archives and inventory outside Git.
+
+```sh
+mkdir ../markflowjs-0.1.0
+npm pack ./packages/core ./packages/data ./packages/react --ignore-scripts --json --pack-destination ../markflowjs-0.1.0 > ../markflowjs-0.1.0/inventory.json
+cd ../markflowjs-0.1.0
+sha256sum *.tgz
+```
+
+Compare all three SHA-256 values with the reviewed list below. On macOS use `shasum -a 256 *.tgz`. Stop on any mismatch. Revalidate the source and replacement archives before proceeding.
+
+```text
+f7e33132d6bd590efc12dd6a2b29ce7bc87f3185fd5d3dd2429aeb282e240180  markflowjs-core-0.1.0.tgz
+fc8466489c26967dc398eaadb05faf47f7dc0cfb8acd7008caab18287ffeb3d9  markflowjs-data-0.1.0.tgz
+8222dffb4012458abecd872ad662240b9dddd77ed2e24cc77758b3836cc66178  markflowjs-react-0.1.0.tgz
+```
+
+## Manual bootstrap after approval and 2FA
+
+These commands write to the public registry. Run them **one at a time** only after verifying the owner, organization access, authentication, 2FA and release authorization. Use a trusted interactive terminal in the verified archive directory. Complete npm's prompts privately. Never put credentials or one-time codes on a command line. A registry version cannot be overwritten.
+
+Publish Core first. Check that the registry integrity matches the corresponding `integrity` in the reviewed inventory and that the package installs in a fresh consumer. Stop on any failure or unexpected version.
+
+```sh
+npm publish ./markflowjs-core-0.1.0.tgz --access public --tag latest --ignore-scripts --registry=https://registry.npmjs.org/
+npm view @markflowjs/core@0.1.0 dist.integrity --registry=https://registry.npmjs.org/
+```
+
+Data is independent. Apply the same checks.
+
+```sh
+npm publish ./markflowjs-data-0.1.0.tgz --access public --tag latest --ignore-scripts --registry=https://registry.npmjs.org/
+npm view @markflowjs/data@0.1.0 dist.integrity --registry=https://registry.npmjs.org/
+```
+
+Publish React only after verifying Core. Recheck peer resolution from the registry and rerun the starter before changing the unpublished status.
+
+```sh
+npm publish ./markflowjs-react-0.1.0.tgz --access public --tag latest --ignore-scripts --registry=https://registry.npmjs.org/
+npm view @markflowjs/react@0.1.0 dist.integrity --registry=https://registry.npmjs.org/
+```
 
 ## Later trusted publishing
 

@@ -14,7 +14,7 @@
 
 Markflow is a streaming Markdown engine for JavaScript and TypeScript. It keeps the source and the parsed document together as an AI chat reply arrives, even when a chunk ends halfway through a link or code fence.
 
-**Unpublished · 0.0.0** — [Try Core from a local archive](#stream-your-first-reply). The examples use synthetic replies and need no model account. Download counts will appear only after registry verification.
+**0.1.0 release candidate · Unpublished on npm** — [Try Core from a local archive](#stream-your-first-reply). The examples use synthetic replies and need no model account. Download counts will appear only after registry verification.
 
 [![A user asks about cache hits. The reply includes a Markdown table and highlighted TypeScript.](assets/markflow.webp)](#watch-a-reply-take-shape)
 
@@ -53,7 +53,7 @@ The chat app changes the accent, corners and background for the second turn. Mar
 
 ## Website and playground
 
-The bilingual guides, editable playground, 14 experiments and side-by-side Streamdown comparison are planned for GitHub Pages at `https://hbx12.github.io/Markflow/`. The site has not launched yet. Browse the [guides and examples](reference/index.md) here in the meantime.
+The bilingual guides, editable playground, 14 experiments and side-by-side Streamdown comparison are planned for GitHub Pages at `https://hbx12.github.io/Markflow/`. The live address has not been verified yet. Browse the [guides and examples](reference/index.md) here in the meantime.
 
 ## Stream your first reply
 
@@ -64,7 +64,7 @@ mkdir ../reply-demo
 npm pack ./packages/core --pack-destination ../reply-demo
 cd ../reply-demo
 npm init -y
-npm install ./markflowjs-core-0.0.0.tgz
+npm install ./markflowjs-core-0.1.0.tgz
 ```
 
 Save this as `reply.mjs` in that folder and run `node reply.mjs`.
@@ -128,7 +128,7 @@ Follow the [test setup](CONTRIBUTING.md#test-your-change) in a trusted checkout.
 
 The [reference index](reference/index.md) includes expanded samples and declarations for developers and agents. [context7.json](context7.json) selects the local reference for potential indexing.
 
-[Contributor checks](.github/workflows/checks.yml) skip private repositories. When public and enabled, the workflow checks pull requests, pushes to main and manual runs. The [maintainer checklist](docs/maintainers.md) covers separate release decisions.
+[Contributor checks](.github/workflows/checks.yml) skip private repositories. The workflow checks pull requests, pushes to main and manual runs. The [maintainer checklist](docs/maintainers.md) covers separate release decisions.
 
 ## Community and license
 

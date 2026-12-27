@@ -1,6 +1,6 @@
 # Host actions
 
-Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
 
 An action is a decision by the host. Markdown can describe a booking but cannot confirm it. Even a fenced action request stays text or code.
 

@@ -13,8 +13,8 @@ const source = catalog()
 const pages = source.pages.en.map(page => expand(source, page))
 const files = new Map()
 const heading = label => label.toLowerCase().replace(/[^a-z0-9 -]/g, '').replaceAll(' ', '-')
-const version = '0.0.0'
-const stamp = 'Markflow ' + version + ' · Local development snapshot · Unpublished'
+const version = '0.1.0'
+const stamp = 'Markflow ' + version + ' · Release candidate · Unpublished'
 const code = text => '`' + text + '`'
 const link = page => '[' + page.title + '](' + page.slug + '.md)'
 

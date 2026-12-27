@@ -1,6 +1,6 @@
 # Migration
 
-Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
 
 Keep the original renderer installed until you have verified the new view. Test the same Markdown, sequence and clipboard expectations in both paths.
 

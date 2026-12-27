@@ -1,6 +1,6 @@
 # Maintainer checklist
 
-The checkout is at unpublished 0.0.0. Each transition below needs an explicit owner decision. A passing check grants no publishing authority.
+The checkout is at unpublished 0.1.0. Each transition below needs an explicit owner decision. A passing check grants no publishing authority.
 
 ## Before opening the repository
 
@@ -20,10 +20,10 @@ After public launch, review [GitHub branch protection](https://docs.github.com/e
 
 ## Package release
 
-Review the [proposed 0.1.0 manifests and release gates](first-release.md) before changing any package. No release workflow is configured.
+Review the [candidate 0.1.0 manifests and release gates](first-release.md) before changing any package. No release workflow is configured.
 
-1. Verify publishing rights in the approved `@markflowjs` npm organization, availability of each name, access, billing and maintainer 2FA. Review a coordinated SemVer version, compatibility notes, migration and rollback. Keep development packages private until a release change is approved.
-2. In that change update versions, React's exact Core peer, local examples, locks, reference and snapshot assertions together. Remove the package privacy flags only for approved packages. Verify the repository URL and package directories, exports, types, optional peers, licenses and absence of local dependency paths in distribution metadata.
+1. Verify publishing rights in the approved `@markflowjs` npm organization, availability of each name, access, billing and maintainer 2FA. Review a coordinated SemVer version, compatibility notes, migration and rollback. The three candidate packages are publishable. Keep the site private and never publish from the working directory.
+2. Check versions, React's exact Core peer, local examples, locks, reference and snapshot assertions together. Check that only approved distribution packages target public access. Verify the repository URL and package directories, exports, types, optional peers, licenses and absence of local dependency paths in distribution metadata.
 3. Run all checks on the reviewed commit. Retain the tested tarballs in a controlled release workspace before temporary cleanup. Compare integrity with the check output, inspect contents again and install those same files in a clean consumer. Approve a specific tag and artifact digests. Stop on any mismatch.
 4. For a first release, review [npm's current instructions](https://docs.npmjs.com/trusted-publishers/) for new packages. If bootstrap is required, use a maintainer-authorized interactive release with 2FA and explicit public access for the real version. Never publish a placeholder. Verify Core before React. Data is independent. Check each registry digest and fresh install. If a release fails, pause dependent releases and guide users to the last working version.
 5. For established packages configure Trusted Publishing separately per package. Match GitHub owner, repository, exact future workflow filename and protected environment. Use a supported Node and npm CLI on GitHub-hosted runners. Require a reviewed release or approved tag, environment approval and verified artifacts. Only the publishing job needs OIDC with `id-token: write` and `contents: read`. Verify provenance and avoid stored publishing tokens. Keep pushes to main and PR checks separate from publication.

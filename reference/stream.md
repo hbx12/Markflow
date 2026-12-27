@@ -1,6 +1,6 @@
 # Streaming
 
-Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
 
 Feed one ordered sequence into each message generation. Use the latest returned document for every operation.
 

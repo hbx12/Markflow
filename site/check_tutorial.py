@@ -43,7 +43,7 @@ def setup(tmp):
         path = app / "node_modules/@markflowjs" / package
         assert path.is_dir() and path.resolve() == path
         if len(sys.argv) > 2:
-            archive = f"markflowjs-{package}-0.0.0.tgz"
+            archive = f"markflowjs-{package}-0.1.0.tgz"
             if (app / archive).read_bytes() != (Path(sys.argv[2]) / archive).read_bytes():
                 raise ValueError(archive)
     subprocess.run(["npm", "ls", "@markflowjs/core", "--all"], cwd=app, check=True)
@@ -200,7 +200,7 @@ def verify_host(app, host):
             yield from installed(child)
     assert not {"react", "react-dom", "@markflowjs/react"}.intersection(installed(tree))
     for package in ("core", "data"):
-        assert tree["dependencies"]["@markflowjs/" + package]["version"] == "0.0.0"
+        assert tree["dependencies"]["@markflowjs/" + package]["version"] == "0.1.0"
         assert not (app / "node_modules/@markflowjs" / package).is_symlink()
     def check(page, base):
         check_vanilla(page, base)
@@ -215,7 +215,7 @@ def verify_host(app, host):
 def verify_vanilla(tmp, react):
     app = install(tmp, "vanilla.sh")
     for package in ("core", "data"):
-        archive = f"markflowjs-{package}-0.0.0.tgz"
+        archive = f"markflowjs-{package}-0.1.0.tgz"
         assert (app / archive).read_bytes() == (react / archive).read_bytes()
     for file in ["vanilla.mjs", "view.mjs", "typed.mts"]:
         shutil.copyfile(copies / file, app / file)

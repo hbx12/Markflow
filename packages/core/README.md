@@ -1,6 +1,6 @@
 # @markflowjs/core
 
-Local ESM Markdown parser and immutable stream state. GFM is the default. Use the commonmark entry to omit GFM parsing.
+ESM Markdown parser and immutable stream state. GFM is the default. Use the commonmark entry to omit GFM parsing.
 
 ```js
 import { createDocument, applyInput } from '@markflowjs/core'
@@ -12,3 +12,5 @@ console.log(doc.phase, doc.source)
 ```
 
 Expect `finished Hello **world**`. Send cumulative text as a snapshot. Start a new generation after cancellation. Each accepted change reparses the accumulated text. See the included TypeScript declarations for semantic icons, diagrams and the optional inspector. The parser never authorizes host actions.
+
+[API and examples](https://github.com/hbx12/Markflow/blob/main/reference/core.md) · [Repository](https://github.com/hbx12/Markflow) · [Security](https://github.com/hbx12/Markflow/blob/main/SECURITY.md)

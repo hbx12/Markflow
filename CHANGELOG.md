@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-Draft notes for the proposed first release, **0.1.0**. The current checkout uses private 0.0.0 packages. No registry release or release date is implied.
+**0.1.0 release candidate** · Unpublished on npm. The three local archives carry the target version. No GitHub release or release date is implied.
+
+### Packaging
+
+- Core, Data and React target public access under `@markflowjs`. React requires Core exactly 0.1.0 and React 19. Shiki remains an optional peer.
+- The local setup guides use the candidate tarballs. See the [first-release checklist](docs/first-release.md) for verification and release gates.
 
 ### Available in the checkout
 

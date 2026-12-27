@@ -28,3 +28,5 @@ Use createExtensions from the extensions entry. Keep the returned registry after
 ## Host messages and history
 
 Use MessageView with host channels from the message entry. Save only redacted display data with snapshotMessage and render trusted snapshots with ArchivedMessage. Authorize actions on the server. Markdown cannot grant permissions.
+
+[API and examples](https://github.com/hbx12/Markflow/blob/main/reference/react.md) · [Repository](https://github.com/hbx12/Markflow) · [Security](https://github.com/hbx12/Markflow/blob/main/SECURITY.md)

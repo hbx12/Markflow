@@ -1,6 +1,6 @@
 # Compatibility
 
-The local 0.0.0 snapshot is under development. Keep packages and declarations from the same checkout and pin your tested dependencies.
+The local 0.1.0 snapshot is under development. Keep packages and declarations from the same checkout and pin your tested dependencies.
 
 ## Tested scope {#scope}
 
