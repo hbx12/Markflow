@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -68,7 +69,10 @@ def main():
         sys.exit("Checks require Python assertions")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--packages", action="store_true", help="Only unit and archive checks")
+    parser.add_argument("--artifacts", type=Path, help="Save tested archives in a new directory")
     args = parser.parse_args()
+    if args.packages and args.artifacts:
+        parser.error("Archive export requires full checks")
     os.environ.update(npm_config_ignore_scripts="true", npm_config_audit="false", npm_config_fund="false")
     with TemporaryDirectory() as temp:
         archives = Path(temp)
@@ -88,6 +92,10 @@ def main():
             run(SITE, sys.executable, "check.py", str(arg))
         run(SITE, sys.executable, "check_eol.py")
         run(SITE, sys.executable, "check_tutorial.py", str(copies), str(archives))
+        if args.artifacts:
+            args.artifacts.mkdir()
+            for path in archives.glob("*.tgz"):
+                shutil.copyfile(path, args.artifacts / path.name)
 
 
 if __name__ == "__main__":

@@ -66,11 +66,31 @@ npm view @markflowjs/react@0.1.0 dist.integrity --registry=https://registry.npmj
 
 ## Later trusted publishing
 
-After bootstrap, configure [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) separately for each existing package. Proposed matching settings are owner `hbx12`, repository `Markflow`, filename `release.yml` and environment `npm-release`. Reconfirm these values and npm requirements at activation. Publishing currently requires Node ≥22.14.0 and npm ≥11.5.1. Grant publishing only.
+The [release workflow](../.github/workflows/publish.yml) excludes bootstrap `v0.1.0`. It cannot be dispatched manually. A push, tag creation alone, PR or existing release does not start publication. Configuration below is a separate owner action.
 
-- Trigger a future workflow only on a reviewed, published, non-prerelease GitHub release. Validate a stable SemVer tag, matching manifests and immutable commit on reviewed main. Reject moved tags, mismatched versions and unexpected existing versions. Never publish from PRs or ordinary pushes.
-- Use GitHub-hosted runners and SHA-pinned actions. Build and test with read-only contents and no OIDC. Transfer only verified archives and bind their digests to that run and commit.
-- Require owner approval through a protected environment. If unavailable, keep publication manual. Limit `id-token: write` to the publishing job with `contents: read`. Verify the artifact digests again and publish the exact tarballs without lifecycle scripts, rebuilding or long-lived tokens. Check provenance and integrity before proceeding to dependent packages.
+### One-time setup after bootstrap
+
+1. Create the [GitHub environment](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) `npm-release` first. Restrict deployments to tags matching `v*` only, require reviewer `hbx12` and disallow bypass. Allow self-review for the sole owner to approve their own release. Protect release tags and review changes to workflows and scripts before tagging. Keep automation disabled if protection is unavailable.
+2. In npm package settings, add a [Trusted Publisher](https://docs.npmjs.com/trusted-publishers/) for **each** of `@markflowjs/core`, `@markflowjs/data` and `@markflowjs/react`. Select GitHub Actions, owner **hbx12**, repository **Markflow**, workflow filename **publish.yml** (filename only), environment **npm-release**, publish permission only. Verify each binding is active. Do not store an npm token.
+3. Only after review, set the GitHub **environment variable** `NPM_RELEASE_ENABLED` to `true` exclusively in that protected environment. Remove it to stop future runs. An unconfigured environment alone cannot enable publication. Use GitHub-hosted runners with Node 24.22.3 and npm 11.19.1 (OIDC minimum Node 22.14.0 and npm 11.5.1).
+
+### Rehearse and approve
+
+Update all three versions, exact React Core peer, locks, archive filenames, version assertions in `scripts/check.py` and `site/check_tutorial.py`, guides and generated reference together. From a clean checkout with the [test tools](../CONTRIBUTING.md#test-your-change), rehearse against the current version, replacing the example tag for later candidates. Use a new output directory. Neither validation command publishes.
+
+```sh
+python scripts/test_release.py
+python scripts/check.py --artifacts ../verified-archives
+python scripts/release.py v0.1.0 ../verified-archives
+```
+
+For a later stable version, only the owner publishes a full [GitHub release](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#release) with tag `vX.Y.Z` and exact title `Markflow vX.Y.Z` on the reviewed main tip. Hold main there until verification completes. The build job tests all three archives without OIDC. Review the SHA-512 values in the summary against the rehearsal before approving. The environment job alone receives OIDC and downloads that run's artifact by ID. It checks the combined digest and live release, then publishes those same files in Core → Data → React order with provenance and lifecycle scripts disabled.
+
+### Interrupted release
+
+Stop on any error. Check all three version histories, latest tags, SHA-512 integrity and provenance on npm against the approved run. Allow for registry processing. Never retry an uncertain write or move the tag. The workflow polls reads for up to a minute when a newly published version is absent. Missing package metadata, conflicting bytes, missing provenance, non-prefix releases or newer stable versions block continuation.
+
+After manual verification, only the owner should **re-run failed jobs** on the same release within the five-day artifact window and approve again. An exact matching prefix can be skipped only on a rerun. All three matching means no writes. If the artifact expired or refs changed, stop for a separate recovery review. For a conflicting immutable version, prepare a new coordinated version instead of overwriting it. Verify provenance, integrity and a fresh install after completion.
 
 ## Download badges after launch
 

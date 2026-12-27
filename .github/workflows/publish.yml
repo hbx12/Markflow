@@ -1,0 +1,106 @@
+name: Publish npm release
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ github.event.release.tag_name }}
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'hbx12/Markflow' && github.repository_id == '1513619630' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.actor_id == '107771255' && github.triggering_actor == 'hbx12' &&
+      github.event.release.author.id == 107771255 &&
+      !github.event.release.draft && !github.event.release.prerelease &&
+      github.ref_type == 'tag' && github.ref_name == github.event.release.tag_name &&
+      github.ref_name != 'v0.1.0' && github.event.release.name == format('Markflow {0}', github.ref_name)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      digest: ${{ steps.validate.outputs.digest }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12.14'
+      - name: Check release intent, live refs, versions, lockfiles and peer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/release.py "$RELEASE_TAG" --guard
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Test and retain the three consumer-tested tarballs
+        run: |
+          npm install --global npm@11.19.1 --ignore-scripts --no-audit --no-fund
+          python -m pip install -r scripts/requirements.txt
+          python -m playwright install --with-deps --only-shell chromium
+          python scripts/test_release.py
+          python scripts/check.py --artifacts "$RUNNER_TEMP/verified"
+      - id: validate
+        shell: bash
+        run: |
+          python scripts/release.py "$RELEASE_TAG" "$RUNNER_TEMP/verified" | tee "$RUNNER_TEMP/hashes"
+          grep -Ex 'digest=[a-f0-9]{64}' "$RUNNER_TEMP/hashes" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/hashes" >> "$GITHUB_STEP_SUMMARY"
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tested-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verified/*.tgz
+          if-no-files-found: error
+          retention-days: 5
+          compression-level: 0
+
+  publish:
+    needs: verify
+    if: github.triggering_actor == 'hbx12'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Require explicit environment activation
+        env:
+          ENABLED: ${{ vars.NPM_RELEASE_ENABLED }}
+        run: test "$ENABLED" = true
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12.14'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.verify.outputs.artifact }}
+          merge-multiple: true
+          digest-mismatch: error
+          path: ${{ runner.temp }}/verified
+      - run: npm install --global npm@11.19.1 --ignore-scripts --no-audit --no-fund
+      - name: Recheck approved bytes and publish through npm OIDC
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_DIGEST: ${{ needs.verify.outputs.digest }}
+          RELEASE_ENABLED: ${{ vars.NPM_RELEASE_ENABLED }}
+        run: python scripts/release.py "$RELEASE_TAG" "$RUNNER_TEMP/verified" --publish
