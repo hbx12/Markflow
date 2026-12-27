@@ -4,7 +4,7 @@ Pull requests are welcome. Start from the current main branch, keep the change f
 
 ## Choose the right channel
 
-- Check existing issues and the [developer reference](reference/index.md). For ordinary bugs, feature requests or documentation corrections, choose the matching issue form if Issues is available.
+- Search [existing issues](https://github.com/hbx12/Markflow/issues) and the [developer reference](reference/index.md). If the problem is new, [report a bug](https://github.com/hbx12/Markflow/issues/new?template=bug.yml), [suggest a feature](https://github.com/hbx12/Markflow/issues/new?template=feature.yml) or [flag a documentation gap](https://github.com/hbx12/Markflow/issues/new?template=docs.yml).
 - For suspected vulnerabilities, follow [Security](SECURITY.md) before sharing details. For conduct concerns, see the [Code of Conduct](CODE_OF_CONDUCT.md).
 - Keep examples synthetic. Remove identifying details from logs, URLs, clipboard contents and screenshots.
 

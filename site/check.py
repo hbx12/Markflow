@@ -68,6 +68,12 @@ def journey(browser, base):
         page.close()
         return
     page.goto(base)
+    skip = page.get_by_role("button", name="Skip to content")
+    expect(skip).to_be_attached()
+    page.keyboard.press("Tab")
+    expect(skip).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(page.locator("main")).to_be_focused()
     pause()
     click("Replay")
     expect(page.locator(".output table")).to_be_visible()
@@ -173,7 +179,7 @@ def journey(browser, base):
                     expect(pill.get_by_role("status")).to_have_text("Copied" if lang=="en" else "تم النسخ")
                     assert page.evaluate("navigator.clipboard.readText()") == "npm install @markflowjs/core @markflowjs/react"
                 for href in page.locator("a").evaluate_all("els=>els.map(a=>a.href)"):
-                    assert href.startswith(base+"#"), href
+                    assert href.startswith(base+"#") or href == "https://github.com/hbx12/Markflow", href
     link("Home")
     link("Get started")
     expect(page.locator("article")).to_contain_text("main.jsx")

@@ -44,6 +44,9 @@ function App() {
     }
   },[lang,theme,page])
   return <>
+    <button className="skip-main" onClick={()=>document.getElementById('content').focus()}>
+      {t('Skip to content','انتقل إلى المحتوى')}
+    </button>
     <header className="top"><div className="wrap">
       <a href="#home" className="brand" dir="ltr"><img src={mark} width="34" alt=""/>Markflow</a>
       <nav>{Object.entries(links).map(([key,label])=><a key={key} href={'#'+key} aria-current={page===key?'page':undefined}>{label}</a>)}</nav>
@@ -52,7 +55,7 @@ function App() {
         <Tool icon={theme==='dark'?'sun':'moon'} label={theme==='dark'?t('Light mode','الوضع الفاتح'):t('Dark mode','الوضع الداكن')} onClick={()=>toggle(theme==='dark'?'light':'dark')}/>
       </div>
     </div></header>
-    <main className="wrap" key={page==='play'?page:lang+page}>
+    <main id="content" tabIndex={-1} className="wrap" key={page==='play'?page:lang+page}>
       {page==='experiments'?<React.Suspense fallback={<p role="status">{t('Loading experiments…','تحميل التجارب…')}</p>}>
         <Experiments {...{t,theme,reduced,slug}}/>
       </React.Suspense>:page==='play'?<React.Suspense fallback={<p role="status">{t('Loading editor…','جارٍ تحميل المحرر…')}</p>}>
@@ -87,7 +90,7 @@ function App() {
         {page==='home' && <Showcase t={t} theme={theme}/>}
       </>}
     </main>
-    <footer className="wrap"><a href="#docs/start">{t('Getting started','دليل البدء')}</a><bdi dir="ltr" className="signature">HABEB BADER | حبيب بدر</bdi><a href="#docs/safety">{t('Security','الأمان')}</a></footer>
+    <footer className="wrap"><a href="#docs/start">{t('Getting started','دليل البدء')}</a><bdi dir="ltr" className="signature">HABEB BADER | حبيب بدر</bdi><a href="https://github.com/hbx12/Markflow" dir="ltr">GitHub</a><a href="#docs/safety">{t('Security','الأمان')}</a></footer>
   </>
 }
 createRoot(document.querySelector('#root')).render(<App/>)

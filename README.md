@@ -7,6 +7,7 @@
   <a href="https://hbx12.github.io/Markflow/">Website</a> ·
   <a href="https://hbx12.github.io/Markflow/#docs/start">Docs</a> ·
   <a href="reference/index.md">API reference</a> ·
+  <a href="https://hbx12.github.io/Markflow/#play">Playground</a> ·
   <a href="#stream-your-first-reply">Quickstart</a> ·
   <a href="reference/chat.md">Build a chat</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
