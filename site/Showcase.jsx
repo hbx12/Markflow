@@ -109,6 +109,18 @@ export function Reply({ text }) {
         <b aria-hidden="true"/><Icon name={icon}/><strong>{title}<Icon name="arrow"/></strong><p>{description}</p>
       </a>)}
     </div>
+    <section className="chapter reel" aria-labelledby="reel-title">
+      <div>
+        <div className="eyebrow"><Icon name="play"/> {t('Screen recording','تسجيل الشاشة')} · <bdi dir="ltr">00:11</bdi></div>
+        <h2 id="reel-title">{t('Before the fence closes.','قبل اكتمال الكود.')}</h2>
+        <p id="reel-summary">{t('TypeScript takes on color as chunks arrive. Then follow a request from browser to server to storage.',
+          'يتلوّن كود TypeScript مع وصول الدفعات. بعدها تتبّع الطلب من المتصفح إلى الخادم ثم التخزين.')}</p>
+        <a className="edit-link" href="#experiments/code">{t('Replay it yourself','جرّب البث بنفسك')} <Icon name="arrow"/></a>
+      </div>
+      <video controls muted playsInline preload="none" width="960" height="540"
+        aria-labelledby="reel-title" aria-describedby="reel-summary"
+        poster="./media/stream.webp" src="./media/stream.mp4"/>
+    </section>
     <Pipeline t={t}/>
     <Controls t={t}/>
     <Section>

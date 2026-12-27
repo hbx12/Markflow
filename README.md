@@ -1,14 +1,34 @@
-# <img src="site/mark.svg" width="38" alt=""> Markflow
+<h1 align="center"><img src="site/mark.svg" width="38" alt=""> Markflow</h1>
 
-Turn Markdown arriving in chunks into a document your application can render, inspect and replay. Keep the original source available for copying, even while a code fence is open.
+<p align="center"><strong>Render Markdown as it arrives. Keep every character of the source.</strong></p>
 
-[Developer reference](reference/index.md) · [First React render](reference/start.md) · [Without React](reference/vanilla.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+<p align="center">
+  <a href="reference/index.md">API reference</a> ·
+  <a href="#run-the-playground">Local playground</a> ·
+  <a href="reference/chat.md">Build a chat</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="LICENSE">Apache 2.0</a>
+</p>
 
-**Development snapshot · 0.0.0** — The three packages are unpublished. Use local archives from the same checkout. The examples run with synthetic data and require no model account.
+[![Markflow home screen with a mint wave, Get started and Playground controls](assets/markflow.webp)](#run-the-playground)
 
-## Try the bilingual site
+A token can land halfway through a link, an Arabic sentence or a line of TypeScript. Markflow turns successive chunks into a document you can render, inspect and replay. Use Core on its own, add the React renderer or build a view with your own DOM components.
 
-From the repository root, use Node.js 24 and npm 11. npm needs access to third-party dependencies or a warm cache.
+**Local development · 0.0.0** — The packages are unpublished. The demos use synthetic data and run without a model account.
+
+## Watch a reply take shape
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="site/public/media/stream.webp">
+  <img src="assets/stream.gif" width="960" alt="A TypeScript block gains syntax colors while still open. After it finishes, the diagram advances from browser to server to storage.">
+</picture>
+
+[Replay the silent clip · 11 seconds](site/public/media/stream.mp4) · [Inspect the still frame](site/public/media/stream.webp) · [Enable highlighting](reference/highlight.md)
+
+## Run the playground
+
+Use **Node.js 24 and npm 11** from the checkout root. These commands work in Bash and PowerShell. npm needs third-party dependencies from the registry or a populated cache.
 
 ```sh
 cd site
@@ -16,29 +36,34 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Choose English or Arabic, then try these routes.
+Open the local URL printed by Vite. Append a route below or use the navigation. Stop Vite with Ctrl+C. Repeat `npm ci` in `site` after changing a package because the site installs local copies.
 
-| Route | What to try |
+| Route | Try it |
 | --- | --- |
-| `#play` | Paste a reply, slow down playback and cancel it midway. |
-| `#experiments/diagram` | Step through a request, change its colors and try an invalid node. |
-| `#experiments/report` | Filter rows and check the result when the order count is zero. |
-| `#compare` | Replay identical chunks through Markflow and Streamdown. This is a visual comparison, not a benchmark. |
-| `#docs/start` | Build a small React client, then add streaming and message history. |
+| `#play` | Paste Markdown, slow down the stream, cancel midway and replay. |
+| `#experiments` | Pick from 14 experiments. Start with `#experiments/code` and copy an open fence. |
+| `#experiments/diagram` | Switch to Arabic and step through the request below. Change a node or try invalid input. |
+| `#experiments/report` | Filter sales rows, sort them and inspect a zero denominator. |
+| `#compare` | Replay the same chunks through Markflow and Streamdown. Compare rendering behavior without inferring speed. |
+| `#docs/start` | Copy a complete example in English or Arabic. |
 
-Stop the server with Ctrl+C. The site installs local package copies. Repeat `npm ci` in `site` after changing a package.
+![Arabic light mode with right-to-left diagram controls and the original JSON alongside the result](assets/steps-ar.webp)
 
 ## Stream your first reply
 
-Open a second terminal at the checkout root. The following POSIX shell commands pack Core, install it in a temporary app and run a complete example. On Windows use a Bash environment with Node and npm available.
+From a second terminal at the **checkout root**, pack Core into a fresh folder. Choose a new folder name if `reply-demo` already exists next to the checkout. Use one checkout for all related packages.
 
 ```sh
-app=$(mktemp -d)
-npm pack ./packages/core --pack-destination "$app"
-cd "$app"
+mkdir ../reply-demo
+npm pack ./packages/core --pack-destination ../reply-demo
+cd ../reply-demo
 npm init -y
 npm install ./markflow-core-0.0.0.tgz
-node --input-type=module <<'JS'
+```
+
+Save this as `reply.mjs` in that folder and run `node reply.mjs`.
+
+```js
 import { createDocument, applyInput } from '@markflow/core'
 
 const revision = { messageId: 'flight', generation: 1 }
@@ -48,37 +73,37 @@ for (const text of ['البوابة **', 'B4**']) {
 }
 doc = applyInput(doc, { ...revision, kind: 'finish', seq: doc.seq + 1 })
 console.log(doc.phase, doc.source)
-JS
 ```
 
-Expect `finished البوابة **B4**`. The stars stay in the source. A Markdown renderer shows **B4** in bold. If your transport sends cumulative text, use a [snapshot instead of appending it](reference/stream.md). Core reparses the accumulated source on accepted updates. Measure long replies in your application.
+Expect `finished البوابة **B4**`. The stars stay in the source. A Markdown renderer shows **B4** in bold. Use [snapshot events](reference/stream.md) if the transport repeats the full reply. Core reparses the accumulated text on accepted updates. Measure long replies in your own application.
 
-## Choose a package
+## Choose your rendering path
 
-| Package | Role | Start here |
+| Layer | What it owns | Where to start |
 | --- | --- | --- |
-| [@markflow/core](packages/core/README.md) | Immutable Markdown documents, revisions and stream events | [API](reference/core.md) · [Document contract](docs/en/contract.md) |
-| [@markflow/react](packages/react/README.md) | Optional React 19 renderer with the matching Core peer | [Copy](reference/copy.md) · [Shiki](reference/highlight.md) · [Styling](reference/styles.md) |
-| [@markflow/data](packages/data/README.md) | Typed rows, sorting, projection and exact ratios | [Report example](reference/data.md) |
+| [Core](packages/core/README.md) | Immutable documents, revisions, stream events and cancellation | [API](reference/core.md) · [Document contract](docs/en/contract.md) |
+| [React](packages/react/README.md) | Optional React 19 view with an exact Core peer | [First render](reference/start.md) · [Copy controls](reference/copy.md) |
+| [Data](packages/data/README.md) | Independent typed rows, projections, sorting and ratios | [Report example](reference/data.md) |
+| Your application | Theme, custom blocks, trusted actions, permissions and tool results | [Styles and headless mode](reference/styles.md) · [Safety](reference/safety.md) |
 
-Use [Vanilla JavaScript or TypeScript](reference/vanilla.md) to own the DOM. The [Vue and Svelte examples](reference/hosts.md) use host text views. Mermaid and math use optional site adapters. See [compatibility](reference/compatibility.md) for the tested scope.
+In the [React starter](reference/start.md), render each updated document with `<Markflow document={doc} />`. For a custom DOM view, begin with `element.textContent = doc.source` and map supported blocks explicitly. Never grant action permissions from Markdown.
 
-Your host controls styling, trusted extensions, tool results and authorization. Markdown cannot approve an operation. Read the [rendering boundaries](reference/safety.md) before displaying untrusted input.
-
-## Documentation for developers and agents
-
-[Start with the reference index](reference/index.md). It lists public imports and includes expanded examples and declarations. [context7.json](context7.json) selects that reference for possible indexing. No external indexing is required to read it locally.
-
-After installing the site, run `node site/docs/reference.mjs --check` from the root. Edit the bilingual guide sources and regenerate the English reference as described in the [site guide](site/README.md).
+Follow the [Vanilla JavaScript and TypeScript guide](reference/vanilla.md) to leave React out entirely. The [Vue and Svelte examples](reference/hosts.md) use host-owned text views. Math and Mermaid use optional site adapters. Check [compatibility](reference/compatibility.md) before choosing an integration.
 
 ## Verify the archives and tutorial
 
-From the root of a trusted checkout, follow the [test setup](CONTRIBUTING.md#test-your-change) and run `python3 scripts/check.py`. For just the package suites and archive checks, run `python3 scripts/check.py --packages`. The full run builds the site, replaces the browser clipboard and installs the copied examples in temporary applications.
+Follow the [test setup](CONTRIBUTING.md#test-your-change) in a trusted checkout. Run `python3 scripts/check.py --packages` for unit and archive checks or `python3 scripts/check.py` for the full browser and consumer journey. The full run replaces the browser clipboard.
 
-[Contributor checks](.github/workflows/checks.yml) skip private repositories. After public access is approved, the workflow checks pull requests, pushes to main and manual runs when Actions is enabled. It has no publishing step. See the [maintainer checklist](docs/maintainers.md) for the separate release decisions.
+The [reference index](reference/index.md) includes expanded samples and declarations for developers and agents. [context7.json](context7.json) selects the local reference for potential indexing. See the [site guide](site/README.md) to regenerate it. Run `node site/docs/reference.mjs --check` after installing the site.
+
+[Contributor checks](.github/workflows/checks.yml) skip private repositories. When public and enabled, the workflow checks pull requests, pushes to main and manual runs. The [maintainer checklist](docs/maintainers.md) covers separate release decisions.
 
 ## Community and license
 
-Read the [contribution guide and DCO](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md) and [private reporting guidance](SECURITY.md).
+Start with the [contribution guide and DCO](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md) and [private reporting guidance](SECURITY.md).
 
-Markflow is licensed under [Apache-2.0](LICENSE). Commercial use is free under its terms. See [NOTICE](NOTICE) and [third-party credits](ATTRIBUTION.md).
+Commercial use is free under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) and [third-party credits](ATTRIBUTION.md).
+
+---
+
+<p align="center">Created by<br><strong dir="ltr">HABEB BADER | حبيب بدر</strong></p>
