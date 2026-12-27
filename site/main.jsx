@@ -59,7 +59,7 @@ function App() {
         {page==='home'?<div className="hero">
           <div className="art"><Wave theme={theme} reduced={reduced}/></div>
           <div className="intro">
-            <div className="eyebrow"><i className="on"/>{t('Streaming renderer for React','عارض البث لـ React')}</div>
+            <div className="eyebrow"><i className="on"/>{t('Streaming Markdown engine','محرك ماركداون متدفق')}</div>
             <h1>{t('Markdown','ماركداون')}<br/>{t('in motion','ينبض بالحركة')}<em>.</em></h1>
             <p>{t('Turn streaming Markdown into rich, interactive responses. Render code, tables and diagrams as the text arrives.','حوّل النص المتدفق إلى ردود تفاعلية. اعرض الكود والجداول والمخططات أثناء وصول النص.')}</p>
             <div className="actions">
