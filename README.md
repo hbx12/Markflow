@@ -15,7 +15,7 @@
 
 A token can land halfway through a link, an Arabic sentence or a line of TypeScript. Markflow turns successive chunks into a document you can render, inspect and replay. Use Core on its own, add the React renderer or build a view with your own DOM components.
 
-**Local development · 0.0.0** — The packages are unpublished. The demos use synthetic data and run without a model account.
+**Local development · 0.0.0** — The packages are unpublished. Per-package npm download counts will appear after release and verification. The demos use synthetic data and run without a model account.
 
 ## What you can build
 

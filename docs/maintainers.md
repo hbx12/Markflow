@@ -7,7 +7,20 @@ The checkout is at unpublished 0.0.0. Each transition below needs an explicit ow
 - Review the entire reachable history, notices, dependencies, contact channels and example data for public access. Confirm the reporting route in [SECURITY.md](../SECURITY.md).
 - Run the [full checks](../CONTRIBUTING.md#test-your-change) from a clean checkout. Verify the [workflow](../.github/workflows/checks.yml) pins against the upstream action tags. Review fork approvals, read-only permissions and runner budgets. After the visibility change, confirm Actions is enabled and dispatch the checks once on main. Check the job result before relying on it.
 
+## Owner review on main
+
+Only @hbx12 accepts contributions. [CODEOWNERS](../.github/CODEOWNERS) requests that review for every path on the base branch, including changes to the ownership file. It grants no permissions and does not enforce approval by itself. External changes come through fork pull requests. Keep auto-merge off and leave the final merge to the owner.
+
+After public launch, review [GitHub branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches). GitHub Free includes protection for public repositories. Do not assume private coverage or upgrade a plan for this checklist.
+
+1. Audit collaborators, teams, deploy keys, installed apps and existing rulesets. Reserve write, merge, admin and bypass access for the owner. Remove conflicting access through an owner-approved change first. A required review alone cannot limit who presses Merge.
+2. In **Settings → Branches → Add classic branch protection rule**, enter the exact branch pattern `main`. Enable **Require a pull request before merging**, **Require approvals** with **1** approval, and **Require review from Code Owners**. Optionally dismiss stale approvals on new commits. In either case review the final diff. Leave additional last-push approval off for a sole reviewer.
+3. Leave **Do not allow bypassing the above settings** unchecked. Do not enforce the rule on administrators or require the owner to open a PR. Grant no additional bypass actors. Leave force pushes and deletions off. The owner may push tested changes directly and cannot approve their own PR.
+4. Confirm the actual public PR job name and source app before requiring a status check. Expect `verify` from [Contributor checks](../.github/workflows/checks.yml) via GitHub Actions. Never require Pages jobs on a PR. Confirm on a non-owner PR that the owner is requested and a third-party review cannot unlock merging. Check overlapping rules if the owner loses direct push access.
+
 ## Package release
+
+Review the [proposed 0.1.0 manifests and release gates](first-release.md) before changing any package. No release workflow is configured.
 
 1. Verify publishing rights in the approved `@markflowjs` npm organization, availability of each name, access, billing and maintainer 2FA. Review a coordinated SemVer version, compatibility notes, migration and rollback. Keep development packages private until a release change is approved.
 2. In that change update versions, React's exact Core peer, local examples, locks, reference and snapshot assertions together. Remove the package privacy flags only for approved packages. Verify the repository URL and package directories, exports, types, optional peers, licenses and absence of local dependency paths in distribution metadata.

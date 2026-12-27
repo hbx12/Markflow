@@ -8,9 +8,15 @@ Pull requests are welcome. Start from the current main branch, keep the change f
 - For suspected vulnerabilities, follow [Security](SECURITY.md) before sharing details. For conduct concerns, see the [Code of Conduct](CODE_OF_CONDUCT.md).
 - Keep examples synthetic. Remove identifying details from logs, URLs, clipboard contents and screenshots.
 
+## Who accepts changes
+
+Only the repository owner, @hbx12, authorizes acceptance and merges external contributions. Other reviews are welcome. Neither a third-party approval nor passing CI substitutes for the owner’s decision. Keep auto-merge off. [CODEOWNERS](.github/CODEOWNERS) routes review requests for every path, including itself. Enforcement depends on a separate [branch protection rule](docs/maintainers.md#owner-review-on-main).
+
+The owner can push their own tested changes directly to `main`. GitHub prevents authors from approving their own pull requests, so a self-authored PR cannot supply the owner review.
+
 ## Work on a branch
 
-Start with a current checkout and a clean working tree. Use a branch in a repository you can write to, or a fork when permitted. Keep one behavior change per pull request. Confirm which remote you are updating before pushing.
+Start with a current checkout and a clean working tree. External contributors should fork the repository when permitted, push a topic branch to their fork and open a pull request against upstream `main`. If forks are unavailable, wait for access before submitting. Keep one behavior change per pull request. Confirm which remote you are updating before pushing.
 
 ```sh
 git status --short
