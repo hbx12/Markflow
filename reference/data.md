@@ -1,12 +1,12 @@
 # Data API
 
-Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Published on npm · [Reference](index.md)
 
 Use `@markflowjs/data` independently of Markdown or React. Keep one selected row set for charts, tables and calculations. Treat units as metadata and convert incompatible units before aggregating.
 
 ## Weighted result
 
-Filter the report (local site `#experiments/report`). Select Riyadh to see 100.00. Try zero orders and display an explanation instead of 0.00. The host draws bars and calls projectRows on the filtered order. Data has no chart renderer.
+[Filter the report](https://hbx12.github.io/Markflow/#experiments/report). Select Riyadh to see 100.00. Try zero orders and display an explanation instead of 0.00. The host draws bars and calls projectRows on the filtered order. Data has no chart renderer.
 
 Save **data.mjs** and run `node data.mjs`. Expect 75.00 from 300 divided by 4. The exported amounts are 200 then 100. Reversing the sort changes the order but preserves the ratio.
 

@@ -1,28 +1,20 @@
-# First release candidate · 0.1.0
+# First npm release · 0.1.0
 
-**Unpublished on npm.** These are final-version candidate archives, not a SemVer prerelease. Public access in a manifest does not publish a package. The site remains private in npm. See the [maintainer checklist](maintainers.md#package-release) for ownership and recovery.
+**Published on npm.** The registry returned 0.1.0 for Core, Data and React. All three SHA-512 integrity values matched the approved inventory. A clean registry consumer resolved a single Core 0.1.0 for React and passed `parseDocument`, React SSR and Data export checks. The [Context7 index](https://context7.com/hbx12/markflow) returned streaming examples for `/hbx12/markflow`. Trusted Publishing is not configured yet. Do not republish these versions.
 
 ## Manifest review
 
 Each library manifest has version `0.1.0`, omits `private` and sets `"publishConfig": { "access": "public" }`. Verify ESM, Apache-2.0, the public declarations, file lists and repository directory under `git+https://github.com/hbx12/Markflow.git`.
 
-| Manifest | Candidate archive | Runtime contract |
+| Manifest | Published archive | Runtime contract |
 | --- | --- | --- |
 | [@markflowjs/core](../packages/core/package.json) | `markflowjs-core-0.1.0.tgz` | Keep `@types/mdast` 4.0.4, `mdast-util-from-markdown` 2.1.0, `mdast-util-gfm` 3.1.0 and `micromark-extension-gfm` 3.0.0. No peers. |
 | [@markflowjs/data](../packages/data/package.json) | `markflowjs-data-0.1.0.tgz` | No runtime dependencies or peers. |
 | [@markflowjs/react](../packages/react/package.json) | `markflowjs-react-0.1.0.tgz` | Require peers `@markflowjs/core` **exactly 0.1.0** and `react` ^19.0.0. Keep `shiki` ^4.8.2 optional via `peerDependenciesMeta`. |
 
-## Candidate gates
-
-- [ ] Confirm npm organization membership, publish rights for each name, public access and owner approval. A registry 404 does not reserve a name. Do not publish a test version or placeholder.
-- [ ] Refresh the three package locks and site lock using the reviewed npm version. Keep the site private with its local package copies. Preserve the React lock's local Core resolution during bootstrap. Check each lock root against its manifest and every installed Markflow entry against 0.1.0. Reject unrelated dependency drift. Local file references may occur in development locks and site dependencies only.
-- [ ] Update snapshot assertions in [the checker](../scripts/check.py), [tutorial verification](../site/check_tutorial.py), sample archive paths, bilingual guides, catalog, reference generator, Context7 config, site labels, security policy and README. Regenerate the reference and check for stale version claims. Keep unpublished wording until registry verification.
-- [ ] Run the [full suite](../CONTRIBUTING.md#test-your-change) from a clean checkout using frozen locks. Compare dry-run and actual pack contents, including declarations, notices and license. Inspect the packed manifests for names, versions, public access and no local dependency paths. Confirm one shared Core with `npm ls @markflowjs/core --all` in the archive consumer. Test Core and Data independently without React.
-- [ ] Retain the verified tarballs outside the checkout. Record the commit, approved tag `v0.1.0` and SHA-512 integrity for each archive. Recheck digests before any upload. Bootstrap only the approved real artifacts with interactive 2FA if required. Verify Core before React. Data can ship independently. Check registry integrity and clean installs before announcing availability.
-
 ## Reviewed artifacts
 
-Use Node 24 and npm 11. The candidate was packed with Node 24.22.3 and npm 11.19.1. Reproduce from the reviewed checkout with an empty sibling directory. Keep the archives and inventory outside Git.
+Use Node 24 and npm 11. The release was packed with Node 24.22.3 and npm 11.19.1. Reproduce from the reviewed source commit `258ffb52ff00888e18ca084c504cf46b9cf010d5` with an empty sibling directory. Keep the archives and inventory outside Git.
 
 ```sh
 mkdir ../markflowjs-0.1.0
@@ -39,30 +31,15 @@ fc8466489c26967dc398eaadb05faf47f7dc0cfb8acd7008caab18287ffeb3d9  markflowjs-dat
 8222dffb4012458abecd872ad662240b9dddd77ed2e24cc77758b3836cc66178  markflowjs-react-0.1.0.tgz
 ```
 
-## Manual bootstrap after approval and 2FA
-
-These commands write to the public registry. Run them **one at a time** only after verifying the owner, organization access, authentication, 2FA and release authorization. Use a trusted interactive terminal in the verified archive directory. Complete npm's prompts privately. Never put credentials or one-time codes on a command line. A registry version cannot be overwritten.
-
-Publish Core first. Check that the registry integrity matches the corresponding `integrity` in the reviewed inventory and that the package installs in a fresh consumer. Stop on any failure or unexpected version.
+## Verify the public registry
 
 ```sh
-npm publish ./markflowjs-core-0.1.0.tgz --access public --tag latest --ignore-scripts --registry=https://registry.npmjs.org/
-npm view @markflowjs/core@0.1.0 dist.integrity --registry=https://registry.npmjs.org/
+npm view @markflowjs/core@0.1.0 dist.integrity
+npm view @markflowjs/data@0.1.0 dist.integrity
+npm view @markflowjs/react@0.1.0 dist.integrity
 ```
 
-Data is independent. Apply the same checks.
-
-```sh
-npm publish ./markflowjs-data-0.1.0.tgz --access public --tag latest --ignore-scripts --registry=https://registry.npmjs.org/
-npm view @markflowjs/data@0.1.0 dist.integrity --registry=https://registry.npmjs.org/
-```
-
-Publish React only after verifying Core. Recheck peer resolution from the registry and rerun the starter before changing the unpublished status.
-
-```sh
-npm publish ./markflowjs-react-0.1.0.tgz --access public --tag latest --ignore-scripts --registry=https://registry.npmjs.org/
-npm view @markflowjs/react@0.1.0 dist.integrity --registry=https://registry.npmjs.org/
-```
+Compare each result with the corresponding archive's SHA-512 integrity. For an application check follow the [React starter](../reference/start.md) and run `npm ls @markflowjs/core --all`.
 
 ## Later trusted publishing
 

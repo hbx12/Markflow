@@ -2,9 +2,9 @@
 
 Use Markflow without React or JSX. Core turns Markdown into an immutable document. Your renderer decides which nodes to create. Data can compute a result from ordinary rows without importing Core.
 
-## Install two archives {#install}
+## Install Core and Data from npm {#install}
 
-From the checkout root, use Node 24, npm 11 and a POSIX shell such as Git Bash. This creates a temporary Vite application using local 0.1.0 archives. Keep the printed directory. Only the tools and third-party dependencies need a registry or warm cache.
+Use Node 24, npm 11 and a POSIX shell such as Git Bash. Keep the printed Vite application directory. This setup does not install React.
 
 {{sample:vanilla.sh}}
 

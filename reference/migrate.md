@@ -1,6 +1,6 @@
 # Migration
 
-Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Published on npm · [Reference](index.md)
 
 Keep the original renderer installed until you have verified the new view. Test the same Markdown, sequence and clipboard expectations in both paths.
 
@@ -30,7 +30,7 @@ Append only the new suffix. When your source emits the entire reply each time, u
 
 - Map custom components to renderBlock or a registry. Unified plugins and Streamdown plugin props do not transfer automatically. Opt into [copy](copy.md) and [Shiki](highlight.md) separately.
 
-- Check raw HTML, remote images, unfinished fences, Arabic selection and cancelled replies. See the shared stream (local site `#compare`) for a visual comparison. It uses Streamdown 2.8.4 with @streamdown/code 2.0.2 and default controls.
+- Check raw HTML, remote images, unfinished fences, Arabic selection and cancelled replies. See [the shared stream](https://hbx12.github.io/Markflow/#compare) for a visual comparison. It uses Streamdown 2.8.4 with @streamdown/code 2.0.2 and default controls.
 
 ## Roll back
 

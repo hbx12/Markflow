@@ -1,8 +1,8 @@
 # Vue and Svelte examples
 
-Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Published on npm · [Reference](index.md)
 
-Start with the [Vanilla application](vanilla.md). Stop Vite. Keep vanilla.mjs, the two archives and the host buttons. Pick one example per app. Both adapters receive real Core documents and display raw block text, including heading markers. These are local experiments with no framework package from Markflow.
+Start with the [Vanilla application](vanilla.md). Stop Vite. Keep vanilla.mjs, the installed packages and the host buttons. Pick one example per app. Both adapters receive real Core documents and display raw block text, including heading markers. These are local experiments with no framework package from Markflow.
 
 ## Vue 3
 

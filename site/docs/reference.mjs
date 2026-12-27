@@ -14,7 +14,7 @@ const pages = source.pages.en.map(page => expand(source, page))
 const files = new Map()
 const heading = label => label.toLowerCase().replace(/[^a-z0-9 -]/g, '').replaceAll(' ', '-')
 const version = '0.1.0'
-const stamp = 'Markflow ' + version + ' · Release candidate · Unpublished'
+const stamp = 'Markflow ' + version + ' · Published on npm'
 const code = text => '`' + text + '`'
 const link = page => '[' + page.title + '](' + page.slug + '.md)'
 
@@ -25,7 +25,7 @@ function localLinks(markdown) {
     assert(page && (!id || section), slug)
     return '](' + slug + '.md' + (section ? '#' + heading(section.label) : '') + ')'
   }).replace(/\[([^\]]+)\]\(#(experiments(?:\/[a-z-]+)?|play|compare)\)/g,
-    (_,label,route)=>label+' (local site '+code('#'+route)+')')
+    (_,label,route)=>'['+label+'](https://hbx12.github.io/Markflow/#'+route+')')
 }
 
 for (const page of pages) {
@@ -75,7 +75,7 @@ for (const name of ['core','data','react']) {
 
 const index = [
   '# Markflow developer reference', stamp,
-  'Generated from the bilingual site catalog. Use this English reference with the matching checkout. Start the local site with '+code('cd site && npm ci && npm run dev')+' in a trusted checkout. Site fragments open relative to the URL printed by Vite.',
+  'Generated from the bilingual site catalog. Use Context7 library ID /hbx12/markflow or visit https://hbx12.github.io/Markflow/#docs/start.',
   '## Questions to check before writing code',
   '- Which install path applies? [React](start.md) needs matching Core. [Vanilla](vanilla.md) uses Core and Data. [Vue and Svelte](hosts.md) supply their own text bindings.',
   '- Does the transport send cumulative text? Use a snapshot. Append deltas only. Verify '+code('gap 1')+' then '+code('finished Gate B4')+' in [Streaming](stream.md).',
@@ -90,6 +90,7 @@ files.set('index.md',index.join('\n\n')+'\n')
 for (const [name,text] of files) {
   assert(!/\{\{(?:types|run|sample|preview):|\{#[a-z-]+\}|\]\(#/.test(text),name)
   for (const [,target] of text.matchAll(/\]\(([^)]+)\)/g)) {
+    if (target.startsWith('https://hbx12.github.io/Markflow/#')) continue
     if (['https://developercertificate.org/','https://www.apache.org/licenses/LICENSE-2.0'].includes(target)) continue
     const [path,id] = target.split('#')
     assert(files.has(path),name+' → '+target)

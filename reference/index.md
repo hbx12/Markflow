@@ -1,8 +1,8 @@
 # Markflow developer reference
 
-Markflow 0.1.0 · Release candidate · Unpublished
+Markflow 0.1.0 · Published on npm
 
-Generated from the bilingual site catalog. Use this English reference with the matching checkout. Start the local site with `cd site && npm ci && npm run dev` in a trusted checkout. Site fragments open relative to the URL printed by Vite.
+Generated from the bilingual site catalog. Use Context7 library ID /hbx12/markflow or visit https://hbx12.github.io/Markflow/#docs/start.
 
 ## Questions to check before writing code
 

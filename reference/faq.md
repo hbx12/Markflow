@@ -1,12 +1,12 @@
 # Troubleshooting
 
-Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Published on npm · [Reference](index.md)
 
 Reproduce a problem with a short synthetic message and the exact event sequence. Avoid sharing real prompts, credentials or private IDs.
 
 ## Why is the page blank?
 
-Check the terminal directory, index.html script path and browser console. Repack all archives from the same checkout in a fresh directory after a local package change. A new 0.1.0 archive can differ despite an identical version string.
+Check the working directory, index.html script path and browser console. Run `npm ls @markflowjs/core` and check that the renderer shares the matching Core version.
 
 ## Why does my reply repeat or freeze?
 

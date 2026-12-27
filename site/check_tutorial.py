@@ -1,4 +1,6 @@
 """Verify copied, source-matched guide examples in an isolated local installation."""
+import base64
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -29,9 +31,26 @@ outputs = {
 
 
 def install(tmp, script):
+    source = samples / script
+    if len(sys.argv) > 2:
+        # Release checks must exercise the tested tarballs, even before a version exists on npm.
+        text = source.read_text()
+        for name in ("core", "data", "react"):
+            spec = f"@markflowjs/{name}@0.1.0"
+            if spec in text:
+                archive = f"markflowjs-{name}-0.1.0.tgz"
+                shutil.copyfile(Path(sys.argv[2]) / archive, tmp / archive)
+                text = text.replace(spec, f'"$TMPDIR/{archive}"')
+        source = tmp / script
+        source.write_text(text)
     subprocess.run(["sh", "-ec", '. "$1"\nprintf "%s" "$app" > "$TMPDIR/location"',
-                    "sh", samples / script], cwd=site.parent, check=True)
+                    "sh", source], cwd=site.parent, check=True)
     return Path((tmp / "location").read_text())
+
+
+def integrity(app, package):
+    lock = json.loads((app / "package-lock.json").read_bytes())
+    return lock["packages"]["node_modules/@markflowjs/" + package]["integrity"]
 
 
 def setup(tmp):
@@ -43,9 +62,9 @@ def setup(tmp):
         path = app / "node_modules/@markflowjs" / package
         assert path.is_dir() and path.resolve() == path
         if len(sys.argv) > 2:
-            archive = f"markflowjs-{package}-0.1.0.tgz"
-            if (app / archive).read_bytes() != (Path(sys.argv[2]) / archive).read_bytes():
-                raise ValueError(archive)
+            archive = Path(sys.argv[2]) / f"markflowjs-{package}-0.1.0.tgz"
+            assert integrity(app, package) == "sha512-" + base64.b64encode(
+                hashlib.sha512(archive.read_bytes()).digest()).decode()
     subprocess.run(["npm", "ls", "@markflowjs/core", "--all"], cwd=app, check=True)
     check = ("const parent = import.meta.resolve('@markflowjs/react');"
              "if(import.meta.resolve('@markflowjs/core', parent) !== import.meta.resolve('@markflowjs/core')) "
@@ -63,7 +82,7 @@ def setup(tmp):
     for key, expected in outputs.items():
         result = subprocess.check_output(["node", key + ".mjs"], cwd=app, text=True).strip()
         assert result == expected, (key, result)
-    print("Passed archive imports, strict TypeScript consumer and nine Node examples.")
+    print("Passed package imports, strict TypeScript consumer and nine Node examples.")
     return app
 
 def journey(page, base):
@@ -215,8 +234,7 @@ def verify_host(app, host):
 def verify_vanilla(tmp, react):
     app = install(tmp, "vanilla.sh")
     for package in ("core", "data"):
-        archive = f"markflowjs-{package}-0.1.0.tgz"
-        assert (app / archive).read_bytes() == (react / archive).read_bytes()
+        assert integrity(app, package) == integrity(react, package)
     for file in ["vanilla.mjs", "view.mjs", "typed.mts"]:
         shutil.copyfile(copies / file, app / file)
     subprocess.run(["node", "node_modules/typescript/bin/tsc", "--strict", "--noEmit",

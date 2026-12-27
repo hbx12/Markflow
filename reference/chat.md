@@ -1,6 +1,6 @@
 # Build a mini chat
 
-Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Published on npm · [Reference](index.md)
 
 Use the [starter app](start.md). This exercise simulates an assistant locally with a fixed flight reply. No inference runs and the question stays in your browser.
 

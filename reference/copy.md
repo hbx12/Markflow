@@ -1,6 +1,6 @@
 # Copy controls
 
-Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Published on npm · [Reference](index.md)
 
 Copy is opt-in. Pass the boolean prop `copy` to Markflow for both code and tables, or configure each kind. The host still owns whole-message copy.
 

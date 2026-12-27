@@ -1,6 +1,6 @@
 # Icons & diagrams
 
-Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Published on npm · [Reference](index.md)
 
 The full renderer recognizes icons in prose and validated diagram fences. Use `@markflowjs/core/semantic` to inspect the same data outside React.
 
@@ -36,7 +36,7 @@ Expect one edge from Browser to Server. This static diagram has no playback cont
 
 ## Step diagrams
 
-In the [React starter](start.md), save **Steps.jsx** next to main.jsx. Import `{ Steps }` from `./Steps.jsx` and replace the Markflow element with `<Steps />`. Press تقدم to move from Browser to Server and verify 2 / 2. Try the step player (local site `#experiments/diagram`).
+In the [React starter](start.md), save **Steps.jsx** next to main.jsx. Import `{ Steps }` from `./Steps.jsx` and replace the Markflow element with `<Steps />`. Press تقدم to move from Browser to Server and verify 2 / 2. [Try the step player](https://hbx12.github.io/Markflow/#experiments/diagram).
 
 **Steps.jsx**
 
@@ -98,7 +98,7 @@ console.log(iconParts(text, text).find(part => typeof part !== 'string').label)
 
 Mermaid is a site adapter. In **site/Experiments.jsx**, pass a trusted palette to Flow, for example `palette={ { ...palette, stroke: '#126659', arrow: '#126659' } }`. The adapter accepts six-digit hex colors for surface, node, stroke, text, edge and arrow. Keep colors outside Markdown. The experiment lets you try your own accent and corners.
 
-Try the optional Mermaid adapter (local site `#experiments/mermaid`). It accepts one closed mermaid fence of up to 2,048 UTF-16 units with up to 24 simple flowchart edges. Disable the site adapter to inspect the source. Directives, URLs and arbitrary styles stay unsupported. The host redraws the sanitized image on color changes.
+[Try the optional Mermaid adapter](https://hbx12.github.io/Markflow/#experiments/mermaid). It accepts one closed mermaid fence of up to 2,048 UTF-16 units with up to 24 simple flowchart edges. Disable the site adapter to inspect the source. Directives, URLs and arbitrary styles stay unsupported. The host redraws the sanitized image on color changes.
 
 The JSON body is limited to 32 KiB and eight nesting levels. Use 1–24 unique nodes, up to 48 edges with known endpoints and no groups beyond an empty list. IDs allow 1–64 Unicode letters or numbers and underscore, colon, dot or hyphen. Labels are nonblank, up to 256 UTF-16 units, without control or bidi override characters. D2 needs 1–48 unique steps with text and distinct existing node IDs in each nonempty focus list.
 

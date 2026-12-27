@@ -1,12 +1,12 @@
 # Overview
 
-Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Published on npm · [Reference](index.md)
 
 Markflow turns Markdown into a document you can inspect, update and render. Start with one complete reply, then replace the string with events as they arrive.
 
 ## Choose a path
 
-Start with a local checkout. Version `0.1.0` is unpublished. Choose one setup below. Use the editor (local site `#play`) for free-form input or experiments (local site `#experiments`) for guided controls.
+Version `0.1.0` is available on npm. Choose one setup below. Use [the editor](https://hbx12.github.io/Markflow/#play) for free-form input or [experiments](https://hbx12.github.io/Markflow/#experiments) for guided controls.
 
 - [Start with React](start.md) for the optional UI.
 
@@ -26,10 +26,10 @@ For plain CommonMark, pair [commonmark and basic](react.md#minimal-renderer). Ad
 
 ## What you can rely on
 
-These guides cover the local **0.1.0** snapshot. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](compatibility.md) before integrating and [security](safety.md) before displaying model output.
+These guides cover version **0.1.0**. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](compatibility.md) before integrating and [security](safety.md) before displaying model output.
 
 ## Work with a coding assistant
 
 Copy Markdown includes file names, commands and expanded declarations. Pair [your setup](start.md) or [Vanilla](vanilla.md) with a feature guide. Ask for imports, file changes, a synthetic test and the expected result for this exact snapshot. For example, ask the assistant to recover a missed event with a snapshot and verify the result in [Streaming](stream.md).
 
-For offline use, open `reference/index.md` in the checkout. Verify the repository and version before trusting any external lookup. Never send private code or live conversations to a documentation service.
+Use Context7 library ID `/hbx12/markflow`. For offline use, open `reference/index.md` in the checkout. Verify the repository and version before trusting any external lookup. Never send private code or live conversations to a documentation service.

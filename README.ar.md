@@ -6,7 +6,11 @@
 
 تخيّل أن أول دفعة من رد المحادثة تنتهي عند `**`، ثم تصل كلمة ورمزا الإغلاق في الدفعة التالية. يحتفظ Markflow بالنص كما وصل، ويحدّث بنية المستند مع كل دفعة مقبولة. تقدر تعرض النتيجة المنسقة للمستخدم وتنسخ النص الأصلي بعلامات التنسيق.
 
-**النسخة المرشحة 0.1.0 غير منشورة على npm.** الأمثلة تستخدم بيانات تجريبية ولا تحتاج حساب نموذج أو مفتاح API. اختر «العربية» من شريط الموقع لقراءة الأدلة بالعربي. ملفات المرجع داخل المستودع بالإنجليزية.
+**إصدار 0.1.0 متاح على npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react)
+
+استخدم معرّف المكتبة `/hbx12/markflow` في [Context7](https://context7.com/hbx12/markflow) وراجع الإجابات مع [مرجع الإصدار](reference/index.md).
+
+الأمثلة تستخدم بيانات تجريبية ولا تحتاج حساب نموذج أو مفتاح API. اختر «العربية» من شريط الموقع لقراءة الأدلة بالعربي. ملفات المرجع داخل المستودع بالإنجليزية.
 
 جرّب نصك في [المحرر](https://hbx12.github.io/Markflow/#play)، واستكشف [١٤ تجربة تفاعلية](https://hbx12.github.io/Markflow/#experiments) أو [قارن العرض مع Streamdown](https://hbx12.github.io/Markflow/#compare) باستخدام الدفعات نفسها.
 
@@ -21,16 +25,15 @@
 
 ## شغّل أول رسالة
 
-من جذر المستودع، استخدم Node.js 24 وnpm 11 مع Bash أو PowerShell. اختر مجلدًا جديدًا بجوار المشروع. يحتاج npm إلى تنزيل تبعيات الطرف الثالث أو توفرها في المخبأ المحلي.
+استخدم Node.js 24 وnpm 11 مع Bash أو PowerShell. ابدأ بالنواة وحدها في مجلد جديد دون استنساخ المستودع.
 
 </div>
 
 ```sh
-mkdir ../reply-ar
-npm pack ./packages/core --pack-destination ../reply-ar
-cd ../reply-ar
+mkdir reply-ar
+cd reply-ar
 npm init -y
-npm install ./markflowjs-core-0.1.0.tgz
+npm install --save-exact @markflowjs/core@0.1.0
 ```
 
 <div dir="rtl">
@@ -58,7 +61,17 @@ console.log(doc.source)
 
 ## العربية واتجاه النص والتخصيص
 
-بعد إعداد [تطبيق React من الأرشيفات المحلية](reference/start.md)، احفظ المكوّن التالي في `Reply.jsx`. استورده في `main.jsx` واعرضه باستخدام `<Reply />`.
+لتجربة الحزم الثلاث في مشروع متصفح، ثبّتها مع React 19. حزمة البيانات اختيارية، ويتطلب العارض النواة بإصدار 0.1.0 بالضبط.
+
+</div>
+
+```sh
+npm install --save-exact @markflowjs/core@0.1.0 @markflowjs/data@0.1.0 @markflowjs/react@0.1.0 react@19 react-dom@19
+```
+
+<div dir="rtl">
+
+بعد إعداد [تطبيق React من npm](reference/start.md)، احفظ المكوّن التالي في `Reply.jsx`. استورده في `main.jsx` واعرضه باستخدام `<Reply />`.
 
 </div>
 

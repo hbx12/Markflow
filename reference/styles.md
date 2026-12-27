@@ -1,6 +1,6 @@
 # Renderer & Headless
 
-Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Published on npm · [Reference](index.md)
 
 Choose the layer you want to own. The same document can be rendered with default styles or with your own components.
 
@@ -59,4 +59,4 @@ Save app.css beside main.jsx and add `import './app.css'` after the theme import
 - Radius affects tables, code, quotes, controls and diagram nodes. Font is a CSS font shorthand. Mono is a family list. Code and code-panel apply to plain code and headers. Choose a matching [Shiki theme](highlight.md) separately.
 - A standard table sits inside `[data-markflow-table]` for horizontal scrolling. In Headless mode apply overflow yourself. [Table copy](copy.md) uses the original Markdown.
 
-Try changing the accent and corners (local site `#experiments/styles`). See [diagram controls](diagram.md#step-diagrams) for icon overrides or static output.
+[Try changing the accent and corners](https://hbx12.github.io/Markflow/#experiments/styles). See [diagram controls](diagram.md#step-diagrams) for icon overrides or static output.

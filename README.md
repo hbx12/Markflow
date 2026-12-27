@@ -16,7 +16,9 @@
 
 Markflow is a streaming Markdown engine for JavaScript and TypeScript. It keeps the source and the parsed document together as an AI chat reply arrives, even when a chunk ends halfway through a link or code fence.
 
-**0.1.0 release candidate · Unpublished on npm** — [Try Core from a local archive](#stream-your-first-reply). The examples use synthetic replies and need no model account. Download counts will appear only after registry verification.
+**0.1.0 on npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react) · [Try Core](#stream-your-first-reply)
+
+The examples use synthetic replies and need no model account.
 
 [![A user asks about cache hits. The reply includes a Markdown table and highlighted TypeScript.](assets/markflow.webp)](#watch-a-reply-take-shape)
 
@@ -59,14 +61,13 @@ Explore the [Markflow website](https://hbx12.github.io/Markflow/) in English or 
 
 ## Stream your first reply
 
-Use **Node.js 24 and npm 11** in Bash or PowerShell. npm needs third-party dependencies from the registry or a populated cache. From the **checkout root**, pack Core into a fresh folder. Choose a new folder name if `reply-demo` already exists next to the checkout. Use one checkout for all related packages.
+Use **Node.js 24 and npm 11** in Bash or PowerShell. Start with Core alone in a new folder.
 
 ```sh
-mkdir ../reply-demo
-npm pack ./packages/core --pack-destination ../reply-demo
-cd ../reply-demo
+mkdir reply-demo
+cd reply-demo
 npm init -y
-npm install ./markflowjs-core-0.1.0.tgz
+npm install --save-exact @markflowjs/core@0.1.0
 ```
 
 Save this as `reply.mjs` in that folder and run `node reply.mjs`.
@@ -87,7 +88,13 @@ Expect `finished البوابة **B4**`. The stars stay in the source. A Markdow
 
 ## Arabic, RTL and custom rendering
 
-In the [local React starter](reference/start.md), save this as `Reply.jsx` and render `<Reply />` from `main.jsx`. The host sets the reading direction and language. Paragraphs detect their own direction and code stays LTR.
+For the full example set in a browser project, install all three packages. Data is optional. React requires Core 0.1.0 and React 19.
+
+```sh
+npm install --save-exact @markflowjs/core@0.1.0 @markflowjs/data@0.1.0 @markflowjs/react@0.1.0 react@19 react-dom@19
+```
+
+In the [React starter](reference/start.md), save this as `Reply.jsx` and render `<Reply />` from `main.jsx`. The host sets the reading direction and language. Paragraphs detect their own direction and code stays LTR.
 
 ```jsx
 import React from 'react'
@@ -128,7 +135,7 @@ Follow the [Vanilla JavaScript and TypeScript guide](reference/vanilla.md) to le
 
 Follow the [test setup](CONTRIBUTING.md#test-your-change) in a trusted checkout. Run `python3 scripts/check.py --packages` for unit and archive checks or `python3 scripts/check.py` for the full browser and consumer journey. The full run replaces the browser clipboard.
 
-The [reference index](reference/index.md) includes expanded samples and declarations for developers and agents. [context7.json](context7.json) selects the local reference for potential indexing.
+The [reference index](reference/index.md) includes expanded samples and declarations for developers and agents. Use [Context7](https://context7.com/hbx12/markflow) with library ID `/hbx12/markflow`. Check generated advice against the 0.1.0 reference.
 
 [Contributor checks](.github/workflows/checks.yml) skip private repositories. The workflow checks pull requests, pushes to main and manual runs. The [maintainer checklist](docs/maintainers.md) covers separate release decisions.
 

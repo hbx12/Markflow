@@ -1,22 +1,21 @@
 # Vanilla JavaScript & TypeScript
 
-Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Published on npm · [Reference](index.md)
 
 Use Markflow without React or JSX. Core turns Markdown into an immutable document. Your renderer decides which nodes to create. Data can compute a result from ordinary rows without importing Core.
 
-## Install two archives
+## Install Core and Data from npm
 
-From the checkout root, use Node 24, npm 11 and a POSIX shell such as Git Bash. This creates a temporary Vite application using local 0.1.0 archives. Keep the printed directory. Only the tools and third-party dependencies need a registry or warm cache.
+Use Node 24, npm 11 and a POSIX shell such as Git Bash. Keep the printed Vite application directory. This setup does not install React.
 
 **vanilla.sh**
 
 ~~~~sh
 app=$(mktemp -d)
-npm pack ./packages/core ./packages/data --pack-destination "$app"
 cd "$app"
 pwd
 npm init -y
-npm install ./markflowjs-core-0.1.0.tgz ./markflowjs-data-0.1.0.tgz
+npm install --save-exact @markflowjs/core@0.1.0 @markflowjs/data@0.1.0
 npm install -D vite@8.4.6 typescript@5.9.3
 echo '<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><title>Local stream</title><main></main><script type="module" src="./vanilla.mjs"></script></html>' > index.html
 ~~~~

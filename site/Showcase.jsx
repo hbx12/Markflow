@@ -128,8 +128,8 @@ export function Reply({ text }) {
         <div>
           <div className="eyebrow">03 / {t('Integration','الدمج')}</div>
           <h2>{t('Start with one reply.','ابدأ برد واحد.')}</h2>
-          <p>{t('After local installation, pass a complete Markdown string to this React component.',
-            'بعد التثبيت المحلي، مرّر نص ماركداون كاملًا إلى مكوّن React هذا.')}</p>
+          <p>{t('After installation from npm, pass a complete Markdown string to this React component.',
+            'بعد التثبيت من npm، مرّر نص ماركداون كاملًا إلى مكوّن React هذا.')}</p>
           <div className="actions"><a className="primary" href="#docs/start">{t('Installation guide','دليل التثبيت')} <Icon name="arrow"/></a></div>
         </div>
         <div className="snippet">

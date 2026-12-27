@@ -1,12 +1,12 @@
 # Host actions
 
-Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Published on npm · [Reference](index.md)
 
 An action is a decision by the host. Markdown can describe a booking but cannot confirm it. Even a fenced action request stays text or code.
 
 ## Require an explicit gesture
 
-Try local review (local site `#experiments/action`). Enter a synthetic alias and select 6B. Request, reject and retry. Only approval moves 2C to 6B. Undo restores 2C locally. A real reversal requires its own authorized operation.
+[Try local review](https://hbx12.github.io/Markflow/#experiments/action). Enter a synthetic alias and select 6B. Request, reject and retry. Only approval moves 2C to 6B. Undo restores 2C locally. A real reversal requires its own authorized operation.
 
 Save **Receipt.jsx**. Supply document, a host-owned allowed boolean and an onConfirm promise-returning callback. Use a new React key per request. With allowed false there is no button. A rejected promise shows Retry and a successful one disables further submissions. This is application code.
 

@@ -1,21 +1,21 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
 
-**0.1.0 release candidate** · Unpublished on npm. The three local archives carry the target version. No GitHub release or release date is implied.
+**Published on npm.** Build streaming Markdown replies with framework-independent Core, optional React rendering and standalone Data utilities. Try the [React](reference/start.md) or [Vanilla](reference/vanilla.md) starter.
 
 ### Packaging
 
-- Core, Data and React target public access under `@markflowjs`. React requires Core exactly 0.1.0 and React 19. Shiki remains an optional peer.
-- The local setup guides use the candidate tarballs. See the [first-release checklist](docs/first-release.md) for verification and release gates.
+- Core, Data and React are available under `@markflowjs`. React requires Core exactly 0.1.0 and React 19. Shiki remains an optional peer.
+- The three npm SHA-512 integrity values match the reviewed archives. A clean registry install shared one Core instance and passed parsing, React server rendering and Data export checks. See the [verification record](docs/first-release.md).
 
-### Available in the checkout
+### Highlights
 
 - [Core](reference/core.md) parses Markdown and GFM, preserves source and handles ordered stream events, snapshots, cancellation and generation changes. A CommonMark entry and optional inspector are available separately.
 - [React](reference/react.md) renders mixed-direction replies, tables, icons and step diagrams. Hosts can opt into copy controls, language headers and Shiki highlighting during streaming, or supply their own rendering.
 - [Data](reference/data.md) validates typed rows and provides sorting, projection and ratios with explicit zero-denominator handling.
 - [Host integrations](reference/actions.md) separate interactive requests from authorization. Saved messages support read-only display with trusted sources and tool results.
-- English and Arabic guides cover local archives, standalone consumers, a playground and interactive experiments. Package names use the `@markflowjs` scope.
+- English and Arabic guides cover npm installation, standalone consumers, a playground and interactive experiments. Package names use the `@markflowjs` scope.
 
 ### Boundaries
 

@@ -1,8 +1,8 @@
 # Compatibility
 
-Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Published on npm · [Reference](index.md)
 
-The local 0.1.0 snapshot is under development. Keep packages and declarations from the same checkout and pin your tested dependencies.
+Install Markflow 0.1.0 from npm and use the bundled TypeScript declarations.
 
 ## Tested scope
 
@@ -18,4 +18,4 @@ Core is independent of React. Basic local HTML, Vue, Svelte and Web Component ex
 
 ## Open checks
 
-Spoken VoiceOver verification, Context7 indexing of the correct project, publication and independent developer adoption are unverified. No performance ranking or general cross-browser guarantee follows from the local fixtures.
+Spoken VoiceOver verification and independent developer adoption remain unverified. The fixtures establish no performance ranking or general cross-browser guarantee.

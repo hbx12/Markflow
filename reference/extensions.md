@@ -1,6 +1,6 @@
 # Extension registry
 
-Markflow 0.1.0 · Release candidate · Unpublished · [Reference](index.md)
+Markflow 0.1.0 · Published on npm · [Reference](index.md)
 
 `createExtensions()` from `@markflowjs/react/extensions` returns an empty immutable registry. Keep the returned value after each add or replace. Spread registry.props into Markflow to install renderBlock and renderIcon.
 
@@ -35,7 +35,7 @@ const html = renderToStaticMarkup(h(Markflow, { document, ...registry.props }))
 console.log(html.includes('✈'), html.includes('<em>B4</em>'))
 ~~~~
 
-For an icon replacement, call replace with the same kind, id, version and source plus a new render function. Keep the returned registry. Try an unregistered version (local site `#experiments/registry`).
+For an icon replacement, call replace with the same kind, id, version and source plus a new render function. Keep the returned registry. [Try an unregistered version](https://hbx12.github.io/Markflow/#experiments/registry).
 
 ## Contract
 
