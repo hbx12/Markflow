@@ -11,20 +11,37 @@
   <a href="LICENSE">Apache 2.0</a>
 </p>
 
-[![Markflow home screen with a mint wave, Get started and Playground controls](assets/markflow.webp)](#run-the-playground)
+[![A streaming cache analysis with highlighted TypeScript, a regional traffic table and a hit ratio](assets/markflow.webp)](#watch-a-reply-take-shape)
 
 A token can land halfway through a link, an Arabic sentence or a line of TypeScript. Markflow turns successive chunks into a document you can render, inspect and replay. Use Core on its own, add the React renderer or build a view with your own DOM components.
 
 **Local development · 0.0.0** — The packages are unpublished. The demos use synthetic data and run without a model account.
 
+## What you can build
+
+| Capability | How it works |
+| --- | --- |
+| **Streaming chat** | [Typed events](reference/stream.md) append deltas or replace cumulative snapshots. Finish or cancel a generation, start a fresh one to retry, and [replay saved replies](reference/chat.md). Inspect transitions with the [optional inspector](reference/inspector.md). |
+| **Multilingual Markdown** | Render headings, lists, quotes, links, inline code and GFM tables and tasks. [Arabic, RTL and mixed text](reference/formats.md) can share a reply with left-to-right code. Keep the original Markdown for copy and history. |
+| **Code and tables** | [Optional Shiki](reference/highlight.md) colors supported languages while a fence is open. Unknown languages stay readable. Enable language headers and [copy controls](reference/copy.md) for raw code and Markdown tables. |
+| **Your own interface** | Choose [theme variables, custom block rendering or headless output](reference/styles.md). Use the [basic React entry](reference/react.md) for a smaller rendering surface. Core and Data work independently of React. |
+| **Interactive responses** | Add [semantic icons and step diagrams](reference/diagram.md), register [trusted components](reference/extensions.md) and let the host [approve or reject requests](reference/actions.md). Restore [sources and tool results](reference/messages.md) without repeating actions. |
+| **Reports** | [Data](reference/data.md) validates rows and supports sorting, projection and ratios. Your application owns chart drawing and filter controls. |
+
 ## Watch a reply take shape
+
+This recording comes from a standalone React app installed from the three local archives. A synthetic assistant streams a cache analysis. Watch the copy icon change before the TypeScript block closes, then follow the request through three nodes.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="site/public/media/stream.webp">
-  <img src="assets/stream.gif" width="960" alt="A TypeScript block gains syntax colors while still open. After it finishes, the diagram advances from browser to server to storage.">
+  <img src="assets/stream.gif" width="1152" alt="A TypeScript block gains syntax colors while still open. After it finishes, the diagram advances from browser to edge to origin.">
 </picture>
 
-[Replay the silent clip · 11 seconds](site/public/media/stream.mp4) · [Inspect the still frame](site/public/media/stream.webp) · [Enable highlighting](reference/highlight.md)
+[Replay the silent clip · 12 seconds](site/public/media/stream.mp4) · [Inspect the still frame](site/public/media/stream.webp) · [Enable highlighting](reference/highlight.md)
+
+![The same app in a light layout with a violet accent, step controls and a traffic report](assets/request-path.webp)
+
+The host switches layouts and supplies both palettes. Markflow renders the Markdown, copy buttons and diagram. The host draws the bars from the two Data rows. The combined hit ratio is (72 + 18) / (80 + 20) = **0.90**.
 
 ## Run the playground
 
@@ -46,8 +63,6 @@ Open the local URL printed by Vite. Append a route below or use the navigation. 
 | `#experiments/report` | Filter sales rows, sort them and inspect a zero denominator. |
 | `#compare` | Replay the same chunks through Markflow and Streamdown. Compare rendering behavior without inferring speed. |
 | `#docs/start` | Copy a complete example in English or Arabic. |
-
-![Arabic light mode with right-to-left diagram controls and the original JSON alongside the result](assets/steps-ar.webp)
 
 ## Stream your first reply
 
@@ -76,6 +91,32 @@ console.log(doc.phase, doc.source)
 ```
 
 Expect `finished البوابة **B4**`. The stars stay in the source. A Markdown renderer shows **B4** in bold. Use [snapshot events](reference/stream.md) if the transport repeats the full reply. Core reparses the accumulated text on accepted updates. Measure long replies in your own application.
+
+## Arabic, RTL and custom rendering
+
+In the [local React starter](reference/start.md), save this as `Reply.jsx` and render `<Reply />` from `main.jsx`. The host sets the reading direction and language. Paragraphs detect their own direction and code stays LTR.
+
+```jsx
+import React from 'react'
+import { parseDocument } from '@markflow/core'
+import { Markflow } from '@markflow/react'
+import '@markflow/react/theme.css'
+
+export default function Reply() {
+  const doc = parseDocument('## حالة الطلب\n\nتم إرسال **B4** بنجاح.\n\n~~~js\nconst gate = "B4"\n~~~')
+  return (
+    <section lang="ar" dir="rtl" style={{
+      '--markflow-accent': '#6741c4',
+      '--markflow-radius': '12px',
+      '--markflow-font': '1rem/1.8 system-ui, sans-serif'
+    }}>
+      <Markflow document={doc} codeHeader copy />
+    </section>
+  )
+}
+```
+
+Set panel, border, text, code and focus colors on the same parent. Omit `copy` or `codeHeader` to remove those controls. Pass `steps={false}` to hide playback controls. Use `renderBlock` for a trusted replacement or `headless` to omit the wrapper and native copy UI. Highlighting requires a [separate adapter](reference/highlight.md). The example above uses plain code.
 
 ## Choose your rendering path
 
