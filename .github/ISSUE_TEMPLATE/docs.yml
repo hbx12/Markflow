@@ -1,0 +1,34 @@
+name: Documentation feedback
+description: Flag a gap in a guide, translation, code sample or generated reference.
+title: "[Docs] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove private links, messages and tokens. Use [SECURITY.md](https://github.com/hbx12/Markflow/blob/main/SECURITY.md) for security concerns.
+  - type: input
+    id: location
+    attributes:
+      label: Guide, section or file
+      placeholder: "Example: #docs/stream/bytes or reference/stream.md"
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Affected content
+      options: [English, Arabic, Both languages, Generated reference]
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What was confusing or incorrect?
+      description: For a failing sample include the commit, working directory, command and redacted output.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested improvement
+      description: What result or explanation would help the next reader?

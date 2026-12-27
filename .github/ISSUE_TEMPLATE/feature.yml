@@ -1,0 +1,34 @@
+name: Feature request
+description: Explain a use case or a missing capability.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a synthetic example. Follow [SECURITY.md](https://github.com/hbx12/Markflow/blob/main/SECURITY.md) for vulnerabilities.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to build?
+      description: Describe the user, the current behavior and the constraint you hit.
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where would this help?
+      options: [Core, Data, React, Host integration, Site, Unsure]
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Provide a small example and an observable success condition.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and trade-offs
+      description: What have you tried? Consider host customization, fallback, accessibility, bundle size and compatibility.

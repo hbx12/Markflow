@@ -1,40 +1,84 @@
-# Markflow
+# <img src="site/mark.svg" width="38" alt=""> Markflow
 
-Render streaming Markdown in React, inspect immutable documents in JavaScript or compute ratios from typed rows. This is a local development snapshot. It does not require a published Markflow package or model account.
+Turn Markdown arriving in chunks into a document your application can render, inspect and replay. Keep the original source available for copying, even while a code fence is open.
 
-- [Core](packages/core/README.md) owns Markdown, revisions and events. [Read the document contract](docs/en/contract.md).
-- [React](packages/react/README.md) renders the document with optional styling, block copy, extensions and highlighting.
-- [Data](packages/data/README.md) works independently of Core and React.
+[Developer reference](reference/index.md) · [First React render](reference/start.md) · [Without React](reference/vanilla.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-## Find the right API
+**Development snapshot · 0.0.0** — The three packages are unpublished. Use local archives from the same checkout. The examples run with synthetic data and require no model account.
 
-Open the [developer reference](reference/index.md) for the public import inventory, code samples and declarations. The [step player](reference/diagram.md), [copy controls](reference/copy.md) and [theme variables](reference/styles.md) are configurable. The Vue and Svelte examples are host text views. The optional Mermaid and math previews belong to the site.
+## Try the bilingual site
 
-## Start the site
-
-Use Node 24 and npm 11. Run these commands from the checkout root in a POSIX shell.
+From the repository root, use Node.js 24 and npm 11. npm needs access to third-party dependencies or a warm cache.
 
 ```sh
-for dir in packages/core packages/data packages/react; do
-  (cd "$dir" && npm ci && npm test) || exit 1
-done
 cd site
 npm ci
-npm run build
 npm run dev
 ```
 
-Open the printed URL with `#docs/start` for the local archive installation and first React render. Run its setup block from the checkout root in another terminal. Use `#docs/vanilla` for JavaScript and TypeScript without React, or `#docs/hosts` for optional Vue and Svelte clients. Explore the interactive catalog at `#experiments`. Try `#play` for an editable local stream, or `#compare` for synchronized renderer examples. The site uses local package copies. Repeat its installation after package changes.
+Open the URL printed by Vite. Choose English or Arabic, then try these routes.
 
-## Regenerate the reference
+| Route | What to try |
+| --- | --- |
+| `#play` | Paste a reply, slow down playback and cancel it midway. |
+| `#experiments/diagram` | Step through a request, change its colors and try an invalid node. |
+| `#experiments/report` | Filter rows and check the result when the order count is zero. |
+| `#compare` | Replay identical chunks through Markflow and Streamdown. This is a visual comparison, not a benchmark. |
+| `#docs/start` | Build a small React client, then add streaming and message history. |
 
-From the root after installing the site, run `node site/docs/reference.mjs --check`. After changing guide sources or APIs, reinstall local package copies in site, run `node site/docs/reference.mjs` and review the resulting Markdown diff. The owner configuration selects reference/ for documentation tools. It neither grants access nor establishes an indexed version.
+Stop the server with Ctrl+C. The site installs local package copies. Repeat `npm ci` in `site` after changing a package.
+
+## Stream your first reply
+
+Open a second terminal at the checkout root. The following POSIX shell commands pack Core, install it in a temporary app and run a complete example. On Windows use a Bash environment with Node and npm available.
+
+```sh
+app=$(mktemp -d)
+npm pack ./packages/core --pack-destination "$app"
+cd "$app"
+npm init -y
+npm install ./markflow-core-0.0.0.tgz
+node --input-type=module <<'JS'
+import { createDocument, applyInput } from '@markflow/core'
+
+const revision = { messageId: 'flight', generation: 1 }
+let doc = createDocument(revision)
+for (const text of ['البوابة **', 'B4**']) {
+  doc = applyInput(doc, { ...revision, kind: 'append', seq: doc.seq + 1, text })
+}
+doc = applyInput(doc, { ...revision, kind: 'finish', seq: doc.seq + 1 })
+console.log(doc.phase, doc.source)
+JS
+```
+
+Expect `finished البوابة **B4**`. The stars stay in the source. A Markdown renderer shows **B4** in bold. If your transport sends cumulative text, use a [snapshot instead of appending it](reference/stream.md). Core reparses the accumulated source on accepted updates. Measure long replies in your application.
+
+## Choose a package
+
+| Package | Role | Start here |
+| --- | --- | --- |
+| [@markflow/core](packages/core/README.md) | Immutable Markdown documents, revisions and stream events | [API](reference/core.md) · [Document contract](docs/en/contract.md) |
+| [@markflow/react](packages/react/README.md) | Optional React 19 renderer with the matching Core peer | [Copy](reference/copy.md) · [Shiki](reference/highlight.md) · [Styling](reference/styles.md) |
+| [@markflow/data](packages/data/README.md) | Typed rows, sorting, projection and exact ratios | [Report example](reference/data.md) |
+
+Use [Vanilla JavaScript or TypeScript](reference/vanilla.md) to own the DOM. The [Vue and Svelte examples](reference/hosts.md) use host text views. Mermaid and math use optional site adapters. See [compatibility](reference/compatibility.md) for the tested scope.
+
+Your host controls styling, trusted extensions, tool results and authorization. Markdown cannot approve an operation. Read the [rendering boundaries](reference/safety.md) before displaying untrusted input.
+
+## Documentation for developers and agents
+
+[Start with the reference index](reference/index.md). It lists public imports and includes expanded examples and declarations. [context7.json](context7.json) selects that reference for possible indexing. No external indexing is required to read it locally.
+
+After installing the site, run `node site/docs/reference.mjs --check` from the root. Edit the bilingual guide sources and regenerate the English reference as described in the [site guide](site/README.md).
 
 ## Verify the archives and tutorial
 
-From the built site directory, use Python 3, Python Playwright and Chromium on PATH. The browser checks overwrite the system clipboard. The tutorial checks copied files against their sources and installs all three local archives into a temporary application.
+Run the [package checks](CONTRIBUTING.md#test-your-change) first. For browser checks, install Python Playwright and put Chromium on PATH. The checks replace the clipboard. Run the commands below from the checkout root in a POSIX shell. The tutorial installs local archives and extra third-party dependencies in temporary applications.
 
 ```sh
+cd site
+npm ci
+npm run build
 copies=$(mktemp -d)
 python3 check.py "$copies"
 python3 check.py --lab
@@ -43,8 +87,8 @@ python3 check_eol.py
 python3 check_tutorial.py "$copies"
 ```
 
-See the [site guide](site/README.md) for more details. Keep actions and authorization in the host. Treat Markdown as untrusted input.
+## Community and license
 
-## License
+Read the [contribution guide and DCO](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md) and [private reporting guidance](SECURITY.md).
 
-See [Apache-2.0](LICENSE), [NOTICE](NOTICE), [third-party credits](ATTRIBUTION.md) and [contribution terms](CONTRIBUTING.md).
+Markflow is licensed under [Apache-2.0](LICENSE). Commercial use is free under its terms. See [NOTICE](NOTICE) and [third-party credits](ATTRIBUTION.md).
