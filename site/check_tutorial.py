@@ -156,7 +156,7 @@ def test_browser(app, visit):
             except OSError:
                 time.sleep(.1)
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
+            browser = pw.chromium.launch(executable_path=os.getenv("MARKFLOW_CHROMIUM") or None)
             page = browser.new_page()
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))

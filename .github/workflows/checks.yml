@@ -1,0 +1,38 @@
+name: Contributor checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    # Require an explicit JSON boolean. A missing field must never enable a runner.
+    if: github.event.repository.private == false && toJSON(github.event.repository.private) == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12.14'
+      - name: Install test tools
+        run: |
+          npm install --global npm@11.19.1 --ignore-scripts --no-audit --no-fund
+          python -m pip install -r scripts/requirements.txt
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Verify packages, site and clean consumers
+        run: python scripts/check.py

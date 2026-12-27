@@ -73,19 +73,9 @@ After installing the site, run `node site/docs/reference.mjs --check` from the r
 
 ## Verify the archives and tutorial
 
-Run the [package checks](CONTRIBUTING.md#test-your-change) first. For browser checks, install Python Playwright and put Chromium on PATH. The checks replace the clipboard. Run the commands below from the checkout root in a POSIX shell. The tutorial installs local archives and extra third-party dependencies in temporary applications.
+From the root of a trusted checkout, follow the [test setup](CONTRIBUTING.md#test-your-change) and run `python3 scripts/check.py`. For just the package suites and archive checks, run `python3 scripts/check.py --packages`. The full run builds the site, replaces the browser clipboard and installs the copied examples in temporary applications.
 
-```sh
-cd site
-npm ci
-npm run build
-copies=$(mktemp -d)
-python3 check.py "$copies"
-python3 check.py --lab
-python3 check.py --experiments
-python3 check_eol.py
-python3 check_tutorial.py "$copies"
-```
+[Contributor checks](.github/workflows/checks.yml) skip private repositories. After public access is approved, the workflow checks pull requests, pushes to main and manual runs when Actions is enabled. It has no publishing step. See the [maintainer checklist](docs/maintainers.md) for the separate release decisions.
 
 ## Community and license
 

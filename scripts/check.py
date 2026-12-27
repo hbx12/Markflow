@@ -1,0 +1,92 @@
+"""Check a trusted checkout, including the same tarballs installed by the guides."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+
+
+def run(folder, *args, capture=False):
+    print(f"[{folder.relative_to(ROOT)}]", *args, flush=True)
+    return subprocess.run(args, cwd=folder, check=True, text=True,
+                          stdout=subprocess.PIPE if capture else None).stdout
+
+
+def package(name, archives):
+    folder = ROOT / "packages" / name
+    run(folder, "npm", "ci")
+    run(folder, "npm", "test")
+    meta = json.loads((folder / "package.json").read_text())
+    assert meta["name"] == "@markflow/" + name
+    assert meta["private"] is True and meta["version"] == "0.0.0"
+    assert meta["license"] == "Apache-2.0"
+    assert meta["repository"] == dict(type="git", directory="packages/" + name,
+                                      url="git+https://github.com/hbx12/Markflow.git")
+    for field in ("dependencies", "peerDependencies", "optionalDependencies"):
+        assert not any(v.startswith(("file:", "link:", "workspace:")) for v in meta.get(field, {}).values())
+    if name == "react":
+        assert meta["peerDependencies"]["@markflow/core"] == "0.0.0"
+        assert meta["peerDependencies"]["react"] == "^19.0.0"
+        assert meta["peerDependenciesMeta"]["shiki"]["optional"] is True
+
+    expected = {"package.json", "README.md", "NOTICE", "LICENSE"}
+    for path in meta["files"]:
+        if path == "src":
+            expected.update("src/" + p.name for p in (folder / path).glob("*.js"))
+            expected.update("src/" + p.name for p in (folder / path).glob("*.d.ts"))
+        elif path not in expected:
+            assert Path(path).name == path and path.endswith((".js", ".d.ts", ".css"))
+            expected.add(path)
+    for entry in meta["exports"].values():
+        targets = [entry] if isinstance(entry, str) else [entry["types"], entry["import"]]
+        assert all(t.startswith("./") and t[2:] in expected for t in targets), entry
+    for option in (["--dry-run"], []):
+        result, = json.loads(run(folder, "npm", "pack", "--json", "--pack-destination",
+                                 str(archives), *option, capture=True))
+        paths = {f["path"] for f in result["files"]}
+        assert paths == expected, paths ^ expected
+    with tarfile.open(archives / f"markflow-{name}-0.0.0.tgz") as tar:
+        assert sorted(tar.getnames()) == sorted("package/" + p for p in expected)
+        for member in tar:
+            assert member.isfile()
+            path = member.name.removeprefix("package/")
+            base = ROOT if path in ("LICENSE", "NOTICE") else folder
+            assert tar.extractfile(member).read() == (base / path).read_bytes(), path
+    print(name, len(expected), result["integrity"], flush=True)
+
+
+def main():
+    if not __debug__ or os.getenv("PYTHONOPTIMIZE"):
+        sys.exit("Checks require Python assertions")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--packages", action="store_true", help="Only unit and archive checks")
+    args = parser.parse_args()
+    os.environ.update(npm_config_ignore_scripts="true", npm_config_audit="false", npm_config_fund="false")
+    with TemporaryDirectory() as temp:
+        archives = Path(temp)
+        for name in ("core", "data", "react"):
+            package(name, archives)
+        if args.packages:
+            return
+        run(SITE, "npm", "ci")
+        run(SITE, "node", "docs/reference.mjs", "--check")
+        config = json.loads((ROOT / "context7.json").read_text())
+        assert config["folders"] == ["reference"] and "reference" not in config["excludeFolders"]
+        assert config["$schema"] == "https://context7.com/schema/context7.json"
+        run(SITE, "npm", "run", "build")
+        copies = archives / "copies"
+        copies.mkdir()
+        for arg in (copies, "--lab", "--experiments"):
+            run(SITE, sys.executable, "check.py", str(arg))
+        run(SITE, sys.executable, "check_eol.py")
+        run(SITE, sys.executable, "check_tutorial.py", str(copies), str(archives))
+
+
+if __name__ == "__main__":
+    main()

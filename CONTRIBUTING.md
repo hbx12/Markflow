@@ -23,13 +23,27 @@ For a fork, sync main with the upstream project first. Use your own descriptive 
 
 ## Test your change
 
-Use Node.js 24 and npm 11. From the root in a POSIX shell, run the suite for each affected package. This loop runs all three.
+Use a trusted checkout on Linux with a POSIX shell. CI targets Ubuntu 24.04, Node.js 24.22.3, npm 11.19.1 and Python 3.12.14. Use WSL with Linux tools on Windows. Run from the root. The fast path only needs Node, npm and Python.
 
 ```sh
-for dir in packages/core packages/data packages/react; do
-  (cd "$dir" && npm ci && npm test) || exit 1
-done
+python3 scripts/check.py --packages
 ```
+
+For the complete run, set up a virtual environment outside the checkout. Playwright selects its matching Chromium headless shell. On a minimal Ubuntu machine, add `--with-deps` to the browser install if you approve system package installation.
+
+```sh
+python3 -m venv ../markflow-checks
+. ../markflow-checks/bin/activate
+python -m pip install -r scripts/requirements.txt
+python -m playwright install --only-shell chromium
+python scripts/check.py
+```
+
+The full run includes the fast path. It stops at the first failure. It refreshes local dependencies via `npm ci`, checks dry runs and real tarballs against source files and notices, verifies the generated reference and builds the site. Chromium tests both renderers, the playground, experiments, guide copy and CRLF input. Temporary apps verify matching archives, Core peer resolution, strict TypeScript, React and the Vanilla, Vue and Svelte samples. To debug with a system browser set `MARKFLOW_CHROMIUM` to its absolute executable path and report the version.
+
+Allow downloads from npm, PyPI and Playwright. Temporary consumer installs resolve transitive dependencies at run time. The browser checks overwrite clipboard contents. Install lifecycle scripts are disabled by the runner, but tests, examples and build tools execute checkout code. Review changes first and use an isolated environment without secrets. No provider credentials are needed.
+
+The [workflow](.github/workflows/checks.yml) uses read-only repository contents and skips jobs on private repositories. Run checks locally while private. Include the command and results in the PR and sign off your commits below.
 
 | Change | Evidence to include |
 | --- | --- |

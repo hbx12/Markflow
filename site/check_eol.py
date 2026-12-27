@@ -1,4 +1,5 @@
 """Check LF, CRLF and CR guide inputs in isolation. Replaces the clipboard."""
+import os
 from pathlib import Path
 import json
 import shutil
@@ -75,7 +76,7 @@ with tempfile.TemporaryDirectory() as temp:
     write("\r", "\ufeff")
     assert catalog(root) == expected
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
+        browser = pw.chromium.launch(executable_path=os.getenv("MARKFLOW_CHROMIUM") or None)
         sample = expected["samples"]["setup.sh"]
         write("\n")
         baseline = check_page(root, browser, [], sample)

@@ -1,4 +1,5 @@
 """Exercise the built static site from a project subdirectory."""
+import os
 from pathlib import Path
 from check_guides import guides
 from check_lab import playground
@@ -182,7 +183,7 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
     shutil.copytree(Path(__file__).parent/"dist", Path(folder)/"project")
     with ThreadingHTTPServer(("127.0.0.1",0),lambda *args: Handler(*args,directory=folder)) as server:
         Thread(target=server.serve_forever, daemon=True).start()
-        browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
+        browser = pw.chromium.launch(executable_path=os.getenv("MARKFLOW_CHROMIUM") or None)
         try:
             journey(browser, f"http://127.0.0.1:{server.server_port}/project/")
         finally:
