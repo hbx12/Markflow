@@ -8,6 +8,18 @@
 
 **إصدار 0.1.0 متاح على npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react)
 
+**تثبيت سريع في مشروع React 19**
+
+<div dir="ltr">
+
+```sh
+npm install @markflowjs/core @markflowjs/react
+```
+
+</div>
+
+للنواة فقط استخدم `npm install @markflowjs/core`. حزمة [البيانات](reference/data.md) اختيارية.
+
 استخدم معرّف المكتبة `/hbx12/markflow` في [Context7](https://context7.com/hbx12/markflow) وراجع الإجابات مع [مرجع الإصدار](reference/index.md).
 
 الأمثلة تستخدم بيانات تجريبية ولا تحتاج حساب نموذج أو مفتاح API. اختر «العربية» من شريط الموقع لقراءة الأدلة بالعربي. ملفات المرجع داخل المستودع بالإنجليزية.

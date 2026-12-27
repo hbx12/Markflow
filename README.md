@@ -18,6 +18,14 @@ Markflow is a streaming Markdown engine for JavaScript and TypeScript. It keeps 
 
 **0.1.0 on npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react) · [Try Core](#stream-your-first-reply)
 
+**Quick install for existing React 19 apps**
+
+```sh
+npm install @markflowjs/core @markflowjs/react
+```
+
+Core only: `npm install @markflowjs/core`. [Data](reference/data.md) is optional.
+
 The examples use synthetic replies and need no model account.
 
 [![A user asks about cache hits. The reply includes a Markdown table and highlighted TypeScript.](assets/markflow.webp)](#watch-a-reply-take-shape)

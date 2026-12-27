@@ -6,12 +6,13 @@ import './style.css'
 import './lab.css'
 import { Wave } from './Wave.jsx'
 import { Stream } from './Stream.jsx'
-import { Icon, Tool } from './ui.jsx'
+import { Copy, Icon, Tool } from './ui.jsx'
 import mark from './mark.svg'
 const Experiments = React.lazy(() => import('./Experiments.jsx'))
 const Lab = React.lazy(() => import('./Lab.jsx'))
 const Docs = React.lazy(() => import("./Docs.jsx"))
 
+const installCommand = 'npm install @markflowjs/core @markflowjs/react'
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 function App() {
   const [draft, edit] = useState(null)
@@ -68,6 +69,11 @@ function App() {
             <div className="actions">
               <a className="primary" href="#docs/start">{t('Get started','ابدأ الآن')}<Icon name="arrow"/></a>
               <a className="secondary" href="#play"><Icon name="play"/>{t('Playground','جرّب الآن')}</a>
+            </div>
+            <div className="quick-install" dir="ltr">
+              <span aria-hidden="true">$</span>
+              <code>{installCommand}</code>
+              <Copy value={installCommand} t={t} iconLabel={t('Copy install command for React 19','نسخ أمر التثبيت لمشروع React 19')}/>
             </div>
           </div>
         </div>:<div className="lead">

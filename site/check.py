@@ -164,6 +164,14 @@ def journey(browser, base):
                 link(name)
                 expect(page.locator("nav [aria-current]")).to_have_text(name)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width,name)
+                if name == links[0]:
+                    pill = page.locator(".quick-install")
+                    expect(pill).to_have_css("direction", "ltr")
+                    button = pill.get_by_role("button", name="Copy install command for React 19" if lang=="en" else "نسخ أمر التثبيت لمشروع React 19")
+                    button.press("Enter")
+                    expect(button).to_be_focused()
+                    expect(pill.get_by_role("status")).to_have_text("Copied" if lang=="en" else "تم النسخ")
+                    assert page.evaluate("navigator.clipboard.readText()") == "npm install @markflowjs/core @markflowjs/react"
                 for href in page.locator("a").evaluate_all("els=>els.map(a=>a.href)"):
                     assert href.startswith(base+"#"), href
     link("Home")

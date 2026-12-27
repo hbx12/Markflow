@@ -21,7 +21,7 @@ export function Icon({ name }) {
 export function Tool({ label, icon, ...props }) {
   return <button title={label} aria-label={label} {...props}><Icon name={icon}/></button>
 }
-export function Copy({ value, t, label }) {
+export function Copy({ value, t, label, iconLabel }) {
   const [result, set] = useState(null)
   useEffect(() => {
     if (result?.ok) {
@@ -36,7 +36,7 @@ export function Copy({ value, t, label }) {
   return <>
     {label ? <button className="copy-page" onClick={copy}>
       <Icon name={result?.ok ? 'done' : 'copy'}/>{result?.ok ? t('Copied','تم النسخ') : label}
-    </button> : <Tool icon={result?.ok ? 'done' : 'copy'} label={t('Copy','نسخ')} onClick={copy}/>}
+    </button> : <Tool icon={result?.ok ? 'done' : 'copy'} label={iconLabel ?? t('Copy','نسخ')} onClick={copy}/>}
     <span role="status" className="sr">{result?.ok && t('Copied','تم النسخ')}</span>
     {result?.value && <div className="manual">
       <textarea aria-label={t('Copy manually','انسخ يدويًا')} readOnly onFocus={e=>e.target.select()} value={result.value}/>

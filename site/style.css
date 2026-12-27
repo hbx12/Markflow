@@ -45,6 +45,22 @@ i.on { background:var(--accent); box-shadow:0 0 0 5px color-mix(in srgb,var(--ac
 h1 { margin:0; font-size:clamp(62px,7.4vw,100px); letter-spacing:-.078em; line-height:.99; font-weight:600 }
 em { font-style:normal; color:var(--accent) }
 .intro p,.lead p { color:var(--muted); font-size:18px; max-width:475px; margin:23px 0 30px }
+.quick-install {
+  position:relative; display:flex; align-items:center; gap:10px; width:fit-content; max-width:100%;
+  margin-top:16px; padding:2px 3px 2px 14px; border:1px solid var(--border); border-radius:10px;
+  background:var(--panel); font:14px/1.55 var(--mono); text-align:left;
+}
+.quick-install > span[aria-hidden] { align-self:flex-start; padding-top:10px; color:var(--accent); user-select:none }
+.quick-install code { font:inherit; padding:6px 0; overflow-wrap:anywhere }
+.quick-install > button { color:var(--muted); flex:none }
+.quick-install > button:hover,.quick-install > button:focus-visible { color:var(--accent) }
+.quick-install .manual { max-width:100%; display:flex; flex-wrap:wrap }
+.quick-install textarea { max-width:100%; font:inherit }
+@media(max-width:540px) {
+  .quick-install { font-size:13px; gap:7px; padding-left:10px }
+  .quick-install code { text-wrap:balance }
+  .quick-install > span[aria-hidden] { padding-top:6px }
+}
 .actions a,.secondary { padding:0 21px; min-height:46px; border-radius:9px; font-size:15px; font-weight:550; width:fit-content; transition:background .2s }
 .primary { background:var(--fg); color:var(--bg) }
 .primary:hover { background:var(--accent); color:var(--bg) }
