@@ -4,7 +4,7 @@
 
 ## Markdown and source
 
-Use `@markflow/core` with decoded JavaScript strings. GFM is the default dialect. Select `commonmark` to disable the GFM extensions. Both use mdast. Test the syntax you need in your renderer. Structural matches do not imply byte-identical HTML. Preserve the original source, including CRLF, indentation, language, filename metadata and separators. Use one streaming decoder for byte chunks.
+Use `@markflowjs/core` with decoded JavaScript strings. GFM is the default dialect. Select `commonmark` to disable the GFM extensions. Both use mdast. Test the syntax you need in your renderer. Structural matches do not imply byte-identical HTML. Preserve the original source, including CRLF, indentation, language, filename metadata and separators. Use one streaming decoder for byte chunks.
 
 Semantic syntax lives inside Markdown. Core parsing alone produces ordinary text and code nodes, including for malformed or unsupported extension requests. Parsing never registers components, authorizes actions or executes HTML. A renderer must apply its own URL and HTML policies. The default React view displays literal HTML and keeps blocked link labels.
 
@@ -44,7 +44,7 @@ Call `applyInput(doc, input)` and keep its return value. Supply the same revisio
 
 ## Experimental semantic readers
 
-Import `iconParts` and `readDiagram` from `@markflow/core/semantic`. Neither requires React. Names use 1–64 Unicode letters, numbers or characters from `_:.-`. Labels are nonblank strings of at most 256 UTF-16 units excluding U+0000–001F, U+007F, U+202A–202E and U+2066–2069.
+Import `iconParts` and `readDiagram` from `@markflowjs/core/semantic`. Neither requires React. Names use 1–64 Unicode letters, numbers or characters from `_:.-`. Labels are nonblank strings of at most 256 UTF-16 units excluding U+0000–001F, U+007F, U+202A–202E and U+2066–2069.
 
 ### Inline icons
 
@@ -71,7 +71,7 @@ D0 omits version entirely. A walkthrough adds exactly `"version":"D2"` and 1–4
 
 ## Experimental React host registry
 
-The [registration API](../../packages/react/README.md#register-and-replace-extensions) lives at `@markflow/react/extensions`. Core leaves component payloads opaque. Keep host code and schemas outside model output.
+The [registration API](../../packages/react/README.md#register-and-replace-extensions) lives at `@markflowjs/react/extensions`. Core leaves component payloads opaque. Keep host code and schemas outside model output.
 
 ~~~component
 {"component":"shop.card","version":1,"props":{"title":"Trip"}}

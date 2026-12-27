@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { parseDocument } from '@markflow/core'
-import { Markflow } from '@markflow/react'
-import { Markflow as Basic } from '@markflow/react/basic'
+import { parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
+import { Markflow as Basic } from '@markflowjs/react/basic'
 
 test('basic preserves ordinary rendering and leaves semantic content readable', () => {
   const render = (view, text) => renderToStaticMarkup(h(view, { document: parseDocument(text) }))

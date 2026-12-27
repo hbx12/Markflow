@@ -56,13 +56,13 @@ mkdir ../reply-demo
 npm pack ./packages/core --pack-destination ../reply-demo
 cd ../reply-demo
 npm init -y
-npm install ./markflow-core-0.0.0.tgz
+npm install ./markflowjs-core-0.0.0.tgz
 ```
 
 Save this as `reply.mjs` in that folder and run `node reply.mjs`.
 
 ```js
-import { createDocument, applyInput } from '@markflow/core'
+import { createDocument, applyInput } from '@markflowjs/core'
 
 const revision = { messageId: 'flight', generation: 1 }
 let doc = createDocument(revision)
@@ -81,9 +81,9 @@ In the [local React starter](reference/start.md), save this as `Reply.jsx` and r
 
 ```jsx
 import React from 'react'
-import { parseDocument } from '@markflow/core'
-import { Markflow } from '@markflow/react'
-import '@markflow/react/theme.css'
+import { parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
+import '@markflowjs/react/theme.css'
 
 export default function Reply() {
   const doc = parseDocument('## حالة الطلب\n\nتم إرسال **B4** بنجاح.\n\n~~~js\nconst gate = "B4"\n~~~')

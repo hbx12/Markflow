@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { ArchivedMessage, MessageView, snapshotMessage } from '@markflow/react/message'
+import { ArchivedMessage, MessageView, snapshotMessage } from '@markflowjs/react/message'
 
 const revision = { messageId: 'report', generation: 2 }
 const message = { ...revision, parts: [

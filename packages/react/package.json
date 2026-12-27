@@ -1,5 +1,5 @@
 {
-  "name": "@markflow/react",
+  "name": "@markflowjs/react",
   "version": "0.0.0",
   "license": "Apache-2.0",
   "private": true,
@@ -61,7 +61,7 @@
   },
   "peerDependencies": {
     "shiki": "^4.8.2",
-    "@markflow/core": "0.0.0",
+    "@markflowjs/core": "0.0.0",
     "react": "^19.0.0"
   },
   "devDependencies": {

@@ -8,9 +8,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@markflow/core": "file:../packages/core",
-    "@markflow/data": "file:../packages/data",
-    "@markflow/react": "file:../packages/react",
+    "@markflowjs/core": "file:../packages/core",
+    "@markflowjs/data": "file:../packages/data",
+    "@markflowjs/react": "file:../packages/react",
     "@mermaid-js/diagram-flowchart": "13.0.0",
     "@mermaid-js/mermaid-base": "13.0.0",
     "@streamdown/code": "2.0.2",

@@ -11,7 +11,7 @@ If the transport emits bytes, reuse one decoder per generation and flush it at n
 **decode.mjs**
 
 ~~~~js
-import { applyInput, createDocument } from '@markflow/core'
+import { applyInput, createDocument } from '@markflowjs/core'
 
 const revision = { messageId: 'arrival', generation: 1 }
 let doc = createDocument(revision)
@@ -39,7 +39,7 @@ Save **stream.mjs** and run `node stream.mjs`. The second append skips event 2. 
 **stream.mjs**
 
 ~~~~js
-import { createDocument, applyInput } from '@markflow/core'
+import { createDocument, applyInput } from '@markflowjs/core'
 const id = { messageId: 'flight', generation: 1 }
 let doc = createDocument(id)
 doc = applyInput(doc, { ...id, kind: 'append', text: 'Gate ', seq: 1 })

@@ -18,17 +18,17 @@ Generated from the bilingual site catalog. Use this English reference with the m
 
 ## Public imports
 
-- `@markflow/core` · [Core API](core.md) · `applyInput`, `createDocument`, `parseDocument` · Types `Block`, `Dialect`, `Document`, `Input`, `Revision`, `Span`
-- `@markflow/core/commonmark` · [Core API](core.md) · `applyInput`, `createDocument`, `parseDocument`
-- `@markflow/core/inspector` · [Inspector](inspector.md) · `createInspector` · Types `InspectorEvent`
-- `@markflow/core/semantic` · [Icons & diagrams](diagram.md) · `iconParts`, `readDiagram` · Types `Diagram`, `DiagramStep`, `SemanticIcon`, `StepDiagram`
-- `@markflow/data` · [Data API](data.md) · `createDataset`, `projectRows`, `ratioOfSums`, `sortRows` · Types `Column`, `Dataset`, `Ratio`, `Row`
-- `@markflow/react` · [React API](react.md) · `Markflow` · Types `CopyKind`, `CopyOptions`, `MarkflowProps`, `StepControl`, `StepOptions`
-- `@markflow/react/basic` · [React API](react.md) · `Markflow` · Types `BasicProps`
-- `@markflow/react/extensions` · [Extension registry](extensions.md) · `createExtensions` · Types `Extensions`
-- `@markflow/react/highlight` · [Code colors](highlight.md) · `createHighlight`
-- `@markflow/react/message` · [Sources & history](messages.md) · `ArchivedMessage`, `MessageView`, `snapshotMessage` · Types `Channels`, `Message`, `MessageSnapshot`, `Source`, `ToolResult`
-- `@markflow/react/theme.css` · [Optional stylesheet](styles.md) · `--markflow-accent`, `--markflow-border`, `--markflow-code`, `--markflow-code-panel`, `--markflow-focus`, `--markflow-font`, `--markflow-mono`, `--markflow-panel`, `--markflow-radius`, `--markflow-text`
+- `@markflowjs/core` · [Core API](core.md) · `applyInput`, `createDocument`, `parseDocument` · Types `Block`, `Dialect`, `Document`, `Input`, `Revision`, `Span`
+- `@markflowjs/core/commonmark` · [Core API](core.md) · `applyInput`, `createDocument`, `parseDocument`
+- `@markflowjs/core/inspector` · [Inspector](inspector.md) · `createInspector` · Types `InspectorEvent`
+- `@markflowjs/core/semantic` · [Icons & diagrams](diagram.md) · `iconParts`, `readDiagram` · Types `Diagram`, `DiagramStep`, `SemanticIcon`, `StepDiagram`
+- `@markflowjs/data` · [Data API](data.md) · `createDataset`, `projectRows`, `ratioOfSums`, `sortRows` · Types `Column`, `Dataset`, `Ratio`, `Row`
+- `@markflowjs/react` · [React API](react.md) · `Markflow` · Types `CopyKind`, `CopyOptions`, `MarkflowProps`, `StepControl`, `StepOptions`
+- `@markflowjs/react/basic` · [React API](react.md) · `Markflow` · Types `BasicProps`
+- `@markflowjs/react/extensions` · [Extension registry](extensions.md) · `createExtensions` · Types `Extensions`
+- `@markflowjs/react/highlight` · [Code colors](highlight.md) · `createHighlight`
+- `@markflowjs/react/message` · [Sources & history](messages.md) · `ArchivedMessage`, `MessageView`, `snapshotMessage` · Types `Channels`, `Message`, `MessageSnapshot`, `Source`, `ToolResult`
+- `@markflowjs/react/theme.css` · [Optional stylesheet](styles.md) · `--markflow-accent`, `--markflow-border`, `--markflow-code`, `--markflow-code-panel`, `--markflow-focus`, `--markflow-font`, `--markflow-mono`, `--markflow-panel`, `--markflow-radius`, `--markflow-text`
 
 ## Start here
 

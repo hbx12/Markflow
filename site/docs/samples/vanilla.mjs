@@ -1,5 +1,5 @@
-import { createDocument, applyInput } from '@markflow/core'
-import { ratioOfSums } from '@markflow/data'
+import { createDocument, applyInput } from '@markflowjs/core'
+import { ratioOfSums } from '@markflowjs/data'
 import { attach } from './view.mjs'
 
 const root = document.querySelector('main')

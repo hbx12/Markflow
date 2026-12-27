@@ -1,5 +1,5 @@
-import { parseDocument } from '@markflow/core'
-import { readDiagram, iconParts } from '@markflow/core/semantic'
+import { parseDocument } from '@markflowjs/core'
+import { readDiagram, iconParts } from '@markflowjs/core/semantic'
 
 const graph = {
   version: 'D2', title: 'Request', direction: 'horizontal',

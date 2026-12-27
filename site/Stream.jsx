@@ -1,7 +1,7 @@
 import { highlights } from './highlight.js'
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { createDocument, applyInput } from '@markflow/core'
-import { Markflow } from '@markflow/react'
+import { createDocument, applyInput } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
 import { Icon, Tool, Copy } from './ui.jsx'
 
 const copyOptions = {

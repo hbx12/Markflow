@@ -1,6 +1,6 @@
 import { Copy } from './copy.js'
 import { markdown } from './markdown.js'
-import { readDiagram, iconParts } from '@markflow/core/semantic'
+import { readDiagram, iconParts } from '@markflowjs/core/semantic'
 import { iconView, diagramView, StepPlayer } from './semantic.js'
 import { cloneElement, Component, createElement as h, Fragment, memo } from 'react'
 import { captureSelection, restoreSelection } from './selection.js'

@@ -18,7 +18,7 @@ npm pack ./packages/core ./packages/data ./packages/react --pack-destination "$a
 cd "$app"
 pwd
 npm init -y
-npm install ./markflow-core-0.0.0.tgz ./markflow-data-0.0.0.tgz ./markflow-react-0.0.0.tgz react@19.3.1 react-dom@19.3.1
+npm install ./markflowjs-core-0.0.0.tgz ./markflowjs-data-0.0.0.tgz ./markflowjs-react-0.0.0.tgz react@19.3.1 react-dom@19.3.1
 npm install -D vite@8.4.6
 echo '<meta charset="UTF-8"><meta name="viewport" content="width=device-width"><div id="root"></div><script type="module" src="./main.jsx"></script>' > index.html
 ~~~~
@@ -34,9 +34,9 @@ Save the following as **main.jsx** next to index.html. The theme import is scope
 ~~~~jsx
 import React from 'react'
 import { createRoot } from 'react-dom/client'
-import { parseDocument } from '@markflow/core'
-import { Markflow } from '@markflow/react'
-import '@markflow/react/theme.css'
+import { parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
+import '@markflowjs/react/theme.css'
 
 const doc = parseDocument('## Hello Markflow\n\nمرحبًا **بالعالم**')
 createRoot(document.getElementById('root')).render(

@@ -1,6 +1,6 @@
 import React, { lazy, Suspense, useMemo, useState } from 'react'
-import { parseDocument, createDocument, applyInput } from '@markflow/core'
-import { Markflow } from '@markflow/react'
+import { parseDocument, createDocument, applyInput } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
 import { experiments, groups } from './experiments.js'
 import { Action, Registry, History, Inspect, Report } from './HostViews.jsx'
 import { Icon, Copy, Tool } from './ui.jsx'

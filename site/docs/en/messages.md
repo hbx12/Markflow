@@ -1,6 +1,6 @@
 # Sources & history
 
-Use `@markflow/react/message` for trusted message envelopes. The host defines IDs and supplies public display data. Treat each Markdown part as untrusted.
+Use `@markflowjs/react/message` for trusted message envelopes. The host defines IDs and supplies public display data. Treat each Markdown part as untrusted.
 
 ## MessageView {#live}
 

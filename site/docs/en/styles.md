@@ -4,7 +4,7 @@ Choose the layer you want to own. The same document can be rendered with default
 
 ## Theme variables {#theme}
 
-Import `@markflow/react/theme.css` once. In **app.css**, set variables on a parent with class reply. This dark palette changes only the subtree.
+Import `@markflowjs/react/theme.css` once. In **app.css**, set variables on a parent with class reply. This dark palette changes only the subtree.
 
 {{sample:app.css}}
 

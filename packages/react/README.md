@@ -1,19 +1,19 @@
-# @markflow/react
+# @markflowjs/react
 
 Use React 19 with the matching Core peer. Import the optional stylesheet once in the host.
 
 ```jsx
 import React from 'react'
-import { parseDocument } from '@markflow/core'
-import { Markflow } from '@markflow/react'
-import '@markflow/react/theme.css'
+import { parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
+import '@markflowjs/react/theme.css'
 
 export function Reply({ text }) {
   return <Markflow document={parseDocument(text)} codeHeader copy />
 }
 ```
 
-For streaming, pass the current document after each event. Headless omits the wrapper and copy controls. The separate highlight entry requires the optional Shiki peer. Use createHighlight from @markflow/react/highlight as renderBlock to color supported open and completed top-level fences. Unknown languages keep plain text. Set codeHeader to false to hide the language label.
+For streaming, pass the current document after each event. Headless omits the wrapper and copy controls. The separate highlight entry requires the optional Shiki peer. Use createHighlight from @markflowjs/react/highlight as renderBlock to color supported open and completed top-level fences. Unknown languages keep plain text. Set codeHeader to false to hide the language label.
 
 ## Presentation and diagrams
 

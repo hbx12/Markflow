@@ -1,8 +1,8 @@
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { parseDocument } from '@markflow/core'
-import { Markflow } from '@markflow/react'
-import { createExtensions } from '@markflow/react/extensions'
+import { parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
+import { createExtensions } from '@markflowjs/react/extensions'
 
 const badge = { kind: 'component', id: 'trip.gate', version: 1, source: 'app' }
 const base = createExtensions().add({

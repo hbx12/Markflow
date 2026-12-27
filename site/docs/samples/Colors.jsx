@@ -1,7 +1,7 @@
 import React from 'react'
-import { Markflow } from '@markflow/react'
-import { createHighlight } from '@markflow/react/highlight'
-import '@markflow/react/theme.css'
+import { Markflow } from '@markflowjs/react'
+import { createHighlight } from '@markflowjs/react/highlight'
+import '@markflowjs/react/theme.css'
 
 const highlight = createHighlight({ theme: 'light' })
 

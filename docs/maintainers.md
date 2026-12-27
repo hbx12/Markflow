@@ -9,7 +9,7 @@ The checkout is at unpublished 0.0.0. Each transition below needs an explicit ow
 
 ## Package release
 
-1. Confirm ownership of the npm scope, availability of each name, access, billing and maintainer 2FA. Review a coordinated SemVer version, compatibility notes, migration and rollback. Keep development packages private until a release change is approved.
+1. Verify publishing rights in the approved `@markflowjs` npm organization, availability of each name, access, billing and maintainer 2FA. Review a coordinated SemVer version, compatibility notes, migration and rollback. Keep development packages private until a release change is approved.
 2. In that change update versions, React's exact Core peer, local examples, locks, reference and snapshot assertions together. Remove the package privacy flags only for approved packages. Verify the repository URL and package directories, exports, types, optional peers, licenses and absence of local dependency paths in distribution metadata.
 3. Run all checks on the reviewed commit. Retain the tested tarballs in a controlled release workspace before temporary cleanup. Compare integrity with the check output, inspect contents again and install those same files in a clean consumer. Approve a specific tag and artifact digests. Stop on any mismatch.
 4. For a first release, review [npm's current instructions](https://docs.npmjs.com/trusted-publishers/) for new packages. If bootstrap is required, use a maintainer-authorized interactive release with 2FA and explicit public access for the real version. Never publish a placeholder. Verify Core before React. Data is independent. Check each registry digest and fresh install. If a release fails, pause dependent releases and guide users to the last working version.

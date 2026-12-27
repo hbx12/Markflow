@@ -1,6 +1,6 @@
 # React API
 
-Import `Markflow` from `@markflow/react`. It takes a required Document and returns a React element. Use React 19 with the matching Core peer. A raw Markdown string must go through [parseDocument](#docs/core/parse) first.
+Import `Markflow` from `@markflowjs/react`. It takes a required Document and returns a React element. Use React 19 with the matching Core peer. A raw Markdown string must go through [parseDocument](#docs/core/parse) first.
 
 ## Props and defaults {#props}
 
@@ -14,7 +14,7 @@ Headless keeps React, semantic rendering and selection handling. It also omits t
 
 ## Minimal renderer {#basic}
 
-Pair `@markflow/react/basic` with `@markflow/core/commonmark`. Save **basic.mjs** and run `node basic.mjs`. The resulting paragraph keeps both pairs of tildes. The basic renderer has no semantic graphics, copy controls or selection restoration.
+Pair `@markflowjs/react/basic` with `@markflowjs/core/commonmark`. Save **basic.mjs** and run `node basic.mjs`. The resulting paragraph keeps both pairs of tildes. The basic renderer has no semantic graphics, copy controls or selection restoration.
 
 {{sample:basic.mjs}}
 
@@ -28,4 +28,4 @@ Pair `@markflow/react/basic` with `@markflow/core/commonmark`. Save **basic.mjs*
 
 ## Stylesheet {#theme}
 
-The `@markflow/react/theme.css` entry is a stylesheet imported by the host. It adds no JS exports. Omit it for server-only output. See [styling](#docs/styles).
+The `@markflowjs/react/theme.css` entry is a stylesheet imported by the host. It adds no JS exports. Omit it for server-only output. See [styling](#docs/styles).

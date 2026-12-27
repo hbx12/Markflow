@@ -1,6 +1,6 @@
 # مرجع النواة
 
-استخدم `@markflow/core` مع GFM افتراضيًا. استورد `@markflow/core/commonmark` للعمليات الثلاث نفسها مع CommonMark فقط. يعمل المساران دون React.
+استخدم `@markflowjs/core` مع GFM افتراضيًا. استورد `@markflowjs/core/commonmark` للعمليات الثلاث نفسها مع CommonMark فقط. يعمل المساران دون React.
 
 ## parseDocument {#parse}
 

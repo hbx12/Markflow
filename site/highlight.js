@@ -1,4 +1,4 @@
-import { createHighlight } from '@markflow/react/highlight'
+import { createHighlight } from '@markflowjs/react/highlight'
 
 export const highlights = {
   dark: createHighlight({ theme: 'dark' }),

@@ -2,7 +2,7 @@
 
 Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
 
-The separate `@markflow/react/highlight` entry uses Shiki to produce React text spans. The main and basic entries do not load it.
+The separate `@markflowjs/react/highlight` entry uses Shiki to produce React text spans. The main and basic entries do not load it.
 
 ## Install the optional peer
 
@@ -22,9 +22,9 @@ Save **Colors.jsx**. Render Colors with the same document prop as in the starter
 
 ~~~~jsx
 import React from 'react'
-import { Markflow } from '@markflow/react'
-import { createHighlight } from '@markflow/react/highlight'
-import '@markflow/react/theme.css'
+import { Markflow } from '@markflowjs/react'
+import { createHighlight } from '@markflowjs/react/highlight'
+import '@markflowjs/react/theme.css'
 
 const highlight = createHighlight({ theme: 'light' })
 
@@ -39,7 +39,7 @@ createHighlight returns a renderBlock callback. It loads grammars lazily for Jav
 
 For live input use [stream events](stream.md). Finishing an unclosed fence with parseDocument or a finish event preserves the literal source. Enable `codeHeader` to show the declared language above code, alongside optional copy controls. It defaults to false. Pass `codeHeader={lang => lang === 'js' ? 'JavaScript' : lang}` to customize the label. Unlabeled fences and Headless omit the header.
 
-**@markflow/react/highlight · TypeScript**
+**@markflowjs/react/highlight · TypeScript**
 
 ~~~~ts
 import type { MarkflowProps } from './index.js'

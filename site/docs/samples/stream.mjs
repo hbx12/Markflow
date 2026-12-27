@@ -1,4 +1,4 @@
-import { createDocument, applyInput } from '@markflow/core'
+import { createDocument, applyInput } from '@markflowjs/core'
 const id = { messageId: 'flight', generation: 1 }
 let doc = createDocument(id)
 doc = applyInput(doc, { ...id, kind: 'append', text: 'Gate ', seq: 1 })

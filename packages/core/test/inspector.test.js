@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createDocument } from '@markflow/core'
-import { createInspector } from '@markflow/core/inspector'
+import { createDocument } from '@markflowjs/core'
+import { createInspector } from '@markflowjs/core/inspector'
 
 const revision = { messageId: 'PRIVATE-ID', generation: 789123 }
 const input = (seq, kind, text) => ({ ...revision, seq, kind, text })

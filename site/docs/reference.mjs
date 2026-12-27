@@ -40,14 +40,14 @@ const inventory = []
 let count = 0
 for (const name of ['core','data','react']) {
   const pkg = new URL('packages/'+name+'/',root)
-  const installed = new URL('../node_modules/@markflow/'+name+'/',import.meta.url)
+  const installed = new URL('../node_modules/@markflowjs/'+name+'/',import.meta.url)
   const manifest = JSON.parse(read(new URL('package.json',pkg)))
   assert.equal(manifest.version,version)
-  assert.equal(manifest.name,'@markflow/'+name)
+  assert.equal(manifest.name,'@markflowjs/'+name)
   assert.deepEqual(JSON.parse(read(new URL('package.json',installed))).exports,manifest.exports)
   for (const [suffix,entry] of Object.entries(manifest.exports).sort(([a],[b])=>a<b?-1:1)) {
     const key = name+suffix.slice(1)
-    const specifier = '@markflow/'+key
+    const specifier = '@markflowjs/'+key
     const path = typeof entry==='string' ? entry : entry.import
     assert.equal(read(new URL(path,pkg)),read(new URL(path,installed)),specifier)
     if (typeof entry==='string') {

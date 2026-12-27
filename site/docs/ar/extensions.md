@@ -1,6 +1,6 @@
 # سجل الإضافات
 
-تعيد `createExtensions()` من `@markflow/react/extensions` سجلًا ثابتًا فارغًا. احتفظ بالقيمة المعادة بعد كل add أو replace. مرّر registry.props إلى Markflow لتثبيت renderBlock وrenderIcon.
+تعيد `createExtensions()` من `@markflowjs/react/extensions` سجلًا ثابتًا فارغًا. احتفظ بالقيمة المعادة بعد كل add أو replace. مرّر registry.props إلى Markflow لتثبيت renderBlock وrenderIcon.
 
 ## التسجيل والاستبدال {#register}
 

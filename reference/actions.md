@@ -14,7 +14,7 @@ Save **Receipt.jsx**. Supply document, a host-owned allowed boolean and an onCon
 
 ~~~~jsx
 import React, { useState } from 'react'
-import { Markflow } from '@markflow/react'
+import { Markflow } from '@markflowjs/react'
 
 export function Receipt({ document, allowed, onConfirm }) {
   const [status, set] = useState('idle')

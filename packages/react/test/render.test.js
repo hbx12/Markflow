@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createElement as h } from 'react'
 import { renderToStaticMarkup as html } from 'react-dom/server'
-import { Markflow } from '@markflow/react'
-import { createDocument, applyInput, parseDocument } from '@markflow/core'
+import { Markflow } from '@markflowjs/react'
+import { createDocument, applyInput, parseDocument } from '@markflowjs/core'
 
 const source = [
   '## مثال', '', 'كود `js` و**نص** و~~حذف~~ و[مرجع][a].', '',

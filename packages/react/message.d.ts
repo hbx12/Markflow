@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { Revision } from '@markflow/core'
+import type { Revision } from '@markflowjs/core'
 
 export type Source = { title: string; url?: string }
 export type ToolResult = {

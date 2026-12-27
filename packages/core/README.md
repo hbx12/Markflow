@@ -1,9 +1,9 @@
-# @markflow/core
+# @markflowjs/core
 
 Local ESM Markdown parser and immutable stream state. GFM is the default. Use the commonmark entry to omit GFM parsing.
 
 ```js
-import { createDocument, applyInput } from '@markflow/core'
+import { createDocument, applyInput } from '@markflowjs/core'
 const id = { messageId: 'answer', generation: 1 }
 let doc = createDocument(id)
 doc = applyInput(doc, { ...id, kind: 'append', seq: 1, text: 'Hello **world**' })

@@ -40,15 +40,15 @@ def setup(tmp):
             raise ValueError(file.name)
     app = install(tmp, "setup.sh")
     for package in ["core", "react", "data"]:
-        path = app / "node_modules/@markflow" / package
+        path = app / "node_modules/@markflowjs" / package
         assert path.is_dir() and path.resolve() == path
         if len(sys.argv) > 2:
-            archive = f"markflow-{package}-0.0.0.tgz"
+            archive = f"markflowjs-{package}-0.0.0.tgz"
             if (app / archive).read_bytes() != (Path(sys.argv[2]) / archive).read_bytes():
                 raise ValueError(archive)
-    subprocess.run(["npm", "ls", "@markflow/core", "--all"], cwd=app, check=True)
-    check = ("const parent = import.meta.resolve('@markflow/react');"
-             "if(import.meta.resolve('@markflow/core', parent) !== import.meta.resolve('@markflow/core')) "
+    subprocess.run(["npm", "ls", "@markflowjs/core", "--all"], cwd=app, check=True)
+    check = ("const parent = import.meta.resolve('@markflowjs/react');"
+             "if(import.meta.resolve('@markflowjs/core', parent) !== import.meta.resolve('@markflowjs/core')) "
              "throw Error('Core mismatch')")
     subprocess.run(["node", "--experimental-import-meta-resolve", "--input-type=module", "-e", check],
                    cwd=app, check=True)
@@ -118,7 +118,7 @@ def react_pages(app):
     (app / "components.jsx").write_text(r"""
 import React from 'react'
 import { createRoot } from 'react-dom/client'
-import { parseDocument } from '@markflow/core'
+import { parseDocument } from '@markflowjs/core'
 import Original from 'react-markdown'
 import { CopyReply } from './CopyReply.jsx'
 import { Heading } from './Heading.jsx'
@@ -198,10 +198,10 @@ def verify_host(app, host):
         for name, child in node.get("dependencies", {}).items():
             yield name
             yield from installed(child)
-    assert not {"react", "react-dom", "@markflow/react"}.intersection(installed(tree))
+    assert not {"react", "react-dom", "@markflowjs/react"}.intersection(installed(tree))
     for package in ("core", "data"):
-        assert tree["dependencies"]["@markflow/" + package]["version"] == "0.0.0"
-        assert not (app / "node_modules/@markflow" / package).is_symlink()
+        assert tree["dependencies"]["@markflowjs/" + package]["version"] == "0.0.0"
+        assert not (app / "node_modules/@markflowjs" / package).is_symlink()
     def check(page, base):
         check_vanilla(page, base)
         if host == "vanilla":
@@ -215,7 +215,7 @@ def verify_host(app, host):
 def verify_vanilla(tmp, react):
     app = install(tmp, "vanilla.sh")
     for package in ("core", "data"):
-        archive = f"markflow-{package}-0.0.0.tgz"
+        archive = f"markflowjs-{package}-0.0.0.tgz"
         assert (app / archive).read_bytes() == (react / archive).read_bytes()
     for file in ["vanilla.mjs", "view.mjs", "typed.mts"]:
         shutil.copyfile(copies / file, app / file)

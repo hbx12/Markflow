@@ -1,5 +1,5 @@
 import React from 'react'
-import { Markflow } from '@markflow/react'
+import { Markflow } from '@markflowjs/react'
 
 export function Heading({ document }) {
   return <Markflow document={document} headless

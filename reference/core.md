@@ -2,7 +2,7 @@
 
 Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
 
-Use `@markflow/core` for GFM by default. Import `@markflow/core/commonmark` for the same three operations restricted to CommonMark. Neither path requires React.
+Use `@markflowjs/core` for GFM by default. Import `@markflowjs/core/commonmark` for the same three operations restricted to CommonMark. Neither path requires React.
 
 ## parseDocument
 
@@ -28,7 +28,7 @@ A Block has a stable key within a revision when matched, version, Markdown kind,
 
 ## Main declarations
 
-**@markflow/core · TypeScript**
+**@markflowjs/core · TypeScript**
 
 ~~~~ts
 import type { RootContent } from 'mdast'
@@ -70,7 +70,7 @@ export function parseDocument(source: string, options?: Partial<Revision> & { di
 
 This entry defaults to commonmark. Passing a GFM document to its applyInput throws TypeError. Try the [minimal renderer](react.md#minimal-renderer).
 
-**@markflow/core/commonmark · TypeScript**
+**@markflowjs/core/commonmark · TypeScript**
 
 ~~~~ts
 import type { Document, Revision, Input } from './index.js'

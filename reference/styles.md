@@ -6,7 +6,7 @@ Choose the layer you want to own. The same document can be rendered with default
 
 ## Theme variables
 
-Import `@markflow/react/theme.css` once. In **app.css**, set variables on a parent with class reply. This dark palette changes only the subtree.
+Import `@markflowjs/react/theme.css` once. In **app.css**, set variables on a parent with class reply. This dark palette changes only the subtree.
 
 **app.css**
 
@@ -34,7 +34,7 @@ Save **Heading.jsx**. Render Heading with document from the first example. The h
 
 ~~~~jsx
 import React from 'react'
-import { Markflow } from '@markflow/react'
+import { Markflow } from '@markflowjs/react'
 
 export function Heading({ document }) {
   return <Markflow document={document} headless

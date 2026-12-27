@@ -1,7 +1,7 @@
 import { Showcase } from './Showcase.jsx'
 import React, { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@markflow/react/theme.css'
+import '@markflowjs/react/theme.css'
 import './style.css'
 import './lab.css'
 import { Wave } from './Wave.jsx'

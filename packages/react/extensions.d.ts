@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import type { SemanticIcon } from '@markflow/core/semantic'
+import type { SemanticIcon } from '@markflowjs/core/semantic'
 import type { MarkflowProps } from './index.js'
 
 type Identity = { id: string; version: number; source: string }

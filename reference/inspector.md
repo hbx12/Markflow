@@ -2,7 +2,7 @@
 
 Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
 
-Import `createInspector` from `@markflow/core/inspector`. It takes no arguments. Each instance holds a local rolling history without message text, IDs, URLs or telemetry.
+Import `createInspector` from `@markflowjs/core/inspector`. It takes no arguments. Each instance holds a local rolling history without message text, IDs, URLs or telemetry.
 
 ## Trace one event
 
@@ -11,8 +11,8 @@ Save **inspect.mjs** and run `node inspect.mjs`. Expect applied then 0.
 **inspect.mjs**
 
 ~~~~js
-import { createDocument } from '@markflow/core'
-import { createInspector } from '@markflow/core/inspector'
+import { createDocument } from '@markflowjs/core'
+import { createInspector } from '@markflowjs/core/inspector'
 const trace = createInspector()
 const id = { messageId: 'reply', generation: 0 }
 trace.applyInput(createDocument(id), { ...id, seq: 1, kind: 'append', text: 'Hello' })
@@ -29,7 +29,7 @@ events() returns a frozen snapshot of up to 16 events with at most 20 block stat
 
 ## TypeScript
 
-**@markflow/core/inspector · TypeScript**
+**@markflowjs/core/inspector · TypeScript**
 
 ~~~~ts
 import type { Block, Document, applyInput } from './index.js'

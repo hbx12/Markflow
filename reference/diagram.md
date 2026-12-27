@@ -2,7 +2,7 @@
 
 Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
 
-The full renderer recognizes icons in prose and validated diagram fences. Use `@markflow/core/semantic` to inspect the same data outside React.
+The full renderer recognizes icons in prose and validated diagram fences. Use `@markflowjs/core/semantic` to inspect the same data outside React.
 
 ## iconParts
 
@@ -42,9 +42,9 @@ In the [React starter](start.md), save **Steps.jsx** next to main.jsx. Import `{
 
 ~~~~jsx
 import React from 'react'
-import { parseDocument } from '@markflow/core'
-import { Markflow } from '@markflow/react'
-import '@markflow/react/theme.css'
+import { parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
+import '@markflowjs/react/theme.css'
 
 const graph = {
   version: 'D2', title: 'مسار الطلب', direction: 'horizontal',
@@ -76,8 +76,8 @@ Use `<Markflow document={doc} steps={ { locale: 'ar', labels: { next: 'تقدم'
 **diagram.mjs**
 
 ~~~~js
-import { parseDocument } from '@markflow/core'
-import { readDiagram, iconParts } from '@markflow/core/semantic'
+import { parseDocument } from '@markflowjs/core'
+import { readDiagram, iconParts } from '@markflowjs/core/semantic'
 
 const graph = {
   version: 'D2', title: 'Request', direction: 'horizontal',
@@ -102,7 +102,7 @@ Try the optional Mermaid adapter (local site `#experiments/mermaid`). It accepts
 
 The JSON body is limited to 32 KiB and eight nesting levels. Use 1–24 unique nodes, up to 48 edges with known endpoints and no groups beyond an empty list. IDs allow 1–64 Unicode letters or numbers and underscore, colon, dot or hyphen. Labels are nonblank, up to 256 UTF-16 units, without control or bidi override characters. D2 needs 1–48 unique steps with text and distinct existing node IDs in each nonempty focus list.
 
-**@markflow/core/semantic · TypeScript**
+**@markflowjs/core/semantic · TypeScript**
 
 ~~~~ts
 import type { Block } from './index.js'

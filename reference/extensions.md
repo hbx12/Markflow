@@ -2,7 +2,7 @@
 
 Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
 
-`createExtensions()` from `@markflow/react/extensions` returns an empty immutable registry. Keep the returned value after each add or replace. Spread registry.props into Markflow to install renderBlock and renderIcon.
+`createExtensions()` from `@markflowjs/react/extensions` returns an empty immutable registry. Keep the returned value after each add or replace. Spread registry.props into Markflow to install renderBlock and renderIcon.
 
 ## Register and replace
 
@@ -13,9 +13,9 @@ Save **registry.mjs** and run `node registry.mjs`. Expect true true. The replace
 ~~~~js
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { parseDocument } from '@markflow/core'
-import { Markflow } from '@markflow/react'
-import { createExtensions } from '@markflow/react/extensions'
+import { parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
+import { createExtensions } from '@markflowjs/react/extensions'
 
 const badge = { kind: 'component', id: 'trip.gate', version: 1, source: 'app' }
 const base = createExtensions().add({
@@ -45,11 +45,11 @@ Malformed registrations throw TypeError. Duplicate add, missing replacement and 
 
 ## TypeScript
 
-**@markflow/react/extensions · TypeScript**
+**@markflowjs/react/extensions · TypeScript**
 
 ~~~~ts
 import type { ReactElement } from 'react'
-import type { SemanticIcon } from '@markflow/core/semantic'
+import type { SemanticIcon } from '@markflowjs/core/semantic'
 import type { MarkflowProps } from './index.js'
 
 type Identity = { id: string; version: number; source: string }

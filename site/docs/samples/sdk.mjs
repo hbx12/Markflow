@@ -1,5 +1,5 @@
 import { readUIMessageStream } from 'ai'
-import { createDocument, applyInput } from '@markflow/core'
+import { createDocument, applyInput } from '@markflowjs/core'
 
 const id = { messageId: 'reply', generation: 1 }
 const stream = new ReadableStream({

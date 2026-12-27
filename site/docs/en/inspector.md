@@ -1,6 +1,6 @@
 # Inspector
 
-Import `createInspector` from `@markflow/core/inspector`. It takes no arguments. Each instance holds a local rolling history without message text, IDs, URLs or telemetry.
+Import `createInspector` from `@markflowjs/core/inspector`. It takes no arguments. Each instance holds a local rolling history without message text, IDs, URLs or telemetry.
 
 ## Trace one event {#trace}
 

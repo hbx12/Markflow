@@ -1,6 +1,6 @@
 import React from 'react'
-import { Markflow } from '@markflow/react'
-import '@markflow/react/theme.css'
+import { Markflow } from '@markflowjs/react'
+import '@markflowjs/react/theme.css'
 
 export function CopyReply({ document }) {
   return <Markflow document={document} copy={{

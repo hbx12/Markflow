@@ -1,9 +1,9 @@
-# @markflow/data
+# @markflowjs/data
 
 A dependency-free local ESM prototype for sharing immutable rows between tables, charts and calculations. Run `npm ci` and `npm test` in this directory.
 
 ```js
-import { createDataset, ratioOfSums, sortRows, projectRows } from '@markflow/data'
+import { createDataset, ratioOfSums, sortRows, projectRows } from '@markflowjs/data'
 
 const data = createDataset({
   id: 'shop',

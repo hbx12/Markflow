@@ -22,7 +22,7 @@ Save **sdk.mjs** and run `node sdk.mjs`. The fixture ends with a finish event an
 
 ~~~~js
 import { readUIMessageStream } from 'ai'
-import { createDocument, applyInput } from '@markflow/core'
+import { createDocument, applyInput } from '@markflowjs/core'
 
 const id = { messageId: 'reply', generation: 1 }
 const stream = new ReadableStream({

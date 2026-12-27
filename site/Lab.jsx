@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, Suspense } from 'react'
-import { applyInput, createDocument, parseDocument } from '@markflow/core'
-import { Markflow } from '@markflow/react'
+import { applyInput, createDocument, parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
 import { Compare, examples, start, advance, useVisible } from './Stream.jsx'
 import { highlights } from './highlight.js'
 import { Icon, Tool, Copy } from './ui.jsx'

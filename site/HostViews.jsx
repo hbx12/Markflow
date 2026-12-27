@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
-import { createDocument } from '@markflow/core'
-import { createInspector } from '@markflow/core/inspector'
-import { Markflow } from '@markflow/react'
-import { createExtensions } from '@markflow/react/extensions'
-import { MessageView, ArchivedMessage, snapshotMessage } from '@markflow/react/message'
-import { createDataset, sortRows, ratioOfSums, projectRows } from '@markflow/data'
+import { createDocument } from '@markflowjs/core'
+import { createInspector } from '@markflowjs/core/inspector'
+import { Markflow } from '@markflowjs/react'
+import { createExtensions } from '@markflowjs/react/extensions'
+import { MessageView, ArchivedMessage, snapshotMessage } from '@markflowjs/react/message'
+import { createDataset, sortRows, ratioOfSums, projectRows } from '@markflowjs/data'
 import { Copy } from './ui.jsx'
 
 export function Report({text,t}) {

@@ -2,9 +2,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { parseDocument, applyInput, createDocument } from '@markflow/core'
-import { Markflow } from '@markflow/react'
-import { createExtensions } from '@markflow/react/extensions'
+import { parseDocument, applyInput, createDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
+import { createExtensions } from '@markflowjs/react/extensions'
 
 const icon = { kind: 'icon', id: 'team:trophy', version: 1, source: 'Team', render: () => h('i', null, 'Cup') }
 const card = {

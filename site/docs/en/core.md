@@ -1,6 +1,6 @@
 # Core API
 
-Use `@markflow/core` for GFM by default. Import `@markflow/core/commonmark` for the same three operations restricted to CommonMark. Neither path requires React.
+Use `@markflowjs/core` for GFM by default. Import `@markflowjs/core/commonmark` for the same three operations restricted to CommonMark. Neither path requires React.
 
 ## parseDocument {#parse}
 

@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { applyInput, createDocument, parseDocument } from '@markflow/core'
-import { iconParts, readDiagram } from '@markflow/core/semantic'
+import { applyInput, createDocument, parseDocument } from '@markflowjs/core'
+import { iconParts, readDiagram } from '@markflowjs/core/semantic'
 
 const id = { messageId: 'رسالة', generation: 0 }
 const send = (doc, seq, kind, text) => applyInput(doc, { ...id, seq, kind, text })

@@ -1,6 +1,6 @@
 # Extension registry
 
-`createExtensions()` from `@markflow/react/extensions` returns an empty immutable registry. Keep the returned value after each add or replace. Spread registry.props into Markflow to install renderBlock and renderIcon.
+`createExtensions()` from `@markflowjs/react/extensions` returns an empty immutable registry. Keep the returned value after each add or replace. Spread registry.props into Markflow to install renderBlock and renderIcon.
 
 ## Register and replace {#register}
 

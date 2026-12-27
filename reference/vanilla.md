@@ -16,7 +16,7 @@ npm pack ./packages/core ./packages/data --pack-destination "$app"
 cd "$app"
 pwd
 npm init -y
-npm install ./markflow-core-0.0.0.tgz ./markflow-data-0.0.0.tgz
+npm install ./markflowjs-core-0.0.0.tgz ./markflowjs-data-0.0.0.tgz
 npm install -D vite@8.4.6 typescript@5.9.3
 echo '<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><title>Local stream</title><main></main><script type="module" src="./vanilla.mjs"></script></html>' > index.html
 ~~~~
@@ -52,8 +52,8 @@ Save **vanilla.mjs** in the same directory. A local timer delivers fragments. A 
 **vanilla.mjs**
 
 ~~~~js
-import { createDocument, applyInput } from '@markflow/core'
-import { ratioOfSums } from '@markflow/data'
+import { createDocument, applyInput } from '@markflowjs/core'
+import { ratioOfSums } from '@markflowjs/data'
 import { attach } from './view.mjs'
 
 const root = document.querySelector('main')
@@ -120,8 +120,8 @@ Save **typed.mts** beside vanilla.mjs. Document here means the Core type, distin
 **typed.mts**
 
 ~~~~ts
-import { createDocument, applyInput, type Document, type Input } from '@markflow/core'
-import { ratioOfSums, type Row, type Ratio } from '@markflow/data'
+import { createDocument, applyInput, type Document, type Input } from '@markflowjs/core'
+import { ratioOfSums, type Row, type Ratio } from '@markflowjs/data'
 
 function receive(doc: Document, event: Input): Document {
   return applyInput(doc, event)

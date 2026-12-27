@@ -1,6 +1,6 @@
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { snapshotMessage, MessageView, ArchivedMessage } from '@markflow/react/message'
+import { snapshotMessage, MessageView, ArchivedMessage } from '@markflowjs/react/message'
 
 const id = { messageId: 'reply', generation: 2 }
 const message = { ...id, parts: [

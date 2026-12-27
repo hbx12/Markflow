@@ -1,6 +1,6 @@
 # مرجع React
 
-استورد `Markflow` من `@markflow/react`. يستقبل مستندًا إلزاميًا ويُعيد عنصر React. استخدم React 19 مع إصدار النواة المطابق ومرّر النص الخام إلى [parseDocument](#docs/core/parse) أولًا.
+استورد `Markflow` من `@markflowjs/react`. يستقبل مستندًا إلزاميًا ويُعيد عنصر React. استخدم React 19 مع إصدار النواة المطابق ومرّر النص الخام إلى [parseDocument](#docs/core/parse) أولًا.
 
 ## الخصائص والقيم الافتراضية {#props}
 
@@ -14,7 +14,7 @@
 
 ## العارض الخفيف {#basic}
 
-اجمع `@markflow/react/basic` مع `@markflow/core/commonmark`. احفظ **basic.mjs** وشغّل `node basic.mjs`. تحتفظ الفقرة الناتجة بعلامات التلدة. لا يضيف العارض الخفيف رسومات دلالية أو أدوات نسخ أو استعادة للتحديد.
+اجمع `@markflowjs/react/basic` مع `@markflowjs/core/commonmark`. احفظ **basic.mjs** وشغّل `node basic.mjs`. تحتفظ الفقرة الناتجة بعلامات التلدة. لا يضيف العارض الخفيف رسومات دلالية أو أدوات نسخ أو استعادة للتحديد.
 
 {{sample:basic.mjs}}
 
@@ -28,4 +28,4 @@
 
 ## ملف الأنماط {#theme}
 
-مدخل `@markflow/react/theme.css` ملف أنماط يستورده التطبيق دون صادرات JavaScript. يمكن الاستغناء عنه عند إنتاج HTML على الخادم. راجع [التنسيق](#docs/styles).
+مدخل `@markflowjs/react/theme.css` ملف أنماط يستورده التطبيق دون صادرات JavaScript. يمكن الاستغناء عنه عند إنتاج HTML على الخادم. راجع [التنسيق](#docs/styles).

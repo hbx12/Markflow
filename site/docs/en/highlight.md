@@ -1,6 +1,6 @@
 # Code colors
 
-The separate `@markflow/react/highlight` entry uses Shiki to produce React text spans. The main and basic entries do not load it.
+The separate `@markflowjs/react/highlight` entry uses Shiki to produce React text spans. The main and basic entries do not load it.
 
 ## Install the optional peer {#install}
 

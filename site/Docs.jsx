@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { Markflow } from '@markflow/react'
-import { parseDocument } from '@markflow/core'
+import { Markflow } from '@markflowjs/react'
+import { parseDocument } from '@markflowjs/core'
 import catalog from 'virtual:guides'
 import { expand, previewText } from './docs/expand.mjs'
 import { highlights } from './highlight.js'

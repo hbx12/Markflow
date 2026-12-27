@@ -1,11 +1,11 @@
-import { createHighlight } from '@markflow/react/highlight'
-import { createDocument, applyInput } from '@markflow/core'
-import { readDiagram } from '@markflow/core/semantic'
-import { createInspector } from '@markflow/core/inspector'
-import { ratioOfSums } from '@markflow/data'
-import { Markflow } from '@markflow/react'
-import { createExtensions } from '@markflow/react/extensions'
-import { snapshotMessage } from '@markflow/react/message'
+import { createHighlight } from '@markflowjs/react/highlight'
+import { createDocument, applyInput } from '@markflowjs/core'
+import { readDiagram } from '@markflowjs/core/semantic'
+import { createInspector } from '@markflowjs/core/inspector'
+import { ratioOfSums } from '@markflowjs/data'
+import { Markflow } from '@markflowjs/react'
+import { createExtensions } from '@markflowjs/react/extensions'
+import { snapshotMessage } from '@markflowjs/react/message'
 import { createElement } from 'react'
 
 const id = { messageId: 'typed', generation: 1 }
@@ -20,7 +20,7 @@ createElement(Markflow, { document, ...createExtensions().props, renderBlock: cr
     writeText: async (text, kind) => { console.log(kind, text.length) } } })
 snapshotMessage({ ...id, parts: [] }, id)
 
-import * as common from '@markflow/core/commonmark'
-import { Markflow as Basic } from '@markflow/react/basic'
+import * as common from '@markflowjs/core/commonmark'
+import { Markflow as Basic } from '@markflowjs/react/basic'
 const light = common.applyInput(common.createDocument(id), { ...id, seq: 1, kind: 'finish' })
 createElement(Basic, { document: light })

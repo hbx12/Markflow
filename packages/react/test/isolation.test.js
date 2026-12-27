@@ -2,8 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { applyInput, createDocument, parseDocument } from '@markflow/core'
-import { Markflow } from '@markflow/react'
+import { applyInput, createDocument, parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
 
 const revision = { messageId: 'm17', generation: 2 }
 const render = document => renderToStaticMarkup(createElement(Markflow, { document }))

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { createDocument, applyInput, parseDocument } from '@markflow/core'
-import { Markflow } from '@markflow/react'
+import { createDocument, applyInput, parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
 import { Copy, Icon } from './ui.jsx'
 import { highlights } from './highlight.js'
 import './showcase.css'
@@ -41,12 +41,12 @@ function Pipeline({ t }) {
     </div>
     <div className="stages" key={step}>
       <div><small>Markdown</small><pre dir="auto">{doc.source}</pre></div>
-      <div><small>@markflow/core</small>
+      <div><small>@markflowjs/core</small>
         {doc.blocks.map(block=><div className="state" key={block.key} dir="ltr">
           {block.kind} <strong>{block.state}</strong>
         </div>)}
       </div>
-      <div><small>@markflow/react</small><Markflow document={doc}/></div>
+      <div><small>@markflowjs/react</small><Markflow document={doc}/></div>
     </div>
   </Section>
 }
@@ -92,8 +92,8 @@ function Controls({t}) {
 }
 
 export function Showcase({ t, theme }) {
-  const code = `import { parseDocument } from '@markflow/core'
-import { Markflow } from '@markflow/react'
+  const code = `import { parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
 
 export function Reply({ text }) {
   const doc = parseDocument(text)

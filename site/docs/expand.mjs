@@ -8,7 +8,7 @@ export function expand(catalog,page) {
       const type = kind==='types'
       const language = type ? 'ts' : kind==='run' ? 'sh' : langMap[key.split('.').pop()]
       const source = type ? catalog.types[key] : kind==='run' ? key : catalog.samples[key]
-      files.push(type ? '@markflow/'+key+' · TypeScript' : kind==='run' ? 'Terminal' : key)
+      files.push(type ? '@markflowjs/'+key+' · TypeScript' : kind==='run' ? 'Terminal' : key)
       return '~~~~'+language+'\n'+source+'\n~~~~'
     })
   let file = 0

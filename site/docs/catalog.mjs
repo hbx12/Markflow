@@ -19,12 +19,12 @@ const assert = (test, path) => { if (!test) throw Error('Invalid guide: ' + path
 export function catalog() {
   const types = {}
   for (const name of ['core','react','data']) {
-    const folder = '../node_modules/@markflow/' + name + '/'
+    const folder = '../node_modules/@markflowjs/' + name + '/'
     const pkg = JSON.parse(read(folder+'package.json'))
     assert(pkg.version === '0.0.0', name)
     for (const [key, entry] of Object.entries(pkg.exports)) {
       if (key === './theme.css') {
-        assert(read('en/react.md').includes('@markflow/react/theme.css'), key)
+        assert(read('en/react.md').includes('@markflowjs/react/theme.css'), key)
         continue
       }
       types[name+key.slice(1)] = read(folder+entry.types)

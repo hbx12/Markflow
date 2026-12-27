@@ -2,7 +2,7 @@
 
 Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
 
-Use `@markflow/data` independently of Markdown or React. Keep one selected row set for charts, tables and calculations. Treat units as metadata and convert incompatible units before aggregating.
+Use `@markflowjs/data` independently of Markdown or React. Keep one selected row set for charts, tables and calculations. Treat units as metadata and convert incompatible units before aggregating.
 
 ## Weighted result
 
@@ -13,7 +13,7 @@ Save **data.mjs** and run `node data.mjs`. Expect 75.00 from 300 divided by 4. T
 **data.mjs**
 
 ~~~~js
-import { createDataset, sortRows, ratioOfSums, projectRows } from '@markflow/data'
+import { createDataset, sortRows, ratioOfSums, projectRows } from '@markflowjs/data'
 const sales = createDataset({
   id: 'sales', revision: 1,
   columns: { amount: { type: 'integer', unit: 'SAR' }, orders: { type: 'integer' } },
@@ -51,7 +51,7 @@ Pass a Dataset and explicit fields and rowIds lists. Returns new objects in requ
 
 ## TypeScript
 
-**@markflow/data · TypeScript**
+**@markflowjs/data · TypeScript**
 
 ~~~~ts
 export type Column = Readonly<{ type: 'integer' | 'string'; unit?: string }>

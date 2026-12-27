@@ -1,4 +1,4 @@
-import { applyInput, createDocument } from '@markflow/core'
+import { applyInput, createDocument } from '@markflowjs/core'
 
 const revision = { messageId: 'arrival', generation: 1 }
 let doc = createDocument(revision)

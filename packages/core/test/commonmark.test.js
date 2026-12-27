@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import * as full from '@markflow/core'
-import * as light from '@markflow/core/commonmark'
+import * as full from '@markflowjs/core'
+import * as light from '@markflowjs/core/commonmark'
 
 test('CommonMark entry matches the explicit full dialect throughout a stream', () => {
   const revision = { messageId: 'مرحبا', generation: 1 }

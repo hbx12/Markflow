@@ -88,7 +88,7 @@ def guides(page, base, output=None):
     expect(page.locator("#guide-title")).to_have_text(title("start"))
     go("highlight")
     expect(page.locator("article .snippet pre span").first).to_be_visible()
-    expect(page.locator("article")).to_contain_text("@markflow/react/highlight")
+    expect(page.locator("article")).to_contain_text("@markflowjs/react/highlight")
 
     for lang, width in [("en",1360),("ar",320)]:
         if lang=="ar":

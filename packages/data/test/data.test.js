@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createDataset, projectRows, ratioOfSums, sortRows } from '@markflow/data'
+import { createDataset, projectRows, ratioOfSums, sortRows } from '@markflowjs/data'
 
 const input = {
   id: 'example', revision: 2,

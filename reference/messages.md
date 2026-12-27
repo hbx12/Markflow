@@ -2,7 +2,7 @@
 
 Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
 
-Use `@markflow/react/message` for trusted message envelopes. The host defines IDs and supplies public display data. Treat each Markdown part as untrusted.
+Use `@markflowjs/react/message` for trusted message envelopes. The host defines IDs and supplies public display data. Treat each Markdown part as untrusted.
 
 ## MessageView
 
@@ -21,7 +21,7 @@ Save **archive.mjs** and run `node archive.mjs`. Expect true true for a live cit
 ~~~~js
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { snapshotMessage, MessageView, ArchivedMessage } from '@markflow/react/message'
+import { snapshotMessage, MessageView, ArchivedMessage } from '@markflowjs/react/message'
 
 const id = { messageId: 'reply', generation: 2 }
 const message = { ...id, parts: [
@@ -43,11 +43,11 @@ console.log(live.includes('Schedule'), old.includes('Recorded state'))
 
 ## TypeScript
 
-**@markflow/react/message · TypeScript**
+**@markflowjs/react/message · TypeScript**
 
 ~~~~ts
 import type { ReactNode } from 'react'
-import type { Revision } from '@markflow/core'
+import type { Revision } from '@markflowjs/core'
 
 export type Source = { title: string; url?: string }
 export type ToolResult = {

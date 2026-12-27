@@ -1,4 +1,4 @@
-import { createDataset, sortRows, ratioOfSums, projectRows } from '@markflow/data'
+import { createDataset, sortRows, ratioOfSums, projectRows } from '@markflowjs/data'
 const sales = createDataset({
   id: 'sales', revision: 1,
   columns: { amount: { type: 'integer', unit: 'SAR' }, orders: { type: 'integer' } },

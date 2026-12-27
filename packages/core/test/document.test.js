@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { applyInput, createDocument } from '@markflow/core'
+import { applyInput, createDocument } from '@markflowjs/core'
 
 const revision = { messageId: 'reply', generation: 1 }
 const empty = createDocument(revision)

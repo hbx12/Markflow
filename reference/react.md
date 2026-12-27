@@ -2,7 +2,7 @@
 
 Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
 
-Import `Markflow` from `@markflow/react`. It takes a required Document and returns a React element. Use React 19 with the matching Core peer. A raw Markdown string must go through [parseDocument](core.md#parsedocument) first.
+Import `Markflow` from `@markflowjs/react`. It takes a required Document and returns a React element. Use React 19 with the matching Core peer. A raw Markdown string must go through [parseDocument](core.md#parsedocument) first.
 
 ## Props and defaults
 
@@ -16,15 +16,15 @@ Headless keeps React, semantic rendering and selection handling. It also omits t
 
 ## Minimal renderer
 
-Pair `@markflow/react/basic` with `@markflow/core/commonmark`. Save **basic.mjs** and run `node basic.mjs`. The resulting paragraph keeps both pairs of tildes. The basic renderer has no semantic graphics, copy controls or selection restoration.
+Pair `@markflowjs/react/basic` with `@markflowjs/core/commonmark`. Save **basic.mjs** and run `node basic.mjs`. The resulting paragraph keeps both pairs of tildes. The basic renderer has no semantic graphics, copy controls or selection restoration.
 
 **basic.mjs**
 
 ~~~~js
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { parseDocument } from '@markflow/core/commonmark'
-import { Markflow } from '@markflow/react/basic'
+import { parseDocument } from '@markflowjs/core/commonmark'
+import { Markflow } from '@markflowjs/react/basic'
 
 const document = parseDocument('~~later~~')
 console.log(renderToStaticMarkup(createElement(Markflow, { document, headless: true })))
@@ -32,12 +32,12 @@ console.log(renderToStaticMarkup(createElement(Markflow, { document, headless: t
 
 ## Main declarations
 
-**@markflow/react · TypeScript**
+**@markflowjs/react · TypeScript**
 
 ~~~~ts
 import type { ReactElement, ReactNode } from 'react'
-import type { Document, Block } from '@markflow/core'
-import type { SemanticIcon, Diagram, DiagramStep, StepDiagram } from '@markflow/core/semantic'
+import type { Document, Block } from '@markflowjs/core'
+import type { SemanticIcon, Diagram, DiagramStep, StepDiagram } from '@markflowjs/core/semantic'
 
 export type CopyKind = 'code' | 'table'
 export interface CopyOptions {
@@ -75,7 +75,7 @@ export function Markflow(props: MarkflowProps): ReactElement
 
 ## Basic declarations
 
-**@markflow/react/basic · TypeScript**
+**@markflowjs/react/basic · TypeScript**
 
 ~~~~ts
 import type { ReactElement } from 'react'
@@ -87,4 +87,4 @@ export function Markflow(props: BasicProps): ReactElement
 
 ## Stylesheet
 
-The `@markflow/react/theme.css` entry is a stylesheet imported by the host. It adds no JS exports. Omit it for server-only output. See [styling](styles.md).
+The `@markflowjs/react/theme.css` entry is a stylesheet imported by the host. It adds no JS exports. Omit it for server-only output. See [styling](styles.md).

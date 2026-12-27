@@ -1,5 +1,5 @@
 import { createElement as h, Fragment } from 'react'
-import { parseDocument } from '@markflow/core'
+import { parseDocument } from '@markflowjs/core'
 import { Markflow } from './index.js'
 
 const states = new Set(['pending', 'running', 'complete', 'error', 'cancelled'])

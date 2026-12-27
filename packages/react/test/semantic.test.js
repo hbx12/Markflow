@@ -2,8 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { applyInput, createDocument, parseDocument } from '@markflow/core'
-import { Markflow } from '@markflow/react'
+import { applyInput, createDocument, parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
 
 const render = (document, props) => renderToStaticMarkup(createElement(Markflow, { document, ...props }))
 const graph = {
@@ -75,7 +75,7 @@ test('prose callbacks delegate icons and skip links, code and raw HTML', () => {
 })
 
 test('only validated D2 enables manual steps, with a complete text alternative', async () => {
-  const { readDiagram } = await import('@markflow/core/semantic')
+  const { readDiagram } = await import('@markflowjs/core/semantic')
   const first = { id: 'start', focus: ['a'], text: 'First <button>' }
   const second = { id: 'end', focus: ['b'], text: 'Second' }
   const data = { ...graph, version: 'D2', steps: [first, second] }

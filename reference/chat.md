@@ -17,10 +17,10 @@ Replace the contents of **main.jsx** with this file and run `npx vite`. The exam
 ~~~~jsx
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { createDocument, applyInput } from '@markflow/core'
-import { Markflow } from '@markflow/react'
-import { snapshotMessage, ArchivedMessage } from '@markflow/react/message'
-import '@markflow/react/theme.css'
+import { createDocument, applyInput } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
+import { snapshotMessage, ArchivedMessage } from '@markflowjs/react/message'
+import '@markflowjs/react/theme.css'
 
 function Chat() {
   const active = useRef(null)

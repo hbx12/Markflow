@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react'
-import type { Document, Block } from '@markflow/core'
-import type { SemanticIcon, Diagram, DiagramStep, StepDiagram } from '@markflow/core/semantic'
+import type { Document, Block } from '@markflowjs/core'
+import type { SemanticIcon, Diagram, DiagramStep, StepDiagram } from '@markflowjs/core/semantic'
 
 export type CopyKind = 'code' | 'table'
 export interface CopyOptions {
