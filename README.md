@@ -11,7 +11,7 @@
   <a href="LICENSE">Apache 2.0</a>
 </p>
 
-[![A streaming cache analysis with highlighted TypeScript, a regional traffic table and a hit ratio](assets/markflow.webp)](#watch-a-reply-take-shape)
+[![A user asks about cache hits. The reply includes a Markdown table and highlighted TypeScript.](assets/markflow.webp)](#watch-a-reply-take-shape)
 
 A token can land halfway through a link, an Arabic sentence or a line of TypeScript. Markflow turns successive chunks into a document you can render, inspect and replay. Use Core on its own, add the React renderer or build a view with your own DOM components.
 
@@ -30,7 +30,7 @@ A token can land halfway through a link, an Arabic sentence or a line of TypeScr
 
 ## Watch a reply take shape
 
-This recording comes from a standalone React app installed from the three local archives. A synthetic assistant streams a cache analysis. Watch the copy icon change before the TypeScript block closes, then follow the request through three nodes.
+This recording comes from a standalone React app installed from the three local archives. In this synthetic conversation, the assistant streams a table and a TypeScript function. Watch the copy icon change before the TypeScript block closes, then follow the request through three nodes.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="site/public/media/stream.webp">
@@ -39,9 +39,9 @@ This recording comes from a standalone React app installed from the three local 
 
 [Replay the silent clip · 12 seconds](site/public/media/stream.mp4) · [Inspect the still frame](site/public/media/stream.webp) · [Enable highlighting](reference/highlight.md)
 
-![The same app in a light layout with a violet accent, step controls and a traffic report](assets/request-path.webp)
+![A follow-up question about cache misses, answered with an interactive request diagram in a light chat view](assets/request-path.webp)
 
-The host switches layouts and supplies both palettes. Markflow renders the Markdown, copy buttons and diagram. The host draws the bars from the two Data rows. The combined hit ratio is (72 + 18) / (80 + 20) = **0.90**.
+The chat app changes the accent, corners and background for the second turn. Markflow renders the replies, copy buttons and diagram controls. The first reply uses two sample rows from Data. The combined hit ratio is (72 + 18) / (80 + 20) = **0.90**.
 
 ## Website and playground
 
