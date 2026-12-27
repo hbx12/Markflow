@@ -16,16 +16,20 @@ The owner can push their own tested changes directly to `main`. GitHub prevents 
 
 ## Work on a branch
 
-Start with a current checkout and a clean working tree. External contributors should fork the repository when permitted, push a topic branch to their fork and open a pull request against upstream `main`. If forks are unavailable, wait for access before submitting. Keep one behavior change per pull request. Confirm which remote you are updating before pushing.
+For a first contribution, try a small documentation fix or a failing example you can reproduce. Check the [roadmap](ROADMAP.md) and existing issues before starting a large change. If you find a problem with a translated example, identify the guide, language and specific snippet.
+
+External contributors should use **Fork** on GitHub when available. If forking is unavailable, wait for access. Clone your fork rather than pushing to the upstream repository. Replace `YOUR-LOGIN` with your GitHub username.
 
 ```sh
-git status --short
-git switch main
-git pull --ff-only
-git switch -c fix/stream-selection
+git clone https://github.com/YOUR-LOGIN/Markflow.git
+cd Markflow
+git remote add upstream https://github.com/hbx12/Markflow.git
+git remote -v
+git fetch upstream
+git switch -c fix/stream-selection upstream/main
 ```
 
-For a fork, sync main with the upstream project first. Use your own descriptive branch name. Include a small regression test for a bug. For an API change, describe compatibility, fallback and migration, then update the declarations and examples.
+For a later contribution, start with a clean tree, fetch upstream again and choose a fresh branch name. Use your own descriptive branch name. Include a small regression test for a bug. For an API change, describe compatibility, fallback and migration, then update the declarations and examples.
 
 ## Test your change
 
@@ -85,7 +89,17 @@ Submit library contributions under [Apache-2.0](LICENSE). Identify any third-par
 
 ## Open a pull request
 
-Stage only the intended paths and inspect `git diff --cached` before committing. Push the topic branch to your writable remote and target main. Fill out the pull request template with the problem, an example, checks and their results. Mark any untested environments explicitly. Link related issues where available. Respond to review with focused updates and repeat affected checks.
+Stage only the intended paths and inspect `git diff --cached` before committing. Check that `origin` is your fork. Push only the topic branch.
+
+```sh
+git status --short
+git log --oneline upstream/main..HEAD
+git push -u origin HEAD
+```
+
+On GitHub choose **Compare & pull request**. Set the base to `hbx12/Markflow` on `main` and compare your fork’s topic branch. Fill out the pull request template with the problem, an example, checks and their results. Mark any untested environments explicitly. Link related issues where available. Respond to review with focused updates and repeat affected checks.
+
+Use the same branch for review fixes. Sign off each follow-up commit, rerun the affected checks and push normally. Once accepted, see [how to request contributor credit](CONTRIBUTORS.md#request-credit-or-a-correction).
 
 ## Optional support
 

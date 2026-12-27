@@ -1,0 +1,101 @@
+<div dir="rtl">
+
+# <img src="site/mark.svg" width="36" alt=""> مارك فلو · Markflow
+
+[English](README.md) · [مرجع الواجهات](reference/index.md) · [دليل المساهمة](CONTRIBUTING.md) · [التغييرات](CHANGELOG.md)
+
+تخيّل أن أول دفعة من رد المحادثة تنتهي عند `**`، ثم تصل كلمة ورمزا الإغلاق في الدفعة التالية. يحتفظ Markflow بالنص كما وصل، ويحدّث بنية المستند مع كل دفعة مقبولة. تقدر تعرض النتيجة المنسقة للمستخدم وتنسخ النص الأصلي بعلامات التنسيق.
+
+**النسخة المحلية 0.0.0 غير منشورة على npm.** الأمثلة تستخدم بيانات تجريبية ولا تحتاج حساب نموذج أو مفتاح API. الموقع لم يُطلق بعد. الأدلة المرتبطة هنا بالإنجليزية.
+
+![رد محادثة يعرض جدولًا ومثال TypeScript](assets/markflow.webp)
+
+## اختر نقطة البداية
+
+- **Core** مستقل عن إطار العرض. [دليل البث](reference/stream.md) يشرح الدفعات المتتابعة واستبدال النص كاملًا والإلغاء.
+- **React** عارض اختياري. [ابدأ برسالة واحدة](reference/start.md) ثم أضف [إعادة المحاولة وسجل المحادثة](reference/chat.md). طابق نسخة Core المطلوبة بالضبط.
+- **Data** يعالج الصفوف والفرز والنسب دون React. [مثال التقرير](reference/data.md) يوضح طريقة حساب النسبة من مجموع القيم وكيفية التعامل مع المقام صفر. التطبيق يرسم المخطط البياني.
+- إذا كنت تبني واجهتك بنفسك، جرّب [JavaScript أو TypeScript مع DOM](reference/vanilla.md). أمثلة [Vue وSvelte](reference/hosts.md) تعرض النص بمكونات التطبيق.
+
+## شغّل أول رسالة
+
+من جذر المستودع، استخدم Node.js 24 وnpm 11 مع Bash أو PowerShell. اختر مجلدًا جديدًا بجوار المشروع. يحتاج npm إلى تنزيل تبعيات الطرف الثالث أو توفرها في المخبأ المحلي.
+
+</div>
+
+```sh
+mkdir ../reply-ar
+npm pack ./packages/core --pack-destination ../reply-ar
+cd ../reply-ar
+npm init -y
+npm install ./markflowjs-core-0.0.0.tgz
+```
+
+<div dir="rtl">
+
+احفظ المثال التالي باسم `reply.mjs` داخل المجلد الجديد، ثم شغّل `node reply.mjs`.
+
+</div>
+
+```js
+import { createDocument, applyInput } from '@markflowjs/core'
+
+const turn = { messageId: 'delivery', generation: 1 }
+let doc = createDocument(turn)
+for (const text of ['وصل الطلب **', 'B4**']) {
+  doc = applyInput(doc, { ...turn, kind: 'append', seq: doc.seq + 1, text })
+}
+doc = applyInput(doc, { ...turn, kind: 'finish', seq: doc.seq + 1 })
+console.log(doc.phase)
+console.log(doc.source)
+```
+
+<div dir="rtl">
+
+يظهر أولًا `finished` ثم `وصل الطلب **B4**`. عند العرض المنسّق يظهر **B4** بخط عريض. إذا كانت كل دفعة تحتوي الرد كاملًا حتى تلك اللحظة، استخدم `snapshot` لتجنّب تكرار النص. تعيد النواة تحليل المصدر المتراكم عند التحديث، فاختبر الردود الطويلة في تطبيقك.
+
+## العربية واتجاه النص والتخصيص
+
+بعد إعداد [تطبيق React من الأرشيفات المحلية](reference/start.md)، احفظ المكوّن التالي في `Reply.jsx`. استورده في `main.jsx` واعرضه باستخدام `<Reply />`.
+
+</div>
+
+```jsx
+import React from 'react'
+import { parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
+import '@markflowjs/react/theme.css'
+
+export default function Reply() {
+  const doc = parseDocument('وصل الطلب **B4**.\n\n~~~js\nconst id = "B4"\n~~~')
+  return (
+    <section dir="rtl" lang="ar" style={{
+      '--markflow-accent': '#3656a1',
+      '--markflow-radius': '10px',
+      '--markflow-font': '1rem/1.8 system-ui, sans-serif'
+    }}>
+      <Markflow document={doc} codeHeader copy />
+    </section>
+  )
+}
+```
+
+<div dir="rtl">
+
+تختار الفقرات اتجاهها تلقائيًا ويبقى الكود من اليسار لليمين. يضيف `codeHeader` اسم اللغة عند توفره ويتيح `copy` نسخ الكود والجداول. احذف الخيارين لإخفائهما أو [خصّص التسميات والأيقونات](reference/copy.md). [تلوين الكود](reference/highlight.md) إضافة اختيارية.
+
+- استخدم [متغيرات CSS أو عارضًا مخصصًا](reference/styles.md) للتحكم بالخط والحدود والألوان. يزيل `headless` الغلاف وأزرار النسخ المدمجة.
+- جرّب [الأيقونات ومخططات الخطوات](reference/diagram.md). في تسجيل المحادثة ينتقل المستخدم من سؤال عن نسبة الطلبات إلى تتبع مسار طلب واحد.
+- اقرأ [حدود الأمان](reference/safety.md). نص النموذج لا يمنح صلاحية تنفيذ إجراء. التطبيق مسؤول عن تسجيل المكونات والتحقق من [طلبات التفاعل](reference/actions.md).
+
+[شاهد التسجيل الصامت](site/public/media/stream.mp4) · [راجع التوافق](reference/compatibility.md) · [الأسئلة الشائعة](reference/faq.md)
+
+## المساهمة والترخيص
+
+ابدأ بمثال صغير يوضح المشكلة دون بيانات حساسة. اذكر الدفعات بالترتيب والنتيجة المتوقعة وما ظهر فعلًا. راجع [خطوات إنشاء نسخة وفرع واختبار التغيير وإقرار DCO](CONTRIBUTING.md) قبل إرسال طلب الدمج. اتبع [سياسة الأمان](SECURITY.md) للمشكلات الحساسة.
+
+[المساهمون](CONTRIBUTORS.md) · [أولويات المشروع](ROADMAP.md) · [ترخيص Apache 2.0](LICENSE) · [حقوق المواد الخارجية](ATTRIBUTION.md)
+
+</div>
+
+<p align="center"><strong dir="ltr">HABEB BADER | حبيب بدر</strong></p>

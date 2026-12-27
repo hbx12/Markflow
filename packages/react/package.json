@@ -1,5 +1,7 @@
 {
   "name": "@markflowjs/react",
+  "description": "Render streaming Markdown in React with RTL text, copy controls, step diagrams and optional Shiki syntax highlighting.",
+  "keywords": ["react", "markdown", "streaming", "ai-chat", "gfm", "rtl", "syntax-highlighting", "shiki", "typescript"],
   "version": "0.0.0",
   "license": "Apache-2.0",
   "private": true,
@@ -8,6 +10,7 @@
     "url": "git+https://github.com/hbx12/Markflow.git",
     "directory": "packages/react"
   },
+  "bugs": { "url": "https://github.com/hbx12/Markflow/issues" },
   "type": "module",
   "exports": {
     "./basic": {

@@ -37,7 +37,10 @@ function App() {
     root.dir = ar?'rtl':'ltr'
     root.lang = localStorage.lang = lang
     localStorage.theme = theme
-    if (page !== 'docs') document.title = 'Markflow — '+links[page]
+    if (page !== 'docs') {
+      const title = page === 'home' ? t('Streaming Markdown for AI chat', 'ماركداون متدفق لمحادثات الذكاء الاصطناعي') : links[page]
+      document.title = 'Markflow — ' + title
+    }
   },[lang,theme,page])
   return <>
     <header className="top"><div className="wrap">

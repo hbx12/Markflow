@@ -38,3 +38,21 @@ Review the [proposed 0.1.0 manifests and release gates](first-release.md) before
 ## Optional reference indexing
 
 - **Context7** — Regenerate the [reference](../reference/index.md) and run the consistency check. Validate [context7.json](../context7.json) against its linked schema and inspect the root README too. Filters do not protect confidential files. After public access and indexing approval submit the exact public repository URL `https://github.com/hbx12/Markflow`. Verify the library ID against the owner and source. Query the intended version for Core streams, React peers and Data, then compare answers with the tested samples. Refresh after approved releases and check for stale installation advice.
+
+## Repository profile and discoverability
+
+Apply the following only after owner approval. Review the public view signed out after launch.
+
+**Suggested GitHub About**
+
+> Streaming Markdown for AI chat in JavaScript and TypeScript. Framework-independent Core, optional React rendering, RTL support, syntax highlighting and interactive diagrams.
+
+**Suggested topics**
+
+`markdown` `streaming` `ai-chat` `llm` `javascript` `typescript` `react` `gfm` `rtl` `arabic` `syntax-highlighting` `developer-tools`
+
+- [ ] Set the description and relevant topics. Leave Website empty until the [Pages checks](#github-pages) pass. Then use the verified HTTPS address, preserving the project path and trailing slash. Update both [English](../README.md) and [Arabic](../README.ar.md) launch notes.
+- [ ] Review the [chat screenshot](../assets/markflow.webp) as a repository social preview. For the website, replace both relative image hints in [index.html](../site/index.html) with the verified absolute HTTPS poster URL. Add the canonical link and `og:url` for the verified root only. Fetch the built HTML and image without credentials and test actual unfurls. Relative previews can fail in crawlers. Hash routes share one HTML document. Do not advertise them as separately indexed pages or submit them as sitemap entries.
+- [ ] Confirm issue forms and use existing labels. Choose `bug` for reproducible failures, `documentation` for guide corrections, `enhancement` for proposals, `accessibility` for access barriers and `question` for usage help. Reserve `good first issue` for scoped tasks with reproduction and acceptance steps. Mark actual open requests for collaboration with `help wanted`.
+- [ ] Decide whether someone can moderate Discussions before enabling it. Keep support questions separate from private security reports. Review [credit requests](../CONTRIBUTORS.md) through pull requests with contributor consent. No bot or auto-commit is needed.
+- [ ] Reconcile the [changelog](../CHANGELOG.md) and [roadmap](../ROADMAP.md) against verified results. After release, check each registry version and [download badge](first-release.md#download-badges-after-launch) independently. Confirm the public source and version before following the [Context7 checklist](#optional-reference-indexing).

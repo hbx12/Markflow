@@ -1,5 +1,7 @@
 {
   "name": "@markflowjs/core",
+  "description": "Framework-independent Markdown and GFM engine for streaming AI chat replies with typed events, cancellation and source snapshots.",
+  "keywords": ["markdown", "gfm", "streaming", "ai-chat", "llm", "javascript", "typescript", "parser"],
   "version": "0.0.0",
   "license": "Apache-2.0",
   "private": true,
@@ -8,6 +10,7 @@
     "url": "git+https://github.com/hbx12/Markflow.git",
     "directory": "packages/core"
   },
+  "bugs": { "url": "https://github.com/hbx12/Markflow/issues" },
   "type": "module",
   "exports": {
     "./commonmark": {

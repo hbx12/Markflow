@@ -3,6 +3,7 @@
 <p align="center"><strong>Render Markdown as it arrives. Keep every character of the source.</strong></p>
 
 <p align="center">
+  <a href="README.ar.md" lang="ar" dir="rtl">العربية</a> ·
   <a href="reference/index.md">API reference</a> ·
   <a href="#stream-your-first-reply">Quickstart</a> ·
   <a href="reference/chat.md">Build a chat</a> ·
@@ -11,11 +12,18 @@
   <a href="LICENSE">Apache 2.0</a>
 </p>
 
+Markflow is a streaming Markdown engine for JavaScript and TypeScript. It keeps the source and the parsed document together as an AI chat reply arrives, even when a chunk ends halfway through a link or code fence.
+
+**Unpublished · 0.0.0** — [Try Core from a local archive](#stream-your-first-reply). The examples use synthetic replies and need no model account. Download counts will appear only after registry verification.
+
 [![A user asks about cache hits. The reply includes a Markdown table and highlighted TypeScript.](assets/markflow.webp)](#watch-a-reply-take-shape)
 
-A token can land halfway through a link, an Arabic sentence or a line of TypeScript. Markflow turns successive chunks into a document you can render, inspect and replay. Use Core on its own, add the React renderer or build a view with your own DOM components.
+### Pick a starting point
 
-**Local development · 0.0.0** — The packages are unpublished. Per-package npm download counts will appear after release and verification. The demos use synthetic data and run without a model account.
+- **I receive text chunks.** [Append a delta or replace a snapshot](reference/stream.md), then inspect the source when a reply is cancelled.
+- **I’m building a React chat.** [Render the first message](reference/start.md), [add retry and history](reference/chat.md) or [connect an AI SDK text stream](reference/sdk.md).
+- **I own the UI.** [Use a DOM renderer without React](reference/vanilla.md) or [override individual React blocks](reference/styles.md).
+- **I’m migrating.** [Compare renderer contracts](reference/migrate.md) and check [supported behavior](reference/compatibility.md).
 
 ## What you can build
 
@@ -123,6 +131,10 @@ The [reference index](reference/index.md) includes expanded samples and declarat
 [Contributor checks](.github/workflows/checks.yml) skip private repositories. When public and enabled, the workflow checks pull requests, pushes to main and manual runs. The [maintainer checklist](docs/maintainers.md) covers separate release decisions.
 
 ## Community and license
+
+[First contribution](CONTRIBUTING.md#work-on-a-branch) · [Contributors](CONTRIBUTORS.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+
+A useful first report can be as small as two chunks that render differently from the complete message. Share the expected text, the observed output and your renderer in a [bug report](https://github.com/hbx12/Markflow/issues/new/choose). Use synthetic content and report security concerns privately.
 
 Start with the [contribution guide and DCO](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md) and [private reporting guidance](SECURITY.md).
 

@@ -1,0 +1,17 @@
+{
+  "projectName": "Markflow",
+  "projectOwner": "hbx12",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": ["CONTRIBUTORS.md"],
+  "commit": false,
+  "contributors": [
+    {
+      "login": "hbx12",
+      "name": "HABEB BADER | حبيب بدر",
+      "avatar_url": "https://avatars.githubusercontent.com/u/107771255?v=4",
+      "profile": "https://github.com/hbx12",
+      "contributions": ["ideas", "maintenance"]
+    }
+  ]
+}
