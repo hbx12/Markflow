@@ -1,0 +1,250 @@
+"""Verify copied, source-matched guide examples in an isolated local installation."""
+import json
+import os
+from pathlib import Path
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from playwright.sync_api import expect, sync_playwright
+
+site = Path(__file__).resolve().parent
+copies = Path(sys.argv[1]).resolve()
+samples = site / "docs/samples"
+assert (copies / "2").read_text() == "npx vite"
+outputs = {
+    "decode": "finished مرحبا Tokyo",
+    "stream": "gap 1\nfinished Gate B4",
+    "inspect": "applied\n0",
+    "data": '75.00\n[{"amount":200},{"amount":100}]',
+    "basic": '<p dir="auto">~~later~~</p>',
+    "registry": "true true",
+    "archive": "true true",
+    "diagram": "2\nWorld",
+    "sdk": "finished Gate **B4** مرحبًا",
+}
+
+
+def install(tmp, script):
+    subprocess.run(["sh", "-ec", '. "$1"\nprintf "%s" "$app" > "$TMPDIR/location"',
+                    "sh", samples / script], cwd=site.parent, check=True)
+    return Path((tmp / "location").read_text())
+
+
+def setup(tmp):
+    for file in samples.iterdir():
+        if (copies / file.name).read_bytes() != file.read_bytes():
+            raise ValueError(file.name)
+    app = install(tmp, "setup.sh")
+    for package in ["core", "react", "data"]:
+        path = app / "node_modules/@markflow" / package
+        assert path.is_dir() and path.resolve() == path
+        if len(sys.argv) > 2:
+            archive = f"markflow-{package}-0.0.0.tgz"
+            if (app / archive).read_bytes() != (Path(sys.argv[2]) / archive).read_bytes():
+                raise ValueError(archive)
+    subprocess.run(["npm", "ls", "@markflow/core", "--all"], cwd=app, check=True)
+    check = ("const parent = import.meta.resolve('@markflow/react');"
+             "if(import.meta.resolve('@markflow/core', parent) !== import.meta.resolve('@markflow/core')) "
+             "throw Error('Core mismatch')")
+    subprocess.run(["node", "--experimental-import-meta-resolve", "--input-type=module", "-e", check],
+                   cwd=app, check=True)
+    for file in samples.iterdir():
+        if file.suffix in {".jsx", ".css"} or file.stem in outputs:
+            shutil.copyfile(file, app / file.name)
+    subprocess.run(["npm", "install", "ai@7.1.20", "shiki@4.8.2", "react-markdown@10.1.0",
+                    "typescript@5.9.3", "@types/react@19.3.4"], cwd=app, check=True)
+    shutil.copyfile(site / "consumer.mts", app / "consumer.mts")
+    subprocess.run(["node", "node_modules/typescript/bin/tsc", "--noEmit", "--strict",
+                    "--module", "nodenext", "--target", "es2022", "consumer.mts"], cwd=app, check=True)
+    for key, expected in outputs.items():
+        result = subprocess.check_output(["node", key + ".mjs"], cwd=app, text=True).strip()
+        assert result == expected, (key, result)
+    print("Passed archive imports, strict TypeScript consumer and nine Node examples.")
+    return app
+
+def journey(page, base):
+    page.goto(base)
+    expect(page.locator("h2")).to_have_text("Hello Markflow")
+    expect(page.locator("p")).to_have_css("direction", "rtl")
+    expect(page.locator("strong")).to_have_text("بالعالم")
+    page.goto(base + "chat.html")
+    status = page.get_by_role("status")
+
+    def click(name):
+        page.get_by_role("button", name=name, exact=True).click()
+
+    click("Send")
+    expect(status).to_have_text("streaming")
+    expect(page.locator("article")).to_contain_text("Flight")
+    click("Cancel")
+    expect(status).to_have_text("cancelled")
+    snapshot = page.locator("article").inner_text()
+    page.wait_for_timeout(450)
+    assert page.locator("article").inner_text() == snapshot
+    click("Retry")
+    expect(status).to_have_text("finished", timeout=7000)
+    expect(page.locator("article strong")).to_have_text("B4")
+    expect(page.locator("article")).to_contain_text("البوابة")
+    page.get_by_label("Question").fill("/fail")
+    click("Send")
+    expect(status).to_contain_text("Stream failed")
+    expect(page.locator("section")).to_contain_text("B4")
+    page.get_by_label("Question").fill("again")
+    click("Send")
+    expect(status).to_have_text("finished", timeout=7000)
+    page.goto(base + "components.html")
+    expect(page.get_by_role("button", name="نسخ المثال")).to_be_visible()
+    expect(page.locator(".reply .markflow")).to_have_css("color", "rgb(241, 247, 246)")
+    expect(page.locator("header h2")).to_have_text("Header")
+    expect(page.locator("mark")).to_have_text("B4")
+    expect(page.locator("#colors pre span").first).to_be_visible()
+    expect(page.locator("strong")).to_have_text(["Before", "After"])
+    click("تقدم")
+    expect(page.locator("[data-steps]")).to_contain_text("2 / 2")
+    click("من البداية")
+    expect(page.locator("[data-steps]")).to_contain_text("1 / 2")
+    click("Confirm")
+    click("Retry")
+    expect(page.locator("output")).to_have_text("done")
+
+
+def react_pages(app):
+    for key in ["chat", "components"]:
+        (app / (key + ".html")).write_text((app / "index.html").read_text().replace("main.jsx", key + ".jsx"))
+    (app / "components.jsx").write_text(r"""
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import { parseDocument } from '@markflow/core'
+import Original from 'react-markdown'
+import { CopyReply } from './CopyReply.jsx'
+import { Heading } from './Heading.jsx'
+import { Steps } from './Steps.jsx'
+import { Colors } from './Colors.jsx'
+import { Receipt } from './Receipt.jsx'
+import { Switch } from './Switch.jsx'
+import './app.css'
+const doc = parseDocument('~~~js\nconst x = 1\n~~~')
+let calls = 0
+createRoot(document.getElementById('root')).render(<>
+  <div className="reply"><CopyReply document={doc} /></div>
+  <Steps />
+  <Heading document={parseDocument('## Header\n\nB4')} />
+  <div id="colors"><Colors document={doc} /></div>
+  <Receipt allowed document={doc} onConfirm={async () => { if (++calls === 1) throw Error() }} />
+  <Switch enabled={false} Original={Original} markdown="**Before**" />
+  <Switch enabled Original={Original} markdown="**After**" />
+</>)
+""")
+
+
+def test_browser(app, visit):
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = str(sock.getsockname()[1])
+    base = "http://127.0.0.1:" + port + "/"
+    server = subprocess.Popen(["node", "node_modules/vite/bin/vite.js", "--host", "127.0.0.1",
+                               "--port", port, "--strictPort"], cwd=app)
+    try:
+        for _ in range(100):
+            try:
+                urllib.request.urlopen(base, timeout=2).close()
+                break
+            except OSError:
+                time.sleep(.1)
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
+            page = browser.new_page()
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.on("request", lambda r: errors.append(r.url) if not r.url.startswith(base) else None)
+            visit(page, base)
+            assert not errors, errors
+            browser.close()
+    finally:
+        server.terminate()
+        server.wait()
+
+
+def check_vanilla(page, base):
+    page.goto(base)
+    status = page.locator("output")
+    article = page.locator("article")
+    page.get_by_role("button", name="Replay").press("Enter")
+    expect(status).to_have_text("streaming")
+    page.get_by_role("button", name="Cancel").click()
+    expect(status).to_have_text("cancelled")
+    prefix = article.inner_text()
+    assert prefix.startswith("## Flight")
+    page.wait_for_timeout(500)
+    assert article.inner_text() == prefix
+    page.get_by_role("button", name="Replay").click()
+    expect(status).to_have_text("finished")
+    expect(page.get_by_role("button", name="Cancel")).to_be_disabled()
+    expect(page.locator("main > p")).to_have_text("Average: 75.00")
+    expect(article.locator("pre").filter(has_text="البوابة B4")).to_have_css("direction", "rtl")
+    expect(article).to_contain_text('<img src="/blocked"')
+    expect(article.locator("img")).to_have_count(0)
+
+
+def verify_host(app, host):
+    # Inspect the realized tree, not just direct manifest entries.
+    result = subprocess.check_output(["npm", "ls", "--all", "--json"], cwd=app)
+    tree = json.loads(result)
+    def installed(node):
+        for name, child in node.get("dependencies", {}).items():
+            yield name
+            yield from installed(child)
+    assert not {"react", "react-dom", "@markflow/react"}.intersection(installed(tree))
+    for package in ("core", "data"):
+        assert tree["dependencies"]["@markflow/" + package]["version"] == "0.0.0"
+        assert not (app / "node_modules/@markflow" / package).is_symlink()
+    def check(page, base):
+        check_vanilla(page, base)
+        if host == "vanilla":
+            expect(page.locator("article h2")).to_have_text("Flight MF 204")
+        else:
+            expect(page.locator("article pre").first).to_have_text("## Flight MF 204")
+    test_browser(app, check)
+    print("Passed", host, "without React: cancel, replay, finish, RTL, trusted data and literal HTML.")
+
+
+def verify_vanilla(tmp, react):
+    app = install(tmp, "vanilla.sh")
+    for package in ("core", "data"):
+        archive = f"markflow-{package}-0.0.0.tgz"
+        assert (app / archive).read_bytes() == (react / archive).read_bytes()
+    for file in ["vanilla.mjs", "view.mjs", "typed.mts"]:
+        shutil.copyfile(copies / file, app / file)
+    subprocess.run(["node", "node_modules/typescript/bin/tsc", "--strict", "--noEmit",
+                    "--target", "es2022", "--module", "nodenext", "typed.mts"], cwd=app, check=True)
+    assert subprocess.check_output(["node", "typed.mts"], cwd=app, text=True).strip() == "finished البوابة B4 75.00"
+    verify_host(app, "vanilla")
+    for host, files, commands in [
+        ("vue", ["vue-view.mjs"], [["--save-exact", "vue@3.5.48"]]),
+        ("svelte", ["svelte-view.mjs", "Reply.svelte", "vite.config.mjs"],
+         [["--save-exact", "svelte@5.63.0"], ["-D", "--save-exact", "@sveltejs/vite-plugin-svelte@7.4.0"]]),
+    ]:
+        variant = tmp / host
+        shutil.copytree(app, variant, ignore=shutil.ignore_patterns("node_modules"))
+        for args in commands:
+            subprocess.run(["npm", "install", *args], cwd=variant, check=True)
+        for file in files:
+            shutil.copyfile(copies / file, variant / file)
+        entry = variant / "vanilla.mjs"
+        entry.write_text(entry.read_text().replace("./view.mjs", "./" + host + "-view.mjs"))
+        verify_host(variant, host)
+
+
+with tempfile.TemporaryDirectory() as folder:
+    os.environ.pop("NODE_PATH", None)
+    os.environ.update(TMPDIR=folder, npm_config_prefer_offline="true", npm_config_ignore_scripts="true",
+                      npm_config_fund="false", npm_config_audit="false", npm_config_loglevel="error")
+    app = setup(Path(folder))
+    react_pages(app)
+    test_browser(app, journey)
+    print("Passed first render, chat lifecycle, history, recovery and six component examples.")
+    verify_vanilla(Path(folder), app)

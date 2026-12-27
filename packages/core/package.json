@@ -1,0 +1,39 @@
+{
+  "name": "@markflow/core",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./commonmark": {
+      "types": "./src/commonmark.d.ts",
+      "import": "./src/commonmark.js"
+    },
+    "./inspector": {
+      "types": "./src/inspector.d.ts",
+      "import": "./src/inspector.js"
+    },
+    "./semantic": {
+      "types": "./src/semantic.d.ts",
+      "import": "./src/semantic.js"
+    },
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "LICENSE",
+    "NOTICE",
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@types/mdast": "4.0.4",
+    "mdast-util-from-markdown": "2.1.0",
+    "mdast-util-gfm": "3.1.0",
+    "micromark-extension-gfm": "3.0.0"
+  }
+}

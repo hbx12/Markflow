@@ -1,0 +1,14 @@
+# @markflow/core
+
+Local ESM Markdown parser and immutable stream state. GFM is the default. Use the commonmark entry to omit GFM parsing.
+
+```js
+import { createDocument, applyInput } from '@markflow/core'
+const id = { messageId: 'answer', generation: 1 }
+let doc = createDocument(id)
+doc = applyInput(doc, { ...id, kind: 'append', seq: 1, text: 'Hello **world**' })
+doc = applyInput(doc, { ...id, kind: 'finish', seq: 2 })
+console.log(doc.phase, doc.source)
+```
+
+Expect `finished Hello **world**`. Send cumulative text as a snapshot. Start a new generation after cancellation. Each accepted change reparses the accumulated text. See the included TypeScript declarations for semantic icons, diagrams and the optional inspector. The parser never authorizes host actions.

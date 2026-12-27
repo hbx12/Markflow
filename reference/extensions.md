@@ -1,0 +1,68 @@
+# Extension registry
+
+Markflow 0.0.0 · Local development snapshot · Unpublished · [Reference](index.md)
+
+`createExtensions()` from `@markflow/react/extensions` returns an empty immutable registry. Keep the returned value after each add or replace. Spread registry.props into Markflow to install renderBlock and renderIcon.
+
+## Register and replace
+
+Save **registry.mjs** and run `node registry.mjs`. Expect true true. The replacement changes the gate element from bold to emphasis while retaining the original validator.
+
+**registry.mjs**
+
+~~~~js
+import { createElement as h } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { parseDocument } from '@markflow/core'
+import { Markflow } from '@markflow/react'
+import { createExtensions } from '@markflow/react/extensions'
+
+const badge = { kind: 'component', id: 'trip.gate', version: 1, source: 'app' }
+const base = createExtensions().add({
+  ...badge,
+  parse: props => Object.keys(props).length === 1 &&
+    typeof props.gate === 'string' && /^[A-Z][0-9]{1,2}$/.test(props.gate)
+    ? { gate: props.gate } : null,
+  render: data => h('b', null, data.gate)
+})
+const registry = base.replace({ ...badge, render: data => h('em', null, data.gate) })
+  .add({ kind: 'icon', id: 'trip:plane', version: 1, source: 'app',
+    render: () => h('span', null, '✈') })
+const request = { component: 'trip.gate', version: 1, props: { gate: 'B4' } }
+const document = parseDocument(':icon[trip:plane, Flight]:\n\n~~~component\n'
+  + JSON.stringify(request) + '\n~~~')
+const html = renderToStaticMarkup(h(Markflow, { document, ...registry.props }))
+console.log(html.includes('✈'), html.includes('<em>B4</em>'))
+~~~~
+
+For an icon replacement, call replace with the same kind, id, version and source plus a new render function. Keep the returned registry. Try an unregistered version (local site `#experiments/registry`).
+
+## Contract
+
+Use namespace.name for a component and namespace:name for an icon. Each segment begins with a lowercase ASCII letter followed by ASCII letters, digits, underscores or hyphens. The full ID is at most 64 characters. Supply a positive safe integer version, nonblank source and render function. Components require parse to return a validated object or null.
+
+Malformed registrations throw TypeError. Duplicate add, missing replacement and version mismatch throw Error. A stable top-level component fence accepts exactly component, version and object props with no metadata and at most 8,192 UTF-16 units in the body. Unknown entries or failing parsers retain code. Never spread model props into React. A client error boundary cannot catch server rendering errors or asynchronous handlers.
+
+## TypeScript
+
+**@markflow/react/extensions · TypeScript**
+
+~~~~ts
+import type { ReactElement } from 'react'
+import type { SemanticIcon } from '@markflow/core/semantic'
+import type { MarkflowProps } from './index.js'
+
+type Identity = { id: string; version: number; source: string }
+type Icon = Identity & { kind: 'icon'; render: (icon: SemanticIcon) => ReactElement | null }
+type Card<T> = Identity & { kind: 'component'; render: (data: T) => ReactElement | null }
+
+export interface Extensions {
+  add<T extends object>(definition: Icon | (Card<T> & {
+    parse: (props: Record<string, unknown>) => T | null
+  })): Extensions
+  replace<T extends object>(definition: Icon | Card<T>): Extensions
+  readonly props: Readonly<Required<Pick<MarkflowProps, 'renderIcon' | 'renderBlock'>>>
+}
+
+export function createExtensions(): Extensions
+~~~~

@@ -1,0 +1,67 @@
+{
+  "name": "@markflow/react",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./basic": {
+      "types": "./basic.d.ts",
+      "import": "./basic.js"
+    },
+    "./highlight": {
+      "types": "./highlight.d.ts",
+      "import": "./highlight.js"
+    },
+    "./extensions": {
+      "types": "./extensions.d.ts",
+      "import": "./extensions.js"
+    },
+    "./message": {
+      "types": "./message.d.ts",
+      "import": "./message.js"
+    },
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./theme.css": "./theme.css"
+  },
+  "files": [
+    "LICENSE",
+    "NOTICE",
+    "basic.js",
+    "basic.d.ts",
+    "markdown.js",
+    "copy.js",
+    "highlight.js",
+    "highlight.d.ts",
+    "extensions.js",
+    "extensions.d.ts",
+    "message.js",
+    "message.d.ts",
+    "index.js",
+    "selection.js",
+    "semantic.js",
+    "index.d.ts",
+    "theme.css"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "peerDependenciesMeta": {
+    "shiki": {
+      "optional": true
+    }
+  },
+  "peerDependencies": {
+    "shiki": "^4.8.2",
+    "@markflow/core": "0.0.0",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

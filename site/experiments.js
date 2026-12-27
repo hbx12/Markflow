@@ -1,0 +1,88 @@
+// Synthetic local inputs. Nothing here grants a capability or invokes a tool.
+export const groups = [
+  ['Text & streams','النص والبث'],
+  ['Visuals','العرض المرئي'],
+  ['Host integrations','تكامل التطبيق'],
+  ['Boundaries','الحدود'],
+]
+
+const fence = (language, value) => '~~~'+language+'\n'+value+'\n~~~'
+const json = value => JSON.stringify(value,null,2)
+
+export function experiments(t) {
+  const graph = {
+    version:'D2', title:t('Request path','مسار الطلب'), direction:'horizontal',
+    nodes:[
+      {id:'a',label:t('Browser','المتصفح'),icon:'globe'},
+      {id:'b',label:t('Server','الخادم'),icon:'server'},
+      {id:'c',label:t('Storage','التخزين'),icon:'database'},
+    ],
+    edges:[{from:'a',to:'b'},{from:'b',to:'c'}],
+    steps:[
+      {id:'send',focus:['a'],text:t('Send a request','أرسل طلبًا')},
+      {id:'read',focus:['b','c'],text:t('Read the record','اقرأ السجل')},
+      {id:'return',focus:['a'],text:t('Display the reply','اعرض الرد')},
+    ],
+  }
+  const records = [{id:'Riyadh',amount:100,orders:1},{id:'جدة',amount:200,orders:3},{id:'Tokyo',amount:0,orders:0}]
+  return [
+    [0,'markdown','formats',t('Markdown & lists','ماركداون والقوائم'),
+      t('Switch dialects. Watch the task boxes and strikethrough change. Checkboxes are read-only.',
+        'بدّل الصياغة ولاحظ مربعات المهام والشطب. المربعات للقراءة فقط.'),
+      '## '+t('Departure notes','ملاحظات المغادرة')+'\n\n> '+t('Check','تحقق من')+' **MF 204** · `B4`\n\n1. '+t('Check in','سجّل الدخول')+'\n   - Passport\n   - بطاقة الصعود\n2. ~~Gate A2~~ → B4\n\n- [x] Ticket\n- [ ] Boarding\n\n['+t('Read the guide','اقرأ الدليل')+'](#docs/formats)'],
+    [0,'table','copy',t('Tables & direction','الجداول والاتجاه'),
+      t('Reverse the layout. Copy Markdown to check the escaped pipe and alignment row.',
+        'اعكس الاتجاه وانسخ ماركداون للتحقق من الفاصل المهروب وصف المحاذاة.'),
+      'الرحلة MF 204\n\n| City | البوابة | Time |\n| :--- | :---: | ---: |\n| الرياض | A\\|B | 09:20 |\n| Tokyo | C7 | 15:00 |'],
+    [0,'code','highlight',t('Live code','الكود المباشر'),
+      t('Play a slow stream. Copy code before it closes, or edit the language. Unknown languages stay plain.',
+        'شغّل بثًا بطيئًا وانسخ الكود قبل إغلاقه أو غيّر اللغة. تبقى اللغة المجهولة بنص عادي.'),
+      fence('ts','const gate: string = "B4"\n\nfunction board(city: string) {\n  return city + " → " + gate\n}\n\nconsole.log(board("الرياض"))')],
+    [0,'stream','stream',t('Pause & select','التحديد والإيقاف'),
+      t('Play, select “Flight” while text arrives, then pause or cancel. Replay starts a fresh generation.',
+        'شغّل البث وحدد Flight أثناء وصول النص ثم أوقفه مؤقتًا أو ألغِه. تبدأ الإعادة جيلًا جديدًا.'),
+      'Flight MF 204 · **الرحلة إلى طوكيو**\n\nBoarding now at **Gate B4**.\n\n'+fence('js','const message = "Welcome aboard!"\nconsole.log(message)')],
+    [1,'styles','styles',t('Custom rendering','تخصيص العرض'),
+      t('Replace just the heading. Headless drops the wrapper and copy tools. The site still supplies layout.',
+        'استبدل العنوان فقط. يزيل Headless الحاوية وأدوات النسخ ويبقى تخطيط الموقع.'),
+      '## '+t('Boarding pass','بطاقة صعود')+'\n\n**Riyadh** → 東京\n\n'+fence('js','const gate = "B4"')],
+    [1,'diagram','diagram',t('Icons & steps','الأيقونات والخطوات'),
+      t('Step through the diagram or turn graphics off. Invalid graph references leave code. Reduced motion uses manual steps.',
+        'تنقّل بين الخطوات أو عطّل الرسوم. المراجع الخاطئة تُبقي الكود. استخدم التالي والسابق عند تقليل الحركة.'),
+      ':icon[shield, '+t('Verified','تم التحقق')+', success]: MF 204\n\n'+fence('diagram',json(graph)),
+      fence('diagram',json({...graph,edges:[{from:'a',to:'missing'}]}))],
+    [1,'math','compatibility',t('Math · KaTeX','الرياضيات · KaTeX'),
+      t('Optional site renderer. Try a math fence. Unsafe commands or invalid formulas keep the source.',
+        'عارض اختياري في الموقع. جرّب كتلة math. تظهر الصيغة الأصلية عند رفض الأوامر أو فساد المعادلة.'),
+      fence('math',String.raw`\frac{1}{n}\sum_{i=1}^{n} x_i = \bar{x}`),fence('math',String.raw`\href{https://example.org}{x}`)],
+    [1,'mermaid','compatibility',t('Mermaid flow','مخطط Mermaid'),
+      t('Optional site renderer for up to 24 simple edges. Directives, links and styles fall back to code.',
+        'عارض اختياري في الموقع حتى ٢٤ وصلة بسيطة. تبقى التعليمات والروابط والأنماط كودًا.'),
+      fence('mermaid','flowchart LR\nA[Riyadh] --> B[Tokyo]\nB --> C[Osaka]'),fence('mermaid','flowchart LR\nA --> B\nclick A callback')],
+    [2,'report','data',t('Data report','تقرير البيانات'),
+      t('Filter and sort the same rows. Data computes total amount ÷ total orders. The host draws the bars.',
+        'صفِّ الصفوف ورتّبها. تحسب Data إجمالي المبلغ ÷ إجمالي الطلبات. يرسم التطبيق الأعمدة.'),
+      json(records),json([records[2]])],
+    [2,'registry','extensions',t('Extension registry','سجل الإضافات'),
+      t('Replace or remove the host card and icon. Only a validated gate and registered version can render.',
+        'استبدل البطاقة والأيقونة أو أزل التسجيل. يلزم رقم بوابة صالح وإصدار مسجّل.'),
+      ':icon[trip:plane, Flight]: MF 204\n\n'+fence('component',json({component:'trip.gate',version:1,props:{gate:'B4'}})),
+      fence('component',json({component:'trip.gate',version:2,props:{gate:'B4'}}))],
+    [2,'action','actions',t('Host approval','موافقة التطبيق'),
+      t('Local simulation. Only the host form can request a change. Reject, retry, approve and undo without a server.',
+        'محاكاة محلية. الطلب من نموذج التطبيق فقط. ارفض ثم أعد المحاولة ووافق وتراجع دون خادم.'),
+      '**MF 204** · '+t('Change my seat','غيّر مقعدي')+'\n\n'+fence('action','{"approve":true,"seat":"1A"}')],
+    [2,'history','messages',t('Sources & history','المصادر والسجل'),
+      t('Save a display snapshot. Change the message or detach trusted channels, then restore the saved view. No tool runs.',
+        'احفظ لقطة عرض، ثم غيّر الرسالة أو افصل القنوات الموثوقة واستعد اللقطة دون استدعاء أداة.'),
+      '## MF 204\n\n'+t('Check the gate before departure.','تحقق من البوابة قبل المغادرة.')],
+    [3,'inspect','inspector',t('Sequence gaps','فجوات البث'),
+      t('Skip event 2, then recover from a snapshot. The inspector measures synchronous Core calls in ms, excluding rendering.',
+        'تجاوز الحدث ٢ ثم استعد الحالة بلقطة. يقيس الفاحص زمن استدعاءات Core المتزامنة بالمللي ثانية دون العرض.'),
+      'Gate **B4** · البوابة'],
+    [3,'safety','safety',t('Untrusted input','مدخلات غير موثوقة'),
+      t('HTML stays literal. Images use alt text. Unsafe links cannot navigate. Finish an open fence to see the raw fallback.',
+        'يبقى HTML نصًا وتظهر أوصاف الصور. الروابط الخطرة غير قابلة للفتح. أنهِ السياج المفتوح لرؤية البديل النصي.'),
+      '<img src="/blocked" onerror="alert(1)">\n\n[Unsafe](javascript:alert(1)) · ![Map](/blocked)\n\n~~~js\nalert(1)'],
+  ].map(([group,id,guide,name,hint,source,invalid])=>({group,id,guide,name,hint,source,invalid}))
+}

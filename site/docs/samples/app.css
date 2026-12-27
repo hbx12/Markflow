@@ -1,0 +1,13 @@
+.reply {
+  --markflow-radius: 8px;
+  --markflow-font: 1rem/1.75 system-ui, sans-serif;
+  --markflow-mono: ui-monospace, monospace;
+  --markflow-focus: var(--markflow-accent);
+  --markflow-code: var(--markflow-text);
+  --markflow-code-panel: var(--markflow-panel);
+  background: #101717;
+  --markflow-text: #f1f7f6;
+  --markflow-accent: #70efcf;
+  --markflow-panel: #192625;
+  --markflow-border: #455351;
+}

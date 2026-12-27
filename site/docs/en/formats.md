@@ -1,0 +1,23 @@
+# Markdown & RTL
+
+The default entry uses GFM. Try headings, lists, quotes, emphasis, inline and fenced code, links, strikethrough, task lists and tables. Task checkboxes are read-only.
+
+## Source and result {#example}
+
+Pass this string to parseDocument. The escaped pipe belongs to one cell. The last line uses a Markflow extension.
+
+{{sample:format.md}}
+
+Check for two read-only task boxes, a single cell containing `A|B` and a globe icon.
+
+{{preview:format.md}}
+
+## Direction and limits {#direction}
+
+Set lang and dir on the host. Paragraphs use automatic direction, code stays LTR and individual table cells can mix scripts. Prefer logical CSS properties. A single newline inside prose is typically a soft break. Use two trailing spaces or a backslash for a hard break.
+
+Raw HTML remains text. Images use descriptions without downloads. Malformed final fences remain literal. GFM parsing does not guarantee the same output as every GitHub feature. For example, test footnotes and complex nesting with your own fixtures before relying on them.
+
+## Selection during streaming {#selection}
+
+Keep the same mounted React instance. The full renderer tracks a single literal range across append and finish by block key and UTF-16 offsets, preserving direction when possible. It cannot restore arbitrary transformed text, deleted delimiters or remounted custom content. Cancellation and generation changes skip restoration. Scrolling and focus belong to the host.

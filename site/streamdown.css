@@ -1,0 +1,16 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./node_modules/streamdown/dist";
+@source "./node_modules/@streamdown/code/dist";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@theme inline {
+  --color-muted: var(--soft);
+  --color-muted-foreground: var(--muted);
+  --color-foreground: var(--fg);
+  --color-background: var(--panel);
+  --color-border: var(--border);
+}
+.other [data-streamdown].border { border-color:var(--border); border-style:solid }
+.other button { min-width:32px; min-height:32px; padding:4px }
+.other [data-streamdown="code-block"] { direction:ltr; text-align:left }

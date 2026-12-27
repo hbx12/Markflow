@@ -1,0 +1,28 @@
+{
+  "name": "markflow-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@markflow/core": "file:../packages/core",
+    "@markflow/data": "file:../packages/data",
+    "@markflow/react": "file:../packages/react",
+    "@mermaid-js/diagram-flowchart": "13.0.0",
+    "@mermaid-js/mermaid-base": "13.0.0",
+    "@streamdown/code": "2.0.2",
+    "katex": "0.19.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shiki": "4.8.2",
+    "streamdown": "2.8.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.6"
+  }
+}

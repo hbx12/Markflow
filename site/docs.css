@@ -1,0 +1,132 @@
+main.wrap:has(.reader) { width:min(1350px,94%); }
+.reader {
+  --gutter:clamp(24px,3.6vw,56px);
+  display:grid;
+  grid-template-columns:225px minmax(0,760px) 192px;
+  justify-content:center;
+  align-items:start;
+  gap:var(--gutter);
+  padding-block:40px;
+}
+.directory,.outline { position:sticky; top:26px; font-size:14px; line-height:1.45 }
+.directory { display:flex; flex-direction:column; max-height:calc(100dvh - 54px) }
+.find-row { display:flex; gap:10px; align-items:center; margin-block-end:20px }
+.find-row label,.browse,.copy-page,.compact-outline {
+  display:flex; align-items:center; gap:8px; background:var(--panel);
+  border:1px solid var(--border); border-radius:9px; padding:0 12px; min-height:42px; color:var(--muted)
+}
+.find-row label { flex:1; min-width:0 }
+.find-row label:focus-within { border-color:var(--accent) }
+.find-row input { min-width:0; width:100%; color:var(--fg); outline:0 }
+.find-row kbd { padding:0 6px; border:1px solid var(--border); border-radius:4px; font:13px/1.5 var(--mono) }
+#guide-links { min-height:0; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--border) transparent; position:relative; padding-inline-end:5px }
+#guide-links>div { margin-bottom:25px }
+#guide-links strong,.outline strong { display:block; margin:4px 10px 10px; font-size:14px; font-weight:600 }
+#guide-links a,.outline a,.compact-outline a { display:block; padding:8px 11px; color:var(--muted); border-radius:7px; overflow-wrap:anywhere }
+#guide-links a:hover,.outline a:hover,.compact-outline a:hover { color:var(--fg); background:var(--soft) }
+#guide-links a:focus-visible { outline-offset:-2px }
+#guide-links [aria-current],#guide-links [data-chosen=true] {
+  color:var(--accent); background:color-mix(in srgb,var(--accent) 9%, transparent)
+}
+#guide-links a span { display:block; color:var(--muted); font-size:12px; margin-top:5px }
+#guide-links small { display:block; margin:10px }
+.outline { grid-column:3; grid-row:1; border-inline-start:1px solid var(--border); padding-inline-start:12px }
+.outline [aria-current],.compact-outline [aria-current] { color:var(--accent) }
+.compact-outline,.browse { display:none }
+.reader article { grid-column:2; grid-row:1; min-width:0 }
+.guide-meta,.guide-meta>span,.neighbors span { display:flex; align-items:center; gap:10px }
+.guide-meta { justify-content:space-between; font-size:14px; position:relative; margin-bottom:24px }
+.guide-meta>span { font-weight:600; color:var(--accent); flex-wrap:wrap }
+.guide-meta bdi { font:12px var(--mono); color:var(--muted); border:1px solid var(--border); padding:2px 6px; border-radius:6px }
+.copy-page { font-size:13px; min-height:38px; white-space:nowrap }
+.reader article>.markflow>h1 { font-size:clamp(35px,3.65vw,52px); letter-spacing:-.055em; line-height:1.14; margin-bottom:18px }
+.reader article>.markflow>h1+p { font-size:19px; color:var(--muted); line-height:1.65; margin:0 0 36px }
+.reader article>.markflow>h2 { margin:46px 0 15px; font-size:25px; letter-spacing:-.03em; scroll-margin-top:32px }
+.reader article>.markflow>h2 a { color:inherit; text-decoration:none }
+.reader article>.markflow>h2 span { color:var(--muted); font:17px var(--mono); opacity:.65 }
+.reader article>.markflow>h2 a:hover span { color:var(--accent); opacity:1 }
+.reader :is(h1,h2)[tabindex]:focus { outline:none }
+.reader .markflow :is(p,li) { font-size:16px; line-height:1.8; color:color-mix(in srgb,var(--fg) 82%,var(--muted)) }
+.reader .markflow li { margin-bottom:10px; margin-inline-start:1.5em }
+.reader .markflow li>p { margin:0 }
+.reader .markflow li::marker { color:var(--accent) }
+.reader .markflow p a,.reader .markflow li a { text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--accent) 50%,transparent); text-underline-offset:4px }
+.reader .markflow :not(pre)>code { font: .9em/1.5 var(--mono); border:1px solid var(--border); overflow-wrap:anywhere }
+.reader .snippet { overflow:visible }
+.reader .snippet .cap { padding-inline:16px 6px; font-size:13px; min-width:0 }
+.reader .snippet .cap bdi { overflow-wrap:anywhere; flex:1 }
+.reader .snippet pre { max-height:520px; overflow:auto; border-radius:0 0 10px 10px; font-size:14px; line-height:1.75; scrollbar-width:thin }
+.reader .snippet pre code { white-space:pre; font:inherit; background:transparent }
+.live-doc { margin:22px 0; border:1px solid var(--border); border-radius:12px; overflow:hidden }
+.live-doc .cap { border-bottom:1px solid var(--border); min-height:42px; background:var(--panel) }
+.live-doc>.markflow { padding:24px }
+.live-doc .markflow h2 { font-size:21px }
+.live-doc :is(th,td) { padding:6px 10px }
+.neighbors { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:54px; padding-top:25px; border-top:1px solid var(--border) }
+.neighbors a { display:block; border:1px solid var(--border); padding:16px 18px; border-radius:10px; overflow-wrap:anywhere }
+.neighbors a:hover { background:var(--panel) }
+.neighbors small { display:block; margin-bottom:8px }
+.neighbors span { font-weight:600; justify-content:space-between }
+.neighbors a:first-child span { flex-direction:row-reverse }
+.neighbors svg { flex:none; color:var(--accent) }
+[dir=ltr] .neighbors a:first-child svg,[dir=rtl] .neighbors a:last-child svg { transform:scaleX(-1) }
+[dir=rtl] .reader article>.markflow>:is(h1,h2) { letter-spacing:0; line-height:1.5 }
+[dir=rtl] .reader article>.markflow>:is(p,ul,ol) { direction:rtl }
+[dir=rtl] .reader article>.markflow>ul>li,[dir=rtl] .reader article>.markflow>ol>li { direction:rtl }
+.reader article .manual { max-width:100%; border-radius:8px }
+.reader article .manual textarea { max-width:100%; width:260px; height:130px; direction:ltr }
+@media(max-width:1120px) {
+  .reader { grid-template-columns:212px minmax(0,735px); row-gap:22px }
+  .directory { grid-row:1/3 }
+  .outline { display:none }
+  .compact-outline { display:block; grid-column:2; grid-row:1; padding:11px 16px; font-size:14px }
+  .reader article { grid-row:2 }
+}
+@media(max-width:800px) {
+  main.wrap:has(.reader) { width:90% }
+  .reader { display:block; padding-block:20px }
+  .directory { position:static; max-height:none }
+  .find-row { margin-bottom:10px }
+  .find-row label { font-size:16px }
+  .find-row kbd,#guide-links { display:none }
+  .browse { display:flex }
+  #guide-links.shown { display:block; max-height:55dvh; padding:6px; border:1px solid var(--border); border-radius:10px; margin-bottom:12px }
+  #guide-links a { min-height:42px }
+  .compact-outline { margin-bottom:26px }
+  .guide-meta { font-size:13px; margin-bottom:18px }
+  .guide-meta>span { gap:4px 8px }
+  .copy-page { min-height:44px; padding-inline:9px; gap:6px }
+  .reader article>.markflow>h1+p { font-size:17px; margin-bottom:20px }
+  .reader article>.markflow>h2 { font-size:22px; margin-top:32px }
+  .reader .snippet pre { font-size:12px; padding:14px; max-height:65dvh }
+  .reader .snippet .cap { font-size:12px; padding-inline-start:10px }
+  .neighbors { gap:8px; font-size:14px }
+  .neighbors a { padding:11px }
+  .neighbors span { gap:4px }
+  .live-doc>.markflow { padding:16px }
+}
+.guide-paths { display:flex; flex-wrap:wrap; align-items:center; gap:4px; padding:5px; margin:0 0 28px; border:1px solid var(--border); border-radius:12px; background:var(--panel); font-size:14px }
+.guide-paths strong { margin-inline:10px auto; font-size:13px; color:var(--muted) }
+.guide-paths a { display:grid; place-items:center; min-height:42px; padding-inline:12px; border-radius:7px }
+.guide-paths a[aria-current] { color:var(--accent); background:var(--soft); font-weight:600 }
+@media(max-width:960px) {
+  .guide-paths strong { width:100%; margin-block-start:4px }
+  .guide-paths a { flex:1 0 auto; padding-inline:6px; font-size:13px }
+}
+
+/* Keep long declarations wide and prose readable. */
+.reader article > .markflow > :is(p,ol,ul) { max-inline-size:68ch }
+.reader article > .markflow > h2 { text-wrap:balance }
+.reader .outline { max-height:calc(100dvh - 52px); overflow:auto; scrollbar-width:thin }
+.reader .outline a[aria-current],.reader .compact-outline a[aria-current] {
+  box-shadow:inset 2px 0 var(--accent); background:var(--soft)
+}
+[dir=rtl] .reader :is(.outline,.compact-outline) a[aria-current] { box-shadow:inset -2px 0 var(--accent) }
+.reader :is(h1,h2)[tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:4px }
+.reader :is(.outline,.compact-outline) a:focus-visible { outline-offset:-2px }
+.reader .guide-announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.reader .markflow :not(pre)>code { unicode-bidi:isolate; direction:ltr }
+@media(max-width:760px) {
+  .reader :is(.compact-outline,#guide-links) a { padding-block:12px }
+  .reader .find-row input { font-size:16px }
+}

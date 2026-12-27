@@ -1,0 +1,147 @@
+.markflow {
+  color: var(--markflow-text, #162e2b);
+  font: var(--markflow-font, 1rem/1.85 system-ui, sans-serif);
+  overflow-wrap: anywhere;
+}
+.markflow > :first-child { margin-block-start: 0; }
+.markflow > :last-child { margin-block-end: 0; }
+.markflow :is(h1, h2, h3, h4, h5, h6) { line-height: 1.4; margin-block: 1.3em .6em; }
+.markflow a { color: var(--markflow-accent, #126659); text-underline-offset: .2em; }
+.markflow blockquote {
+  margin-inline: 0;
+  padding: .4em 1em;
+  border-radius: var(--markflow-radius, 8px);
+  background: var(--markflow-panel, #eaf4ef);
+  border-inline-start: .22em solid var(--markflow-accent, #126659);
+}
+.markflow :is(pre, code) {
+  color: var(--markflow-code, inherit);
+  background: var(--markflow-code-panel, var(--markflow-panel, #eaf4ef));
+  border-radius: var(--markflow-radius, 8px);
+  font: .92em/1.65 var(--markflow-mono, ui-monospace, monospace);
+}
+.markflow code { padding: .12em .35em; }
+.markflow pre { padding: 1em; overflow: auto; }
+.markflow pre code { padding: 0; font-size: inherit; }
+.markflow [data-markflow-table] {
+  overflow: auto;
+  border: 1px solid var(--markflow-border, #bdd4cb);
+  border-radius: var(--markflow-radius, 8px);
+}
+.markflow table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.markflow :is(th, td) { padding: .5em .8em; min-width: 5em; }
+.markflow tbody td { border-block-start: 1px solid var(--markflow-border, #bdd4cb); }
+.markflow table:dir(rtl) tr > :not(:first-child) { border-left: none; border-right: 1px solid var(--markflow-border, #bdd4cb); }
+.markflow table:dir(ltr) tr > :not(:first-child) { border-right: none; border-left: 1px solid var(--markflow-border, #bdd4cb); }
+.markflow th { background: var(--markflow-panel, #eaf4ef); }
+.markflow input[type="checkbox"] { margin-inline-end: .5em; }
+.markflow li:has(> input[type="checkbox"]) { list-style: none; }
+
+.markflow figure { margin-inline: 0; }
+.markflow figcaption { font-weight: 600; }
+.markflow [data-diagram] > div {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  margin-block: .5em;
+}
+.markflow [data-diagram="vertical"] > div { flex-direction: column; }
+.markflow [data-diagram] span {
+  min-width: 0;
+  padding: .2em .5em;
+  border: 1px solid var(--markflow-border, #bdd4cb);
+  background: var(--markflow-panel, #eaf4ef);
+  border-radius: var(--markflow-radius, 8px);
+}
+.markflow [data-diagram] span span { border: none; padding: 0; margin-inline-end: .35em; }
+.markflow figure:dir(rtl) [data-diagram="horizontal"] > div { flex-direction: row-reverse; }
+.markflow figure:dir(rtl) [data-diagram="horizontal"] > div > bdi { transform: scaleX(-1); }
+
+.markflow [data-focused] { outline: 2px solid var(--markflow-accent, #126659); font-weight: 600; }
+.markflow [data-steps] { margin-block-start: 1em; }
+.markflow [data-steps] [role=status] { color: var(--markflow-accent, #126659); font-size: .875em; }
+.markflow [data-steps] [role=status] p { margin: .15em 0 .65em; color: var(--markflow-text, #162e2b); font-size: 1.1em; }
+.markflow [data-steps] [role=group] {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  gap: .25rem;
+}
+.markflow [data-steps] button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  padding: 0;
+  color: inherit;
+  background: var(--markflow-panel, #eaf4ef);
+  border: 1px solid transparent;
+  border-radius: var(--markflow-radius, 8px);
+  cursor: pointer;
+}
+.markflow [data-steps] button:is(:hover,[data-step-control=pause]):not([aria-disabled=true]) {
+  color: var(--markflow-accent, #126659);
+  border-color: currentColor;
+}
+.markflow [data-steps] button[aria-disabled=true] { opacity: .45; cursor: default; }
+.markflow [data-steps][dir=rtl] :is([data-step-control=previous],[data-step-control=next]) svg { transform: scaleX(-1); }
+.markflow [data-steps] small { display: block; margin-block-start: .5em; }
+
+.markflow :not(pre) > code { white-space: break-spaces; }
+.markflow :is(ul, ol) { padding-inline: 0; }
+.markflow li { margin-inline-start: 2.25em; }
+.markflow li:has(> p:first-child > input[type="checkbox"]) { list-style: none; }
+
+.markflow [data-markflow-copy] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .4rem;
+  margin-block: .25rem .65rem;
+  font-size: .875rem;
+}
+.markflow pre:has(+ [data-markflow-copy]) { margin-block-end: 0; }
+.markflow [data-markflow-copy] button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: var(--markflow-radius, 8px);
+  cursor: pointer;
+}
+.markflow [data-markflow-copy] button[data-copied] { color: var(--markflow-accent, #126659); }
+.markflow [data-markflow-copy] button:hover { background: var(--markflow-panel, #eaf4ef); }
+.markflow :is([data-markflow-copy] button,[data-steps] button,[data-markflow-table]):focus-visible { outline: 2px solid var(--markflow-focus, var(--markflow-accent, #126659)); outline-offset: -3px; }
+.markflow [data-markflow-copy] button:is(:disabled,[aria-disabled=true]) { opacity: .55; cursor: default; }
+.markflow [data-markflow-copy] [role=status]:not([data-manual]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.markflow [data-markflow-copy] textarea { box-sizing: border-box; width: 100%; min-height: 6em; background: var(--markflow-panel, #eaf4ef); color: inherit; border: 1px solid var(--markflow-border, #bdd4cb); border-radius: var(--markflow-radius, 8px); }
+.markflow [data-markflow-code-header] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75em;
+  padding-inline: 1em .35em;
+  min-height: 2.6em;
+  color: var(--markflow-code, inherit);
+  background: var(--markflow-code-panel, var(--markflow-panel, #eaf4ef));
+  border-radius: var(--markflow-radius, 8px) var(--markflow-radius, 8px) 0 0;
+  border-block-end: 1px solid var(--markflow-border, #bdd4cb);
+  font: .85em/1.45 var(--markflow-mono, ui-monospace, monospace);
+  overflow-wrap: anywhere;
+}
+.markflow [data-markflow-code-header] bdi { min-width: 0; }
+.markflow [data-markflow-code-header] [data-markflow-copy] { margin: 0; }
+.markflow [data-markflow-code-header] + pre { margin-block-start: 0; border-start-start-radius: 0; border-start-end-radius: 0; }
