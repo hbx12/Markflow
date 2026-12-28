@@ -19,6 +19,8 @@ Markflow is a streaming Markdown engine for JavaScript and TypeScript. It keeps 
 
 **0.1.0 on npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react) · [Try Core](#stream-your-first-reply)
 
+[![Weekly npm downloads for @markflowjs/core](https://img.shields.io/npm/dw/%40markflowjs%2Fcore?label=core%20downloads)](https://www.npmjs.com/package/@markflowjs/core)
+
 **Quick install for existing React 19 apps**
 
 ```sh

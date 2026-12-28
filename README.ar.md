@@ -8,6 +8,8 @@
 
 **إصدار 0.1.0 متاح على npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react)
 
+[![تنزيلات حزمة النواة الأسبوعية على npm](https://img.shields.io/npm/dw/%40markflowjs%2Fcore?label=core%20downloads)](https://www.npmjs.com/package/@markflowjs/core)
+
 **تثبيت سريع في مشروع React 19**
 
 <div dir="ltr">
