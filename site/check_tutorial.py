@@ -38,7 +38,7 @@ def install(tmp, script):
         for name in ("core", "data", "react"):
             spec = f"@markflowjs/{name}@0.1.0"
             if spec in text:
-                archive = f"markflowjs-{name}-0.1.0.tgz"
+                archive = f"markflowjs-{name}-0.1.1.tgz"
                 shutil.copyfile(Path(sys.argv[2]) / archive, tmp / archive)
                 text = text.replace(spec, f'"$TMPDIR/{archive}"')
         source = tmp / script
@@ -62,7 +62,7 @@ def setup(tmp):
         path = app / "node_modules/@markflowjs" / package
         assert path.is_dir() and path.resolve() == path
         if len(sys.argv) > 2:
-            archive = Path(sys.argv[2]) / f"markflowjs-{package}-0.1.0.tgz"
+            archive = Path(sys.argv[2]) / f"markflowjs-{package}-0.1.1.tgz"
             assert integrity(app, package) == "sha512-" + base64.b64encode(
                 hashlib.sha512(archive.read_bytes()).digest()).decode()
     subprocess.run(["npm", "ls", "@markflowjs/core", "--all"], cwd=app, check=True)
@@ -250,7 +250,7 @@ def verify_host(app, host):
             yield from installed(child)
     assert not {"react", "react-dom", "@markflowjs/react"}.intersection(installed(tree))
     for package in ("core", "data"):
-        assert tree["dependencies"]["@markflowjs/" + package]["version"] == "0.1.0"
+        assert tree["dependencies"]["@markflowjs/" + package]["version"] == ("0.1.1" if len(sys.argv) > 2 else "0.1.0")
         assert not (app / "node_modules/@markflowjs" / package).is_symlink()
     def check(page, base):
         check_vanilla(page, base)

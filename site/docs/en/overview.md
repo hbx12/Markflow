@@ -24,7 +24,7 @@ For plain CommonMark, pair [commonmark and basic](#docs/react/basic). Add [copy 
 
 ## What you can rely on {#status}
 
-These guides cover version **0.1.0**. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](#docs/compatibility) before integrating and [security](#docs/safety) before displaying model output.
+These guides cover source version **0.1.1** and use **0.1.0** for npm starters. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](#docs/compatibility) before integrating and [security](#docs/safety) before displaying model output.
 
 ## Work with a coding assistant {#agents}
 
