@@ -26,11 +26,14 @@ function blockState(node, raw, tail, last, phase) {
 
 // Match the undisturbed edges of a replacement, never the text of an
 // arbitrary block. Overlapping prefix/suffix matches imply ambiguous copies.
-function previousBlocks(doc, source, replacement) {
+function previousBlocks(doc, source, replacement, skip) {
   const old = doc.source
   const match = new Map()
   if (!replacement || source === old) {
-    for (const block of doc.blocks) match.set(block.span.start, block)
+    for (let i = skip; i < doc.blocks.length; i++) {
+      const block = doc.blocks[i]
+      match.set(block.span.start, block)
+    }
     return match
   }
   let prefix = 0
@@ -63,13 +66,42 @@ function dependencies(node, definitions) {
   return { dependsOn, targets: dependsOn.map(id => definitions.get(id)) }
 }
 
+// Only resume after an already parsed top-level paragraph or heading and a
+// complete blank line. Containers, lists and indented code can continue across
+// blank lines. A later definition can change earlier bracketed Markdown, and
+// definitions in the prefix can affect new references. Keep both cases whole.
+function checkpoint(doc) {
+  for (let i = doc.blocks.length - 1; i >= 0; i--) {
+    const block = doc.blocks[i]
+    if (block.kind !== 'paragraph' && block.kind !== 'heading') continue
+    const end = block.span.end
+    const gap = /^(?:\r?\n){2}/.exec(doc.source.slice(end, end + 4))
+    if (!gap) continue
+    const offset = end + gap[0].length
+    if (doc.source.slice(0, offset).includes('[')) break
+    return { count: i + 1, offset, lines: block.data.position.end.line + 1 }
+  }
+}
+
+function rebase(node, offset, lines) {
+  // GFM auto-links can share an entire position with their child text.
+  const shift = p => ({ ...p, offset: p.offset + offset, line: p.line + lines })
+  const { start, end } = node.position
+  node.position = { start: shift(start), end: shift(end) }
+}
+
 export function parseBlocks(doc, source, phase, replacement, gfm) {
-  const tree = fromMarkdown(source, gfm?.options)
-  gfm?.joinProtocols(tree, source)
+  const cut = !replacement && phase === 'streaming' && checkpoint(doc)
+  // A leading BOM is special at document start, not in the middle.
+  const resume = cut && source[cut.offset] !== '\uFEFF' ? cut : null
+  const tail = resume ? source.slice(resume.offset) : source
+  const tree = fromMarkdown(tail, gfm?.options)
+  gfm?.joinProtocols(tree, tail)
   const { children } = tree
-  const previous = previousBlocks(doc, source, replacement)
+  const previous = previousBlocks(doc, source, replacement, resume?.count ?? 0)
   const definitions = new Map()
   visitTree(tree, node => {
+    if (resume && node.position) rebase(node, resume.offset, resume.lines)
     if (node.type === 'definition' && !definitions.has(node.identifier)) {
       definitions.set(node.identifier, { url: node.url, title: node.title })
     }
@@ -95,5 +127,5 @@ export function parseBlocks(doc, source, phase, replacement, gfm) {
       kind: data.type, state, span: { start, end }, raw, data, ...refs,
     })
   })
-  return { blocks: Object.freeze(blocks), nextKey }
+  return { blocks: Object.freeze(resume ? doc.blocks.slice(0, resume.count).concat(blocks) : blocks), nextKey }
 }
