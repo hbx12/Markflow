@@ -1,6 +1,6 @@
 # Migration
 
-Markflow 0.1.0 · Published on npm · [Reference](index.md)
+Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
 
 Keep the original renderer installed until you have verified the new view. Test the same Markdown, sequence and clipboard expectations in both paths.
 

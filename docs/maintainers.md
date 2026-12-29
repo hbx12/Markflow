@@ -1,6 +1,6 @@
 # Maintainer checklist
 
-Version 0.1.0 is published on npm. Trusted Publishing has not been activated. Each transition below needs an explicit owner decision. A passing check grants no publishing authority.
+Version 0.1.0 is published on npm. The three Trusted Publisher connections are saved and await validation on the first approved OIDC publication. The 0.1.1 candidate is not on npm. Each transition below needs an explicit owner decision. A passing check grants no publishing authority.
 
 ## Before opening the repository
 

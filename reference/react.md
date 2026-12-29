@@ -1,6 +1,6 @@
 # React API
 
-Markflow 0.1.0 · Published on npm · [Reference](index.md)
+Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
 
 Import `Markflow` from `@markflowjs/react`. It takes a required Document and returns a React element. Use React 19 with the matching Core peer. A raw Markdown string must go through [parseDocument](core.md#parsedocument) first.
 

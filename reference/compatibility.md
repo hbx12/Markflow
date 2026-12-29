@@ -1,6 +1,6 @@
 # Compatibility
 
-Markflow 0.1.0 · Published on npm · [Reference](index.md)
+Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
 
 Install Markflow 0.1.0 from npm and use the bundled TypeScript declarations.
 

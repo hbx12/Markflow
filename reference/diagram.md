@@ -1,6 +1,6 @@
 # Icons & diagrams
 
-Markflow 0.1.0 · Published on npm · [Reference](index.md)
+Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
 
 The full renderer recognizes icons in prose and validated diagram fences. Use `@markflowjs/core/semantic` to inspect the same data outside React.
 

@@ -24,4 +24,4 @@ Expect `gap 1` and then `finished Gate B4`. The missing event was never guessed.
 
 Pausing is a host decision. Stop delivering events and retain the document to resume. **finish** closes a normal reply. **cancel** ends the generation with literal fallback blocks. A new attempt needs a new generation.
 
-Version 0.1.0 reparses the accumulated source on accepted updates. The development build can reuse a stable prefix on append. Long paragraphs, references and snapshots can still require a full parse. Batch small deltas in the host for long messages and measure in your own app with the [inspector](#docs/inspector).
+Version 0.1.0 reparses the accumulated source on accepted updates. Version 0.1.1 can reuse a stable prefix on append. Long paragraphs, references and snapshots can still require a full parse. Batch small deltas in the host for long messages and measure in your own app with the [inspector](#docs/inspector).

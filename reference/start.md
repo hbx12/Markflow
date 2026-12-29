@@ -1,6 +1,6 @@
 # Getting started with React
 
-Markflow 0.1.0 · Published on npm · [Reference](index.md)
+Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
 
 Render a bilingual message with Node.js 24, npm 11 and a POSIX shell. No checkout required.
 

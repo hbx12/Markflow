@@ -1,6 +1,6 @@
 # Overview
 
-Markflow 0.1.0 · Published on npm · [Reference](index.md)
+Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
 
 Markflow turns Markdown into a document you can inspect, update and render. Start with one complete reply, then replace the string with events as they arrive.
 
@@ -26,7 +26,7 @@ For plain CommonMark, pair [commonmark and basic](react.md#minimal-renderer). Ad
 
 ## What you can rely on
 
-These guides cover version **0.1.0**. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](compatibility.md) before integrating and [security](safety.md) before displaying model output.
+These guides cover source version **0.1.1** and use **0.1.0** for npm starters. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](compatibility.md) before integrating and [security](safety.md) before displaying model output.
 
 ## Work with a coding assistant
 

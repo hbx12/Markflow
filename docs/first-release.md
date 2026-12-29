@@ -1,6 +1,6 @@
 # First npm release · 0.1.0
 
-**Published on npm.** The registry returned 0.1.0 for Core, Data and React. All three SHA-512 integrity values matched the approved inventory. A clean registry consumer resolved a single Core 0.1.0 for React and passed `parseDocument`, React SSR and Data export checks. The [Context7 index](https://context7.com/hbx12/markflow) returned streaming examples for `/hbx12/markflow`. Trusted Publishing is not configured yet. Do not republish these versions.
+**Published on npm.** The registry returned 0.1.0 for Core, Data and React. All three SHA-512 integrity values matched the approved inventory. A clean registry consumer resolved a single Core 0.1.0 for React and passed `parseDocument`, React SSR and Data export checks. The [Context7 index](https://context7.com/hbx12/markflow) returned streaming examples for `/hbx12/markflow`. The initial release predates Trusted Publishing. Do not republish these versions.
 
 ## Manifest review
 
@@ -48,7 +48,7 @@ The [release workflow](../.github/workflows/publish.yml) excludes bootstrap `v0.
 ### One-time setup after bootstrap
 
 1. Create the [GitHub environment](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) `npm-release` first. Restrict deployments to tags matching `v*` only, require reviewer `hbx12` and disallow bypass. Allow self-review for the sole owner to approve their own release. Protect release tags and review changes to workflows and scripts before tagging. Keep automation disabled if protection is unavailable.
-2. In npm package settings, add a [Trusted Publisher](https://docs.npmjs.com/trusted-publishers/) for **each** of `@markflowjs/core`, `@markflowjs/data` and `@markflowjs/react`. Select GitHub Actions, owner **hbx12**, repository **Markflow**, workflow filename **publish.yml** (filename only), environment **npm-release**, publish permission only. Verify each binding is active. Do not store an npm token.
+2. In npm package settings, add a [Trusted Publisher](https://docs.npmjs.com/trusted-publishers/) for **each** of `@markflowjs/core`, `@markflowjs/data` and `@markflowjs/react`. Select GitHub Actions, owner **hbx12**, repository **Markflow**, workflow filename **publish.yml** (filename only), environment **npm-release**, publish and stage publish permissions without dist-tag management. Verify each saved binding. Validation is pending until a successful OIDC publish. Do not store an npm token.
 3. Only after review, set the GitHub **environment variable** `NPM_RELEASE_ENABLED` to `true` exclusively in that protected environment. Remove it to stop future runs. An unconfigured environment alone cannot enable publication. Use GitHub-hosted runners with Node 24.22.3 and npm 11.19.1 (OIDC minimum Node 22.14.0 and npm 11.5.1).
 
 ### Rehearse and approve
@@ -58,7 +58,7 @@ Update all three versions, exact React Core peer, locks, archive filenames, vers
 ```sh
 python scripts/test_release.py
 python scripts/check.py --artifacts ../verified-archives
-python scripts/release.py v0.1.0 ../verified-archives
+python scripts/release.py v0.1.1 ../verified-archives
 ```
 
 For a later stable version, only the owner publishes a full [GitHub release](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#release) with tag `vX.Y.Z` and exact title `Markflow vX.Y.Z` on the reviewed main tip. Hold main there until verification completes. The build job tests all three archives without OIDC. Review the SHA-512 values in the summary against the rehearsal before approving. The environment job alone receives OIDC and downloads that run's artifact by ID. It checks the combined digest and live release, then publishes those same files in Core → Data → React order with provenance and lifecycle scripts disabled.

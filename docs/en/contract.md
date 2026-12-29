@@ -22,7 +22,7 @@ Semantic syntax lives inside Markdown. Core parsing alone produces ordinary text
 | key, version | Opaque identity and positive revision local to this block. A change in state, position, data or resolved targets may advance the revision. |
 | dependsOn, targets | Reference dependencies and corresponding destinations with optional titles. Unresolved targets may be undefined. Treat URLs as untrusted. |
 
-Appends match blocks at their starting offsets. A snapshot can preserve identical blocks in unambiguous unchanged edges. Do not key by text or assume arbitrary moved blocks retain identity. Parsing strategy is internal. Version 0.1.0 reparses the whole source. The development build can resume appends after a top-level heading or paragraph followed by a blank line when earlier text contains no opening square bracket. Snapshots, finish and cancel still parse the whole source.
+Appends match blocks at their starting offsets. A snapshot can preserve identical blocks in unambiguous unchanged edges. Do not key by text or assume arbitrary moved blocks retain identity. Parsing strategy is internal. Version 0.1.0 reparses the whole source. Version 0.1.1 can resume appends after a top-level heading or paragraph followed by a blank line when earlier text contains no opening square bracket. Snapshots, finish and cancel still parse the whole source.
 
 ### Transitions
 

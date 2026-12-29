@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (release candidate)
+
+- Core can reuse stable Markdown prefixes during append. Long paragraphs and reference-dependent documents may still require full parsing.
+- React preserves CRLF and CR separators during highlighting, including open fences and exact code copies.
+- Data ships in lockstep with no API changes. Pair React 0.1.1 with Core exactly 0.1.1.
+
 ## 0.1.0
 
 **Published on npm.** Build streaming Markdown replies with framework-independent Core, optional React rendering and standalone Data utilities. Try the [React](reference/start.md) or [Vanilla](reference/vanilla.md) starter.

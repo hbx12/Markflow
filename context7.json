@@ -3,7 +3,7 @@
   "url": "https://context7.com/hbx12/markflow",
   "public_key": "pk_OiqIii15EXuMvZwI5AxaM",
   "projectTitle": "Markflow",
-  "description": "Markflow 0.1.0 npm reference for Markdown streams, framework-independent Core and Data, and the optional React renderer.",
+  "description": "Markflow 0.1.1 source reference with 0.1.0 npm starters for Markdown streams, framework-independent Core and Data, and the optional React renderer.",
   "folders": [
     "reference"
   ],
