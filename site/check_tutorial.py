@@ -121,6 +121,24 @@ def journey(page, base):
     expect(page.locator("header h2")).to_have_text("Header")
     expect(page.locator("mark")).to_have_text("B4")
     expect(page.locator("#colors pre span").first).to_be_visible()
+    mixed = page.locator("#mixed")
+    code = mixed.locator("pre code")
+    expected = 'const city = "الرياض"\r\nconst count = 2\nconst ok = true'
+    for label in ("Copy available", "Copy code"):
+        if label == "Copy code":
+            mixed.locator("p").click(click_count=3)
+            page.evaluate("document.querySelector('#mixed > button').click()")
+            expect(mixed.get_by_role("button", name=label)).to_be_visible()
+            assert page.evaluate("getSelection().toString().trim()") == "رسالة Hello"
+        expect(code).to_have_css("direction", "ltr")
+        assert code.text_content() == expected
+        # The registry starter uses 0.1.0, which falls back to plain text on CRLF.
+        # CI always exercises the candidate tarballs and requires real token colors.
+        if len(sys.argv) > 2:
+            expect(code.locator("span").first).to_be_visible()
+            assert code.evaluate("e=>new Set([...e.children].map(t=>getComputedStyle(t).color)).size") > 1
+        mixed.get_by_role("button", name=label).click()
+        assert page.evaluate("navigator.clipboard.readText()") == expected
     expect(page.locator("strong")).to_have_text(["Before", "After"])
     click("تقدم")
     expect(page.locator("[data-steps]")).to_contain_text("2 / 2")
@@ -137,7 +155,7 @@ def react_pages(app):
     (app / "components.jsx").write_text(r"""
 import React from 'react'
 import { createRoot } from 'react-dom/client'
-import { parseDocument } from '@markflowjs/core'
+import { applyInput, createDocument, parseDocument } from '@markflowjs/core'
 import Original from 'react-markdown'
 import { CopyReply } from './CopyReply.jsx'
 import { Heading } from './Heading.jsx'
@@ -147,10 +165,23 @@ import { Receipt } from './Receipt.jsx'
 import { Switch } from './Switch.jsx'
 import './app.css'
 const doc = parseDocument('~~~js\nconst x = 1\n~~~')
+const identity = { messageId: 'mixed', generation: 1 }
+const send = (doc, kind, text) => applyInput(doc, { ...identity, kind, text, seq: doc.seq + 1 })
+const first = send(createDocument(identity), 'append', 'رسالة Hello\r\n\r\n~~~ts\r\nconst city = "الرياض"\r')
+const opened = send(first, 'append', '\nconst count = 2\nconst ok = true')
+const finished = send(send(opened, 'append', '\r\n~~~'), 'finish')
+function Mixed() {
+  const [closed, close] = React.useState(false)
+  return <div id="mixed" dir="rtl">
+    <Colors document={closed ? finished : opened} />
+    <button onClick={() => close(true)}>Finish stream</button>
+  </div>
+}
 let calls = 0
 createRoot(document.getElementById('root')).render(<>
   <div className="reply"><CopyReply document={doc} /></div>
   <Steps />
+  <Mixed />
   <Heading document={parseDocument('## Header\n\nB4')} />
   <div id="colors"><Colors document={doc} /></div>
   <Receipt allowed document={doc} onConfirm={async () => { if (++calls === 1) throw Error() }} />
@@ -176,7 +207,7 @@ def test_browser(app, visit):
                 time.sleep(.1)
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=os.getenv("MARKFLOW_CHROMIUM") or None)
-            page = browser.new_page()
+            page = browser.new_page(permissions=["clipboard-read", "clipboard-write"])
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.on("request", lambda r: errors.append(r.url) if not r.url.startswith(base) else None)

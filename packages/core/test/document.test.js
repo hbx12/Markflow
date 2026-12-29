@@ -142,3 +142,28 @@ test('after a correction the tree matches an independent parse and unaffected ke
   assert.notEqual(after.blocks[1].key, before.blocks[1].key)
   assert.equal(after.blocks[2].key, before.blocks[2].key)
 })
+
+test('append checkpoints preserve full-parse positions, references and container boundaries', () => {
+  const cases = [
+    'مرحبا 🌍\n\n## News\n\nwww.example.org and mailto:a@b.com\n\n> hello\n> - item',
+    '# Start\r\n\r\nأهلاً\r\n\r\n~~~ts\r\nconst x = 1\r\n~~~\r\n',
+    'one\n\n- list\n\n  continuation\n\n    indented\n\n    next',
+    'one\n\n[id]\n\n[id]: /later\n\n[id]',
+    '[id]: /first\n\ntext\n\n[id]\n\n[^a]\n\n[^a]: footnote',
+    'first\n\n\uFEFFheading\n\n| A | B |\n|---|---|\n| 1 | 2 |',
+  ]
+  for (const dialect of ['gfm', 'commonmark']) {
+    const initial = createDocument({ ...revision, dialect })
+    for (const source of cases) {
+      let doc = initial
+      for (const char of source) {
+        doc = send(doc, char)
+        // One complete prefix from an empty document cannot reuse any blocks.
+        const full = send(initial, doc.source)
+        const shape = ({ key, version, ...block }) => block
+        assert.deepEqual(doc.blocks.map(shape), full.blocks.map(shape))
+      }
+      assert.deepEqual(finish(doc).blocks.map(b => b.data), finish(send(initial, source)).blocks.map(b => b.data))
+    }
+  }
+})

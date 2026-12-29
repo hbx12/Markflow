@@ -11,6 +11,6 @@ doc = applyInput(doc, { ...id, kind: 'finish', seq: 2 })
 console.log(doc.phase, doc.source)
 ```
 
-Expect `finished Hello **world**`. Send cumulative text as a snapshot. Start a new generation after cancellation. Each accepted change reparses the accumulated text. See the included TypeScript declarations for semantic icons, diagrams and the optional inspector. The parser never authorizes host actions.
+Expect `finished Hello **world**`. Send cumulative text as a snapshot. Start a new generation after cancellation. Appends may reuse a stable prefix after a blank line. Budget for full parsing on long paragraphs, references and snapshots. See the included TypeScript declarations for semantic icons, diagrams and the optional inspector. The parser never authorizes host actions.
 
 [API and examples](https://github.com/hbx12/Markflow/blob/main/reference/core.md) · [Repository](https://github.com/hbx12/Markflow) · [Security](https://github.com/hbx12/Markflow/blob/main/SECURITY.md)

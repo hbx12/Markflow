@@ -29,10 +29,15 @@ async function prepare(lang) {
 }
 
 function tokenize(highlighter, text, lang, theme) {
-  const { tokens } = highlighter.codeToTokens(text, { lang, theme: 'github-' + theme })
-  if (tokens.map(line => line.map(t => t.content).join('')).join('\n') !== text) return null
+  // Shiki returns lines without their separators. Only normalize its input.
+  const breaks = text.match(/\r\n?|\n/g) ?? []
+  const input = text.replace(/\r\n?/g, '\n')
+  const { tokens } = highlighter.codeToTokens(input, { lang, theme: 'github-' + theme })
+  const lines = input.split('\n')
+  if (tokens.length !== lines.length ||
+      tokens.some((line, i) => line.map(t => t.content).join('') !== lines[i])) return null
   return tokens.map((line, i) => [
-    i ? '\n' : '',
+    i ? breaks[i - 1] : '',
     line.map(({ content, color }, key) => h('span', { key, style: { color } }, content)),
   ])
 }
