@@ -1,6 +1,6 @@
 // Copy this file to main.jsx in a clean Vite app with the candidate archives.
 import React, {useState} from 'react'
-import {createRoot} from 'react-dom/client'
+import {hydrateRoot} from 'react-dom/client'
 import {flushSync} from 'react-dom'
 import {applyInput,createDocument,parseDocument} from '@markflowjs/core'
 import {Markflow} from '@markflowjs/react'
@@ -10,7 +10,10 @@ import {pageSource,filterRows,importRows,pivot} from '@markflowjs/data/tables'
 import {chartOptions} from '@markflowjs/data/charts'
 import {Streamdown} from 'streamdown'
 
-const root=createRoot(document.getElementById('root'))
+import {Hydration} from './hydration.mjs'
+const target=document.getElementById('root')
+window.recovery=[]
+const root=hydrateRoot(target,<Hydration/>,{onRecoverableError:e=>window.recovery.push(e.message)})
 const schema={id:'demo',revision:0,columns:{price:{type:'integer'},city:{type:'string'}}}
 const feed=pageSource(schema,async ({offset,limit})=>({
   total:10000000,rows:Array.from({length:limit},(_,i)=>({id:String(offset+i),city:'جدة',price:i+1}))
@@ -45,12 +48,19 @@ function Example(){
     </>}
   </main>
 }
-root.render(<Example/>)
+window.example=()=>root.render(<Example/>)
+window.protocols=async kind=>{
+  const input='[web](https://example.org) [mail](mailto:a@example.org) [local](/docs) [hash](#a) [bad](javascript:alert) [data](data:text/plain,test) [network](//example.org)'
+  flushSync(()=>root.render(kind==='Markflow'?<Markflow document={parseDocument(input)}/>:<Streamdown mode="streaming">{input}</Streamdown>))
+  await new Promise(requestAnimationFrame)
+  return [...target.querySelectorAll('a,button,[role="link"]')].map(a=>[a.textContent,a.getAttribute('href'),a.tagName])
+}
 
 // Same prefixes and one DOM commit per tick. The host cancels Streamdown input.
-window.trial=async (kind,size)=>{
+window.trial=async (kind,size,repeats=0)=>{
   const id={messageId:'sample',generation:1}
   let doc=createDocument(id),text='',active=true,elapsed=0
+  const startTime=performance.now()
   const tick=async chunk=>{
     await new Promise(requestAnimationFrame)
     const start=performance.now()
@@ -59,21 +69,22 @@ window.trial=async (kind,size)=>{
       text=doc.source
     } else if(active) text+=chunk
     if (!chunk) active=false
-    flushSync(()=>root.render(<article dir="rtl">{kind==='Markflow'?<Markflow document={doc}/>:
+    flushSync(()=>root.render(<article dir="rtl">{kind==='Markflow'?<Markflow cancelView="markdown" document={doc}/>:
       <Streamdown mode="streaming" isAnimating={active}>{text}</Streamdown>}</article>))
     elapsed+=performance.now()-start
   }
   await tick('مرحبا Tokyo\n\n')
   const leaf=document.querySelector('article p').firstChild
   getSelection().setBaseAndExtent(leaf,0,leaf,5)
-  const source='- **item** في `src/a.ts`\n- text\n\n'.repeat(8)
+  const source=repeats?'مرحبا **world** 👋\n\n- ملف `src/app.ts`\n- 42\n\n~~~ts\nconst gate = 4\n~~~\n\n'.repeat(repeats):'- **item** في `src/a.ts`\n- text\n\n'.repeat(8)
   for(let i=0;i<source.length;i+=size) await tick(source.slice(i,i+size))
   const selection=String(getSelection())
   const items=document.querySelectorAll('article li').length
   await tick('')
-  const literal=Array.from(document.querySelectorAll('article pre'),p=>p.textContent).join('\n\n')===text.trimEnd()
+  const afterSelection=String(getSelection())
   const before=text
   await tick('LATE')
-  return {elapsed,selection,literal,blocked:text===before&&!document.querySelector('article').textContent.includes('LATE'),
+  await new Promise(requestAnimationFrame)
+  return {elapsed,wall:performance.now()-startTime,selection,afterSelection,exact:text==='مرحبا Tokyo\n\n'+source,blocked:text===before&&!document.querySelector('article').textContent.includes('LATE'),
     length:text.length,items,afterCancel:document.querySelectorAll('article li').length,react:React.version}
 }

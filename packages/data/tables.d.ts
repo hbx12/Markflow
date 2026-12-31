@@ -36,3 +36,5 @@ export function pageSource(schema:Omit<Dataset,'rows'>,load:(request:{
   read(offset:number,limit:number):Promise<{offset:number;total:number;rows:readonly Row[]}|null>
   cancel():void
 }
+export function anchoredTop(previous:ReturnType<typeof measureRows>,next:ReturnType<typeof measureRows>,
+  top:number,height:number):number

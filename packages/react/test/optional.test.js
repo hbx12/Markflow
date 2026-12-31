@@ -127,3 +127,39 @@ test('fragmented nested panels never activate a host media slot',()=>{
   assert.equal(doc.source,source)
   assert.match(render(),/role="tabpanel".*data-language="video".*intro/s)
 })
+
+import { Markflow as Basic } from '@markflowjs/react/basic'
+test('cancel reading preserves inert Markdown and raw source, including repeated opens',()=>{
+  const id={messageId:'reading',generation:1}
+  const text='**مرحبا**\r\n\r\n- one\r\n- two\r\n\r\n![alt](https://example.org/media)\r\n\r\n~~~video\r\nclip\r\n~~~\r\n\r\n~~~js\r\nconst x ='
+  const stream=applyInput(createDocument(id),{...id,kind:'append',seq:1,text})
+  const document=applyInput(stream,{...id,kind:'cancel',seq:2})
+  assert.equal(document.source,text)
+  assert.equal(applyInput(document,{...id,kind:'append',seq:3,text:'late'}),document)
+  const retry=createDocument({...id,generation:2})
+  assert.equal(applyInput(retry,{...id,kind:'append',seq:3,text:'late'}),retry)
+  let calls=0
+  const unexpected=()=>{calls++;return null}
+  for (const View of [Markflow,Basic]) {
+    assert.match(html(h(View,{document})),/\*\*مرحبا\*\*/)
+    const open=()=>html(h(View,{document,cancelView:'markdown',renderBlock:unexpected,
+      renderText:unexpected,renderDiagram:unexpected,renderIcon:unexpected,codeHeader:unexpected}))
+    const result=open()
+    assert.equal(result,open())
+    html(h(View,{document,cancelView:'markdown',copy:{renderIcon:unexpected,writeText:unexpected}}))
+    assert.match(result,/<strong>مرحبا.*<li.*alt.*<code.*clip.*const x =/s)
+    assert.doesNotMatch(result,/<img|<video|<button|<audio|<script/)
+  }
+  assert.equal(calls,0)
+})
+
+import {sectionIndex} from '@markflowjs/react/technical'
+test('ordered host documents, plain definitions and inert diff',()=>{
+  const docs=[parseDocument('# A\n\n## B'),parseDocument('# C\n\n~~~definitions\nAPI :: interface\n~~~\n\n~~~diff\n-old\n+<script>\n~~~')]
+  const sections=sectionIndex(docs,'ch')
+  assert.deepEqual([...sections.values()].map(x=>x.number),['1','1.1','2'])
+  const renderBlock=technical({sections,diff:true,definitions:true})
+  const output=html(h(Markflow,{document:docs[1],renderBlock}))
+  assert.match(output,/id="ch-section-3".*<dl>.*API.*<del>-old.*<ins>\+&lt;script&gt;/s)
+  assert.throws(()=>sectionIndex([docs[0],docs[0]],'ch'))
+})

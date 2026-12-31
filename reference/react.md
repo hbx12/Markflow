@@ -59,6 +59,7 @@ export interface StepOptions {
 }
 
 export interface MarkflowProps {
+  cancelView?: 'source' | 'markdown'
   steps?: false | StepOptions
   codeHeader?: boolean | ((language: string, block: Block) => ReactNode)
   copy?: boolean | CopyOptions
@@ -81,7 +82,7 @@ export function Markflow(props: MarkflowProps): ReactElement
 import type { ReactElement } from 'react'
 import type { MarkflowProps } from './index.js'
 
-export type BasicProps = Pick<MarkflowProps, 'document' | 'headless' | 'renderBlock' | 'renderText'>
+export type BasicProps = Pick<MarkflowProps, 'document' | 'headless' | 'cancelView' | 'renderBlock' | 'renderText'>
 export function Markflow(props: BasicProps): ReactElement
 ~~~~
 

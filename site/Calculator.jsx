@@ -16,7 +16,17 @@ const examples = [
 export default function Calculator({t}) {
   const [input,edit] = useState(JSON.stringify(examples[0]))
   let answer
-  try { answer = calculate({multiply,lusolve,fraction,std,det,inv,unit,derivative},JSON.parse(input)) } catch { answer = null }
+  let error=t('Invalid request or domain','مدخل أو مجال غير صالح')
+  const engine={multiply,lusolve,fraction,std,det,inv,unit,derivative}
+  try {
+    const request=JSON.parse(input)
+    answer=calculate(engine,request)
+    if (request.op==='inverse' && answer===null &&
+        calculate(engine,{op:'determinant',matrix:request.matrix})===0)
+      error=t('Zero determinant: no inverse','المحدد صفر، لا يوجد معكوس')
+    if (request.op==='multiply' && request.matrix?.length!==request.right?.length)
+      error=t('Use equal square dimensions','استخدم مصفوفتين مربعتين بالأبعاد نفسها')
+  } catch { answer=null }
   return <div className="xp-calc">
     <div className="xp-controls">{examples.map(({op},i)=>
       <button type="button" key={op} onClick={()=>edit(JSON.stringify(examples[i]))}>
@@ -24,7 +34,7 @@ export default function Calculator({t}) {
       </button>)}</div>
     <textarea aria-label={t('Calculation JSON','بيانات الحساب')} dir="ltr" maxLength={1024}
       value={input} onChange={e=>edit(e.target.value)}/>
-    <output dir="auto">{answer===null?t('Invalid request or domain','مدخل أو مجال غير صالح'):
+    <output dir="auto">{answer===null?error:
       typeof answer==='string'?answer:JSON.stringify(answer)}</output>
   </div>
 }

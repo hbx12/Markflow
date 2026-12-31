@@ -1,4 +1,4 @@
-import { technical, academic, bibliography } from '@markflowjs/react/technical'
+import { technical, academic, bibliography, sectionIndex } from '@markflowjs/react/technical'
 import React, { lazy, Suspense, useMemo, useState } from 'react'
 import { parseDocument, createDocument, applyInput } from '@markflowjs/core'
 import { Markflow } from '@markflowjs/react'
@@ -9,6 +9,7 @@ import Lab, { Guard } from './Lab.jsx'
 import './experiments.css'
 
 const Calculator = lazy(()=>import('./Calculator.jsx'))
+const RealPlot = lazy(()=>import("./RealPlot.jsx"))
 const Polynomial = lazy(()=>import('./Polynomial.jsx'))
 const MathView = lazy(()=>import('./ExperimentMath.jsx'))
 const Flow = lazy(()=>import('./ExperimentMermaid.jsx'))
@@ -43,7 +44,7 @@ function Addon({id,doc,t,palette,radius}) {
       {t('Optional adapter','إضافة اختيارية')} · {id==='math'?'KaTeX 0.19.2':'Mermaid 13'}</label></div>
     {allowed?<div className="xp-addon" dir="ltr">
       <Guard revision={block.raw} label={fallback}>
-        <Suspense fallback={waiting}><Renderer key={block.raw} source={block.data.value} display waiting={waiting} palette={palette} radius={radius} zoomLabel={t("Enlarge diagram","تكبير المخطط")}>
+        <Suspense fallback={waiting}><Renderer t={t} key={block.raw} source={block.data.value} display waiting={waiting} palette={palette} radius={radius} zoomLabel={t("Enlarge diagram","تكبير المخطط")}>
           {fallback}
         </Renderer></Suspense>
       </Guard>
@@ -51,7 +52,7 @@ function Addon({id,doc,t,palette,radius}) {
     {id==="math" && <>
       <Suspense fallback={waiting}><Polynomial t={t}/></Suspense>
       <button type="button" aria-expanded={calc} onClick={()=>setCalc(!calc)}>{t('Calculator','الحاسبة')}</button>
-      {calc && <Guard label={fallback}><Suspense fallback={waiting}><Calculator t={t}/></Suspense></Guard>}
+      {calc && <Guard label={fallback}><Suspense fallback={waiting}><Calculator t={t}/><RealPlot t={t}/></Suspense></Guard>}
     </>}
   </>
 }
@@ -71,7 +72,9 @@ function Result({id,text,t,palette,radius}) {
     }
     return parseDocument(text,{dialect:common?'commonmark':'gfm'})
   },[text,common,finished,id])
+  const [numeric,setNumeric]=useState(false)
   const citations = new Map([['demo',t('Example source','مصدر تجريبي')]])
+  const labels=numeric?new Map([['demo','[1]']]):citations
   const Host = hosts[id]
   if (Host) return <Host key={id==='action'||id==='report'?text:id} {...{doc,text,t}}/>
   if (id==='math'||id==='mermaid') return <Addon {...{doc,id,t,palette,radius}}/>
@@ -86,6 +89,8 @@ function Result({id,text,t,palette,radius}) {
     <div className="xp-controls">
       {options[id].map(([checked,update,label])=><label key={label}>
         <input type="checkbox" checked={checked} onChange={()=>update(!checked)}/>{label}</label>)}
+      {id==='markdown' && scholar && <label><input type="checkbox" checked={numeric} onChange={()=>setNumeric(!numeric)}/>
+        {t('Numeric citations','إحالات رقمية')}</label>}
       <small dir="ltr">{id==='markdown'?doc.dialect:doc.blocks.at(-1)?.state}</small>
     </div>
     <div dir={rtl?'rtl':'ltr'} onClick={event=>{
@@ -97,8 +102,8 @@ function Result({id,text,t,palette,radius}) {
       <Markflow document={doc} steps={{locale:t('en','ar')}} headless={headless} copy={{locale:t('en','ar')}}
         renderIcon={id==='diagram' && !custom?null:undefined}
         renderDiagram={id==='diagram' && !custom?null:undefined}
-        renderText={id==="markdown"&&scholar ? academic({citations,prefix:'reply',wiki:new Map([['Notes','reply-cite-demo'],['ملاحظات','reply-cite-demo']])}) : undefined}
-        renderBlock={id==='markdown' && tech ? technical({alerts:true,tabs:'markdown',grid:true,details:true,footnotes:{document:doc,prefix:'mf-example',
+        renderText={id==="markdown"&&scholar ? academic({citations:labels,prefix:'reply',wiki:new Map([...(doc.blocks.some(b=>b.kind==='heading')?[['Start','paper-section-1']]:[]),['Notes','reply-cite-demo'],['ملاحظات','reply-cite-demo']])}) : undefined}
+        renderBlock={id==='markdown' && tech ? technical({alerts:true,tabs:'markdown',grid:true,details:true,definitions:true,diff:true,sections:sectionIndex([doc],'paper'),footnotes:{document:doc,prefix:'mf-example',
           backLabel:t('Back to reference','عودة إلى المرجع')}}) : id==='styles' && custom?(block,view)=>block.kind==='heading'
           ? <div className="xp-pass"><Icon name="globe"/>{view()}</div>:view():undefined}/>
       {id==='markdown' && scholar && bibliography(citations,'reply',t('References','المراجع'))}

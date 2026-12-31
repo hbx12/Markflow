@@ -136,6 +136,10 @@ export function MathView(props: {
   display?: boolean
   children?: ReactNode
 }): ReactNode
+export function FormulaEditor(props:{
+  engine:Parameters<typeof MathView>[0]['engine'];source:string;onChange:(source:string)=>void
+  label:string;invalidLabel:string
+}):import('react').ReactElement
 ~~~~
 
 **@markflowjs/react/mermaid · TypeScript**

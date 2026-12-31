@@ -27,16 +27,16 @@ Generated from the bilingual site catalog. Use Context7 library ID /hbx12/markfl
 - `@markflowjs/data/layouts` · [Data API](data.md) · `layoutMarks`, `layoutRegistry` · Types `Mark`
 - `@markflowjs/data/math` · [Data API](data.md) · `calculate` · Types `Calculation`, `MathEngine`
 - `@markflowjs/data/plots` · [Data API](data.md) · `plotRegistry`, `plotSpec`
-- `@markflowjs/data/polynomial` · [Data API](data.md) · `polynomial`
-- `@markflowjs/data/tables` · [Data API](data.md) · `editCell`, `exportCSV`, `filterRows`, `importRows`, `measureRows`, `pageSource`, `pivot`, `rowWindow`, `selectRows`, `tablePage`
+- `@markflowjs/data/polynomial` · [Data API](data.md) · `polynomial`, `sampleReal` · Types `RealModel`
+- `@markflowjs/data/tables` · [Data API](data.md) · `anchoredTop`, `editCell`, `exportCSV`, `filterRows`, `importRows`, `measureRows`, `pageSource`, `pivot`, `rowWindow`, `selectRows`, `tablePage`
 - `@markflowjs/react` · [React API](react.md) · `Markflow` · Types `CopyKind`, `CopyOptions`, `MarkflowProps`, `StepControl`, `StepOptions`
 - `@markflowjs/react/basic` · [React API](react.md) · `Markflow` · Types `BasicProps`
 - `@markflowjs/react/extensions` · [Extension registry](extensions.md) · `createExtensions`, `iconAliases` · Types `ExtensionContext`, `Extensions`
 - `@markflowjs/react/highlight` · [Code colors](highlight.md) · `createHighlight`
-- `@markflowjs/react/math` · [Icons & diagrams](diagram.md) · `MathView`
+- `@markflowjs/react/math` · [Icons & diagrams](diagram.md) · `FormulaEditor`, `MathView`
 - `@markflowjs/react/mermaid` · [Icons & diagrams](diagram.md) · `MermaidView`
 - `@markflowjs/react/message` · [Sources & history](messages.md) · `ArchivedMessage`, `MessageView`, `snapshotMessage` · Types `Channels`, `Message`, `MessageSnapshot`, `Source`, `ToolResult`
-- `@markflowjs/react/technical` · [Markdown & RTL](formats.md) · `academic`, `bibliography`, `technical`
+- `@markflowjs/react/technical` · [Markdown & RTL](formats.md) · `academic`, `bibliography`, `sectionIndex`, `technical`
 - `@markflowjs/react/theme.css` · [Optional stylesheet](styles.md) · `--markflow-accent`, `--markflow-border`, `--markflow-code`, `--markflow-code-panel`, `--markflow-focus`, `--markflow-font`, `--markflow-mono`, `--markflow-panel`, `--markflow-radius`, `--markflow-text`
 
 ## Start here

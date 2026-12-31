@@ -22,8 +22,8 @@ function table(node, renderChildren) {
     h('tbody', null, body.map((item, index) => row(item.children, index, false))))
 }
 
-export function markdown(block, renderText, icons, note) {
-  if (block.state === 'fallback') return h('pre', { dir: 'auto' }, block.raw)
+export function markdown(block, renderText, icons, note, reading = false) {
+  if (!reading && block.state === 'fallback') return h('pre', { dir: 'auto' }, block.raw)
   let prose = true
   const definitions = new Map(block.dependsOn.map((id, i) => [id, block.targets[i]]))
 

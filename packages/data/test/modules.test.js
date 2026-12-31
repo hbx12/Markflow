@@ -133,3 +133,29 @@ test('ten million virtual records, bounded reads, stale success and cancellation
   await assert.rejects(pages.read(0,501))
   await assert.rejects(pageSource(schema,async()=>({total:2,rows:[]})).read(0,2))
 })
+
+import {anchoredTop} from '@markflowjs/data/tables'
+test('resize compensates preceding rows and clamps within a shrinking anchor',()=>{
+  const before=measureRows(source,()=>40)
+  const after=measureRows(source,r=>r.n<3?60:r.n===3?10:40)
+  assert.equal(anchoredTop(before,after,124,100),184)
+  assert.equal(anchoredTop(before,after,147,100),189)
+  assert.throws(()=>anchoredTop(before,measureRows([...source].reverse(),()=>40),124,100))
+})
+
+import {sampleReal} from '@markflowjs/data/polynomial'
+test('real domains keep holes and split curves even between samples',()=>{
+  const plot=sampleReal({kind:'difference',a:1},-2,2,7)
+  assert.equal(plot.formula,'x + 1')
+  assert.deepEqual(plot.hole,[1,2])
+  assert.deepEqual(plot.points.find(([x])=>x===1),[1,null])
+  assert.equal(plot.segments.length,2)
+  const pole=sampleReal({kind:'reciprocal',a:0.3},-1,1,6)
+  assert(pole.segments[0].every(([x,y])=>x<.3&&y<0))
+  assert(pole.segments[1].every(([x,y])=>x>.3&&y>0))
+  assert.equal(sampleReal({kind:'rootSquare'},-3,3).points[0][1],3)
+  for(const [unit,value] of [['deg',.5],['rad',Math.sin(30)]])
+    assert(Math.abs(sampleReal({kind:'sine',unit},30,40).points[0][1]-value)<1e-12)
+  assert.throws(()=>sampleReal({kind:'sine'},-1,2))
+  assert.throws(()=>sampleReal({kind:'rootSquare'},0,1,2049))
+})

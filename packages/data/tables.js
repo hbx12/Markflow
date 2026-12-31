@@ -218,3 +218,15 @@ export function pageSource(schema,load) {
   }
   return {read,cancel}
 }
+
+// Use only for the same rows in the same order. The host batches ResizeObserver entries.
+export function anchoredTop(previous,next,top,height) {
+  const first=previous.window(top,height,0)
+  if (!first.rows.length) return 0
+  const start=next.position(first.offset)
+  const anchor=next.window(start,1,0)
+  if (anchor.rows[0]?.id!==first.rows[0].id) throw RangeError('Row order changed')
+  const available=next.total-anchor.after-start
+  const within=Math.max(0,Math.min(top-first.before,available-1))
+  return Math.max(0,Math.min(next.total-height,start+within))
+}

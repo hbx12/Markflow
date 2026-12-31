@@ -67,8 +67,14 @@ def live_code(page, editor, mark):
     header.get_by_role("button").click()
     assert page.evaluate("navigator.clipboard.readText()") == raw
     page.get_by_role("button",name="Cancel",exact=True).click()
-    expect(header).to_have_count(0)
+    expect(header).to_have_count(1)
+    assert code.text_content()==raw
     expect(mark.locator("pre span")).to_have_count(0)
+    mode=page.get_by_label("Keep formatting on cancel")
+    mode.uncheck()
+    expect(header).to_have_count(0)
+    expect(mark.locator("pre")).to_contain_text("~~~ts")
+    mode.check()
     print("Open TS colors (dark, light, replay)",len(dark),len(light),len(opened))
 
 
@@ -90,6 +96,28 @@ def playground(page, base):
     mark = page.locator(".output").first
     source = "## Gate ✈️\n\nمرحبا **B4**\n\n~~~js\nconst gate = 'B4'\n~~~"
     live_code(page, editor, mark)
+    reply="مرحبا **B4**\n\n- item\n\n~~~js\n"+"let count = 1;\n"*20
+    editor.fill(reply)
+    page.locator(".lab select").select_option("115")
+    click("Play")
+    expect(mark.locator("pre code")).to_be_visible()
+    click("Pause")
+    mark.locator("p").evaluate("""el=>{
+      const leaf=document.createTreeWalker(el,NodeFilter.SHOW_TEXT).nextNode()
+      getSelection().setBaseAndExtent(leaf,5,leaf,0)
+    }""")
+    click("Cancel")
+    expect(mark.locator("strong")).to_have_text("B4")
+    expect(mark.locator("li")).to_have_count(1)
+    assert page.evaluate("String(getSelection())")=="مرحبا"
+    n=int(page.locator("progress").get_attribute("value"))
+    page.locator(".lab section").nth(1).locator(".cap button").click()
+    assert page.evaluate("navigator.clipboard.readText()")==reply[:9*n]
+    toggle=page.get_by_label("Keep formatting on cancel")
+    toggle.uncheck()
+    expect(mark.locator("strong")).to_have_count(0)
+    toggle.check()
+    expect(mark.locator("strong")).to_have_text("B4")
     editor.fill("")
     expect(button("Play")).to_be_disabled()
     editor.fill("x"*4097)

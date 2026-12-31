@@ -22,6 +22,7 @@ export interface StepOptions {
 }
 
 export interface MarkflowProps {
+  cancelView?: 'source' | 'markdown'
   steps?: false | StepOptions
   codeHeader?: boolean | ((language: string, block: Block) => ReactNode)
   copy?: boolean | CopyOptions

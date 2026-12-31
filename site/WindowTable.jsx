@@ -1,6 +1,6 @@
 import React,{useMemo,useRef,useState,useLayoutEffect} from 'react'
 import {createDataset,sortRows} from '@markflowjs/data'
-import {measureRows,exportCSV,tablePage,filterRows,pivot,selectRows} from '@markflowjs/data/tables'
+import {anchoredTop,measureRows,exportCSV,tablePage,filterRows,pivot,selectRows} from '@markflowjs/data/tables'
 import {Copy} from './ui.jsx'
 
 const size=row=>row.n%3===0?56:40
@@ -20,7 +20,31 @@ export default function WindowTable({t}) {
   const rows=useMemo(()=>sortRows(filterRows(dataset,[
     {field:'id',op:'contains',value:search},...(group?[{field:'group',op:'eq',value:group}]:[])
   ]),'score',desc),[dataset,group,search,desc])
-  const index=useMemo(()=>measureRows(rows,size),[rows])
+  const [heights,resize]=useState(()=>new Map())
+  const index=useMemo(()=>measureRows(rows,row=>heights.get(row.id)??size(row)),[rows,heights])
+  const previous=useRef(null)
+  useLayoutEffect(()=>{
+    const node=ref.current
+    const last=previous.current
+    previous.current={index,rows}
+    if (last?.rows===rows && last.index!==index) {
+      node.scrollTop=anchoredTop(last.index,index,node.scrollTop,200)
+      scroll(node.scrollTop)
+    }
+    if (typeof ResizeObserver==='undefined') return
+    const observer=new ResizeObserver(entries=>{
+      const changes=[]
+      for (const {target} of entries) {
+        const row=rows[Number(target.getAttribute('aria-rowindex'))-1]
+        const height=target.getBoundingClientRect().height
+        if (row && height>=1 && height<=100000 && (heights.get(row.id)??size(row))!==height)
+          changes.push([row.id,height])
+      }
+      if (changes.length) resize(old=>new Map([...old,...changes]))
+    })
+    node.querySelectorAll('[role=row]').forEach(row=>observer.observe(row))
+    return ()=>observer.disconnect()
+  },[index,rows,top,heights])
   const view=index.window(top,200)
   const groups=useMemo(()=>tablePage(dataset,{group:'group',limit:1}).groups,[dataset])
   const totals=useMemo(()=>pivot(rows,'group','period','score'),[rows])
@@ -61,7 +85,7 @@ export default function WindowTable({t}) {
     <div ref={ref} role="region" tabIndex={0} aria-label={t('Scrollable rows','صفوف قابلة للتمرير')}
       style={{height:200,overflow:'auto',overflowAnchor:'none'}} onScroll={e=>scroll(e.currentTarget.scrollTop)}>
       <div role="table" aria-rowcount={rows.length} style={{paddingTop:view.before,paddingBottom:view.after}}>
-        {view.rows.map((r,i)=><div role="row" aria-rowindex={view.offset+i+1} key={r.id} style={{height:size(r)}}>
+        {view.rows.map((r,i)=><div role="row" aria-rowindex={view.offset+i+1} key={r.id} style={{minHeight:size(r),height:"auto"}}>
           <span role="cell"><label><input type="checkbox" checked={ids.has(r.id)} tabIndex={current===view.offset+i?0:-1}
             onKeyDown={e=>move(e,view.offset+i)} onFocus={()=>focus(view.offset+i)}
             onChange={e=>select(selectRows(selected,[r],e.target.checked))}/><bdi>{r.id}</bdi></label></span>

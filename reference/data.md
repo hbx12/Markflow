@@ -124,6 +124,8 @@ export function pageSource(schema:Omit<Dataset,'rows'>,load:(request:{
   read(offset:number,limit:number):Promise<{offset:number;total:number;rows:readonly Row[]}|null>
   cancel():void
 }
+export function anchoredTop(previous:ReturnType<typeof measureRows>,next:ReturnType<typeof measureRows>,
+  top:number,height:number):number
 ~~~~
 
 **@markflowjs/data/charts · TypeScript**
@@ -160,6 +162,11 @@ export function layoutMarks(d3:object, rows:readonly (readonly number[])[], kind
 export function polynomial(coefficients: readonly number[], min: number, max: number, steps?: number): {
   derivative: number[]
   points: [number,number][]
+}
+export type RealModel = {kind:'difference'|'reciprocal';a:number} | {kind:'rootSquare'} | {kind:'sine';unit:'deg'|'rad'}
+export function sampleReal(model:RealModel,min:number,max:number,steps?:number):{
+  formula:string;excluded:number|undefined;hole:[number,number]|undefined
+  segments:[number,number][][];points:[number,number|null][]
 }
 ~~~~
 
@@ -228,3 +235,11 @@ Use `filterRows(dataset,[{field:'price',op:'gte',value:4}],'all')` to obtain one
 Import an array of JSON rows via `importRows(schema,text)`. Supply id, revision and columns yourself. Reject extra or missing fields. Limit input to four million characters and 100,000 rows. CSV is export only.
 
 Use `const pages = pageSource(schema,load)` where load receives offset, limit and AbortSignal as properties of one object. Return a promise of total and the exact requested slice, shortened at the end. Each `await pages.read(0,50)` supersedes earlier requests. Superseded reads return null. Current failures reject. Call `pages.cancel()` on disposal. Limit reads to 500 rows. Enforce permissions, byte limits, stable ordering and snapshot consistency on your server.
+
+## Reading position and domains
+
+For a fixed row order, collect measured heights by ID with ResizeObserver. Rebuild measureRows once per batch. After applying the new padding, set scrollTop to `anchoredTop(previous,next,top,height)` from the tables entry. The target is the same first visible row and pixel offset, clamped to its new height and the available scroll range. Reset when the order changes.
+
+In the polynomial entry, `sampleReal({kind:'difference',a:1},-2,2)` simplifies (x²−1)/(x−1) to x+1 over real x excluding 1. Its points include [1,null]. Draw each of the two segments separately and mark the hole [1,2]. The reciprocal model splits at a pole without a hole marker. rootSquare returns |x|. Sine requires deg or rad. Try `sampleReal({kind:'sine',unit:'deg'},30,31).points[0]`. Expect approximately [30,0.5]. Use 2–2048 intervals and finite bounds and parameters within ±1,000,000. Invalid requests throw. These explicit models do not discover singularities of arbitrary expressions.
+
+Open Calculator in the math experiment to edit the parameter without changing the source. To edit a separate TeX draft, import FormulaEditor from the React math entry and pass the trusted engine, controlled source, onChange, label and invalidLabel. Copy the controlled string. Input above 512 characters or invalid TeX falls back to text. SSR keeps source until hydration.

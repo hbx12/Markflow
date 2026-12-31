@@ -1,4 +1,4 @@
-import { createElement } from 'react'
+import { createElement, useSyncExternalStore } from 'react'
 
 // Rebuild a small MathML vocabulary as React nodes. No HTML, links or styles.
 const allowed = new Set(('math semantics mrow mi mn mo ms mtext mspace mfrac msqrt mroot ' +
@@ -18,8 +18,14 @@ function clean(node, key) {
   return createElement(node.localName, props, Array.from(node.childNodes, clean))
 }
 
+// Hydration must start with the same inert source rendered on the server.
+const subscribe=()=>()=>{}
+const client=()=>typeof DOMParser!=='undefined'
+const server=()=>false
+
 export function MathView({ engine, source, display, children = source }) {
-  if (typeof source !== 'string' || source.length > 512 || typeof DOMParser === 'undefined') return children
+  const ready=useSyncExternalStore(subscribe,client,server)
+  if (!ready || typeof source !== 'string' || source.length > 512) return children
   try {
     let blocked = false
     const markup = engine.renderToString(source, {
@@ -36,4 +42,14 @@ export function MathView({ engine, source, display, children = source }) {
   } catch {
     return children
   }
+}
+
+// Controlled TeX input. The host owns changes and decides what to persist or copy.
+export function FormulaEditor({engine,source,onChange,label,invalidLabel}) {
+  if (typeof source!=='string'||typeof onChange!=='function') throw TypeError('Expected controlled TeX input')
+  return createElement('div',{'data-formula-editor':''},
+    createElement('label',null,label,createElement('textarea',{value:source,dir:'ltr',maxLength:512,
+      spellCheck:false,onChange:event=>onChange(event.target.value)})),
+    createElement(MathView,{engine,source,display:true},
+      createElement('div',{role:'status'},invalidLabel,createElement('pre',{dir:'ltr'},source))))
 }

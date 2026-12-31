@@ -33,7 +33,7 @@ function Panels({ panels, rich }) {
 }
 
 // Interpret only completed, explicitly enabled top-level blocks.
-export function technical({ alerts = false, tabs = false, grid = false, details = false, media, image, next, footnotes, slots = {} } = {}) {
+export function technical({ alerts = false, tabs = false, grid = false, details = false, definitions = false, diff = false, sections, media, image, next, footnotes, slots = {} } = {}) {
   const note = footnotes && notes(footnotes)
   return (block, defaultView) => {
     const view = note ? ()=>defaultView(note) : defaultView
@@ -44,6 +44,11 @@ export function technical({ alerts = false, tabs = false, grid = false, details 
     }
     const node = block.data
     if (block.state === 'ready') {
+      if (block.kind==='heading' && sections?.has(block)) {
+        const {id,number}=sections.get(block)
+        return slot('heading',()=>h('div',{id,tabIndex:-1,'data-section':number},
+          h('bdi',null,number),view()))
+      }
       if (alerts && block.kind === 'blockquote') {
         const kind = /^> ?\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\](?:\r?\n|$)/.exec(block.raw)?.[1]
         if (kind) return slot('alert',()=>h('aside', { role:'note', 'data-alert':kind }, view()))
@@ -59,6 +64,18 @@ export function technical({ alerts = false, tabs = false, grid = false, details 
         }
       }
       if (block.kind==='code' && !node.meta && node.value.length<=8192) {
+        if (definitions && node.lang==='definitions') {
+          const pairs=node.value.split(/\r?\n/).map(line=>line.split(' :: '))
+          if (pairs.length<=64 && pairs.every(pair=>pair.length===2&&pair.every(s=>s.trim())))
+            return slot('definitions',()=>h('dl',null,pairs.flatMap(([term,meaning],i)=>[
+              h('dt',{key:i+'t',dir:'auto'},term),h('dd',{key:i+'d',dir:'auto'},meaning)])))
+        }
+        if (diff && node.lang==='diff') {
+          const lines=node.value.split(/(\r\n?|\n)/)
+          if (lines.length<=1023) return slot('diff',()=>h('pre',{dir:'ltr'},h('code',null,
+            lines.map((line,i)=>h(/^(?:--- |\+\+\+ )/.test(line)?'span':line.startsWith('+')?'ins':
+              line.startsWith('-')?'del':'span',{key:i},line)))))
+        }
         if (grid && node.lang==='grid') {
           const table=gridView(node.value)
           if (table) return slot('grid',()=>table)
@@ -191,4 +208,25 @@ export function academic({citations = new Map(),prefix,wiki=new Map(),next} = {}
     }
     return start?[...parts,text.slice(start)]:fallback()
   }
+}
+
+// One ordered set of already-parsed documents. No path lookup or file access.
+export function sectionIndex(documents,prefix) {
+  checkPrefix(prefix)
+  const sections=new Map()
+  const stack=[]
+  for (const document of documents) {
+    if (document.phase!=='finished') continue
+    for (const block of document.blocks) {
+      if (block.kind!=='heading'||block.state!=='ready') continue
+      if (sections.has(block)) throw RangeError('Repeated document')
+      const depth=block.data.depth
+      while (stack.length && stack.at(-1).depth>depth) stack.pop()
+      if (stack.at(-1)?.depth===depth) stack.at(-1).index++
+      else stack.push({depth,index:1})
+      const number=stack.map(level=>level.index).join('.')
+      sections.set(block,{number,id:prefix+'-section-'+(sections.size+1)})
+    }
+  }
+  return sections
 }

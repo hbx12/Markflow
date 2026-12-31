@@ -37,7 +37,7 @@ Raw HTML remains text. Images use descriptions without downloads. Malformed fina
 
 ## Selection during streaming
 
-Keep the same mounted React instance. The full renderer tracks a single literal range across append and finish by block key and UTF-16 offsets, preserving direction when possible. It cannot restore arbitrary transformed text, deleted delimiters or remounted custom content. Cancellation and generation changes skip restoration. Scrolling and focus belong to the host.
+Keep the same mounted React instance. The full renderer tracks a single literal range across append and finish by block key and UTF-16 offsets, preserving direction when possible. It cannot restore arbitrary transformed text, deleted delimiters or remounted custom content. Default cancellation and generation changes skip restoration. The candidate markdown cancellation view attempts restoration. Scrolling and focus belong to the host.
 
 ## Technical blocks
 
@@ -50,10 +50,13 @@ import type { MarkflowProps } from './index.js'
 type Renderer = NonNullable<MarkflowProps['renderBlock']>
 export function technical(options?: {
   footnotes?: { document: MarkflowProps['document']; prefix:string; backLabel?:string }
-  slots?: Partial<Record<'alert'|'tabs'|'grid'|'details'|'media', Renderer>>
+  slots?: Partial<Record<'alert'|'tabs'|'grid'|'details'|'media'|'heading'|'diff'|'definitions', Renderer>>
   alerts?: boolean
   tabs?: boolean|'markdown'
   grid?: boolean
+  definitions?:boolean
+  diff?:boolean
+  sections?:ReturnType<typeof sectionIndex>
   details?: boolean
   media?: ReadonlyMap<string,{kind:'video'|'audio';src:string;label:string}>
   image?: (absoluteHTTPS: string) => boolean
@@ -66,6 +69,8 @@ export function academic(options?: {
   next?: MarkflowProps['renderText']
 }): NonNullable<MarkflowProps['renderText']>
 export function bibliography(citations:ReadonlyMap<string,string>,prefix:string,label?:string):import('react').ReactElement
+export function sectionIndex(documents:readonly MarkflowProps['document'][],prefix:string):
+  Map<MarkflowProps['document']['blocks'][number],{number:string;id:string}>
 ~~~~
 
 ## Return links and slots
@@ -103,3 +108,9 @@ Enable Technical or use `technical({tabs:'markdown',details:true,grid:true})` as
 ~~~~
 
 Grid cells are plain text, measured in code points with up to 16 columns and 100 body rows. Consecutive pipe lines within a row form multiline cells. Spans are unsupported. For audio or video pass a media Map from short IDs to host-owned entries such as `{kind:'audio',src:'https://example.org/lesson.ogg',label:'Lesson'}`. An audio fence must contain only the ID. Restrict destinations and redirects with media-src CSP. Omit media for no loading. No MDX execution.
+
+## Sections across files
+
+Parse each trusted file separately and pass the ordered finished documents to `const sections = sectionIndex([intro,chapter],'book')` from the technical entry. Reuse the same block objects with `technical({sections,definitions:true,diff:true})`. Section numbers follow heading depth across documents. Map a wiki label to a section ID like book-section-2. Rebuild the index on edits. It never reads filenames or loads content. For numeric citations, give academic a key-to-number-label Map and bibliography the same keys with full host-formatted entries in citation order.
+
+Use a closed definitions fence with one `API :: application interface` pair per line, up to 64. A diff fence visually marks added and removed lines. File headers stay plain. No patch execution or side-by-side alignment. Both use the 8,192 character body limit.

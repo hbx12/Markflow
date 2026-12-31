@@ -45,8 +45,8 @@ function endpoint(doc, roots, node, offset) {
   }
 }
 
-export function captureSelection(previous, next, roots) {
-  if (previous === next || previous.phase !== 'streaming' || next.phase === 'cancelled' ||
+export function captureSelection(previous, next, roots, reading = false) {
+  if (previous === next || previous.phase !== 'streaming' || (!reading && next.phase === 'cancelled') ||
       previous.messageId !== next.messageId || previous.generation !== next.generation ||
       !next.source.startsWith(previous.source)) return null
   const selection = roots.values().next().value?.ownerDocument.getSelection()
