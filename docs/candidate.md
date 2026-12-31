@@ -1,6 +1,6 @@
 # Optional modules · 0.2.0-rc.0
 
-Branch build only. The [registry starters](../reference/start.md) still use the published baseline. For this candidate use Node 24.22.3 and npm 11.19.1, follow [test setup](../CONTRIBUTING.md), then run from the checkout:
+Branch build only. [Pack and run a standalone app](../reference/preview.md) or run the full archive checks below. The [registry starters](../reference/start.md) still use the published baseline. For this candidate use Node 24.22.3 and npm 11.19.1, follow [test setup](../CONTRIBUTING.md), then run from the checkout:
 
 ```sh
 python scripts/check.py --artifacts ../candidate-packs
@@ -25,7 +25,7 @@ Keep all three versions together. Store the previous lock and manifest for rollb
 | Charts | 136 distinct example projections across ECharts, Plotly and D3. See the fixture matrix below. | 3D requires WebGL. No arbitrary chart options, universal dataset support or Vega-Lite adapter. |
 | [Registry](../reference/extensions.md) | Immutable capability descriptions, alert and tab slots, trusted alias groups with Arabic labels, collision rejection, scoped permissions and aliases, revocation and read-only history, host callbacks and headless rendering | No dynamic imports from content. Keep tools and actions on trusted channels. |
 | [SDK](../reference/sdk.md) | Text projection ignores non-text parts and stale generations. Existing AI SDK 7.1.20 fixture uses the real reader. | No live provider calls, generalized UI protocol or automatic tool execution. |
-| Frameworks | React 19.3.1 browser and SSR, 18.3.1 SSR and production Chromium client. Both hydrate a tabbed document and progressively render TeX. Framework-free Vanilla, Vue and Svelte samples | React 18 hydration and cross-browser parity unverified. Vue and Svelte are host examples only. |
+| Frameworks | React 19.3.1 browser and SSR, 18.3.1 SSR and production Chromium client. Both hydrate a tabbed document and progressively render TeX. Framework-free Vanilla, Vue and Svelte samples | Hydration verified for 18.3.1 and 19.3.1 in Chromium and 19.3.1 in Linux WebKit only. No Safari or full browser parity claim. Vue and Svelte are host examples only. |
 | Discovery | Local reference regeneration and bilingual examples | No remote refresh. After owner-authorized release and reindexing, verify the exact version and examples in both languages. |
 
 For chart mapping, see [chartOptions](../packages/data/charts.js). The two bar orientations swap category and value axes. Step and area specialize line. Donut specializes pie. Radial uses a polar bar. Scatter uses a categorical axis. Funnel, pie and treemap require nonnegative values with a positive total. The host retains the original table for every result. No model-supplied renderer options are forwarded.
@@ -133,8 +133,20 @@ Both kept the selected Arabic word through append and cancellation on the sample
 
 The URL probe supplied HTTPS, mailto, root-relative and fragment links plus javascript, data and protocol-relative inputs. Markflow rendered anchors for the first four. Streamdown rendered buttons for those labels. Neither offered an anchor or button for the final three. We did not follow links or test redirect destinations.
 
-The 390 px cold Playground check recorded 773,586 decoded JavaScript bytes across 11 scripts on a local static server before loading optional panels. It checks that plotting and math panel chunks are absent, then deliberately blocks formula and Mermaid panel requests to verify source fallback. This measures a mobile viewport, not a physical device or network transfer.
+The 390 px cold Playground check recorded 773,932 decoded JavaScript bytes across 11 scripts on a local static server before loading optional panels. It checks that plotting and math panel chunks are absent, then deliberately blocks formula and Mermaid panel requests to verify source fallback. This measures a mobile viewport, not a physical device or network transfer.
+
+## Standalone preview and release boundaries
+
+[Preview](../reference/preview.md) links the installed baseline, local setup and all experiment families. Run the pack command from this branch. The full checker compares dry runs, actual tar paths and file bytes for Core (15 files), Data (18) and React (25). It checks all exported entry targets and the exact Core peer. The tutorial consumes the same three archives in a temporary Vite app, verifies SHA-512 against its lock, checks the scoped registry under SSR and validates report rows, projection data and two disconnected segments.
+
+The published 0.1.0 starters were checked separately from npm, including the strict TypeScript examples, chat, Vanilla, Vue and Svelte. Candidate-only SSR and calculation examples run exclusively against archives.
+
+A local Vite dev run recorded 14 script requests on opening Preview.jsx, 16 cumulative after the fraction and 30 after the flowchart. The browser checks loading order and output, not fixed counts or production bytes. Blocking KaTeX preserves the TeX source. The cold Playground result above is a separate production build measurement.
+
+Do not tag this candidate. The protected workflow accepts stable versions only and requires a matching main commit, owner release and enabled environment. A future release needs a separate reviewed version change across manifests, exact peer, locks, site catalog, archive checks, examples and generated reference. Rebuild and recheck the actual tarballs. The preview branch cannot serve as the 0.1.1 release source. Check the rollback path before upgrading consumers.
 
 ## Retrieval checks after publication
 
-Run `node scripts/reference-tasks.mjs` to check the expected terms locally and print 32 paired prompts. This is a source check only. After approval and indexing of a released version, query each prompt separately against the verified library ID `/hbx12/markflow`, requesting the release version, relevant API and minimal example. Record retrieved source, compile or run the example in an isolated consumer after review, and reject wrong versions, invented APIs or unsafe defaults. Report correct answers out of 32 per language and list failures. Never submit a draft corpus.
+Run `node scripts/reference-tasks.mjs` for 24 baseline and eight customization tasks per language. Use `--prior` for the previous 32 pairs. Both sets retain source assertions. These are offline fixture checks only. The sample checks above exercise known code independently of retrieval.
+
+Only after release, approval and indexing, query each prompt separately against `/hbx12/markflow` with the exact target version. Record the query, language, version, returned sources and a reviewed minimal example run in a clean app. If ranking is available, count the right source within three results (target at least 22/24 baseline in each language). Otherwise record source presence without claiming rank. Report customization separately out of eight. Require all starters to run. Block affected guides for invented APIs, version mixing, unsafe defaults or unavailable installs. Do not submit branch drafts.

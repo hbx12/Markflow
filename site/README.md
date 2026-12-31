@@ -2,6 +2,8 @@
 
 [Markflow](https://hbx12.github.io/Markflow/) is a bilingual React site with [English and Arabic guides](https://hbx12.github.io/Markflow/#docs/start). Examples use local Markdown and synthetic data. No backend, API key, registry release of Markflow or deployment is required.
 
+[Candidate quickstart](../reference/preview.md) tests a standalone application. For this local site open `#docs/preview` to explore each family. The published website follows main and may differ.
+
 ## Local development
 
 Use Node 24 and npm 11. From the checkout root run:
@@ -21,7 +23,7 @@ npm installs copies of the local packages. Repeat `npm ci` here after changing t
 Open `#experiments`. Search and press Enter on desktop or use the grouped selector on mobile. Copy the source before changing example or language. Drafts are in memory and separate from `#play`. The site caps previews at 4,096 UTF-16 units. This is a host policy.
 
 - Text and streams cover Markdown dialects, table copy, open code, selection and cancellation.
-- Visuals cover custom rendering, headless mode, icons and diagram steps. The site loads KaTeX (restricted MathML, 512 characters) and Mermaid (simple flowchart edges only, 2,048 characters, up to 24 edges) on demand. Both preserve source on rejection. They are site adapters, not built-in Core renderers.
+- Visuals cover custom rendering, headless mode, icons and diagram steps. The site loads KaTeX (restricted MathML, 512 characters) and Mermaid (simple flowchart edges only, 2,048 characters, up to 24 edges) on demand. Both preserve source on rejection. This branch uses the optional React math and Mermaid entries with host engines. The 0.1.0 site supplies its own adapters.
 - Host integrations use Markflow Data for a weighted report with host-drawn bars, validated extensions, local seat approval and read-only message snapshots. No real reservations, tool calls or persistence. Use synthetic aliases only.
 - Boundaries cover sequence gaps, snapshot recovery and inert untrusted input.
 

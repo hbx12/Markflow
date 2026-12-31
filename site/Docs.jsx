@@ -141,7 +141,9 @@ export default function Docs({ t, lang, theme, slug, section }) {
     <Contents key={"outline-"+page.slug} {...{page,section:current,t}}/>
     <article key={page.slug}>
       <div className="guide-meta">
-        <span>{t(en,ar)} <bdi>0.2.0-rc.0</bdi></span>
+        <span>{t(en,ar)} {['start','vanilla','hosts','chat'].includes(page.slug)
+          ? <bdi>npm 0.1.0</bdi>
+          : <bdi>{t('Preview','معاينة')} <span dir="ltr">0.2.0-rc.0</span></bdi>}</span>
         <Copy value={page.markdown+'\n'} t={t} label={t('Copy Markdown','نسخ Markdown')}/>
       </div>
       {['overview','start','vanilla','hosts'].includes(page.slug) &&
@@ -152,6 +154,7 @@ export default function Docs({ t, lang, theme, slug, section }) {
               {['React','Vanilla JS / TS','Vue / Svelte'][i]}
             </a>)}
         </div>}
+      {!['preview','data','overview','compatibility'].includes(page.slug) && <a className="preview-path" href="#docs/preview">{t('Using the local candidate? Setup & examples','تستخدم النسخة المرشحة؟ التثبيت والأمثلة')} ↗</a>}
       <Markflow document={doc} renderBlock={render}/>
       <a className="edit-link" href={experiment?'#experiments/'+experiment:'#experiments'}><Icon name="pulse"/>{experiment?t('Try this feature','جرّب هذه الميزة'):t('Try live experiments','جرّب الأمثلة الحية')} ↗</a>
       <div className="neighbors">

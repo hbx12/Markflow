@@ -1,6 +1,6 @@
 # Renderer & Headless
 
-Markflow 0.2.0-rc.0 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
 
 Choose the layer you want to own. The same document can be rendered with default styles or with your own components.
 

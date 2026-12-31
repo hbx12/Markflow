@@ -1,5 +1,7 @@
 # @markflowjs/core
 
+**Unpublished 0.2.0-rc.0** · [Pack a standalone app](../../reference/preview.md) from this branch. For npm use [0.1.0](../../reference/start.md) and its matching declarations. Keep the active generation separate from archived messages. React reading mode uses the cancelled tree without changing document.source.
+
 ESM Markdown parser and immutable stream state. GFM is the default. Use the commonmark entry to omit GFM parsing.
 
 ```js

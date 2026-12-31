@@ -1,8 +1,8 @@
 # Markflow developer reference
 
-Markflow 0.2.0-rc.0 · Source snapshot · npm examples pinned to 0.1.0
+Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0
 
-Generated from the bilingual site catalog. Use Context7 library ID /hbx12/markflow or visit https://hbx12.github.io/Markflow/#docs/start.
+Generated from the bilingual site catalog. The live site and Context7 library /hbx12/markflow can differ from this branch. For the published starter visit https://hbx12.github.io/Markflow/#docs/start.
 
 ## Questions to check before writing code
 
@@ -16,7 +16,9 @@ Generated from the bilingual site catalog. Use Context7 library ID /hbx12/markfl
 
 - Is the denominator zero? Check [Data](data.md) status before reading a decimal. Expect 75.00 for 300 divided by 4.
 
-## Public imports
+## Candidate imports (local archives only)
+
+[Preview setup and feature map](preview.md). This inventory follows the checkout. Do not assume every path or prop exists in npm 0.1.0.
 
 - `@markflowjs/core` · [Core API](core.md) · `applyInput`, `assistantSnapshot`, `createDocument`, `parseDocument` · Types `Block`, `Dialect`, `Document`, `Input`, `Revision`, `Span`
 - `@markflowjs/core/commonmark` · [Core API](core.md) · `applyInput`, `createDocument`, `parseDocument`
@@ -46,6 +48,7 @@ Generated from the bilingual site catalog. Use Context7 library ID /hbx12/markfl
 - [Build a mini chat](chat.md)
 - [Vanilla JavaScript & TypeScript](vanilla.md)
 - [Vue and Svelte examples](hosts.md)
+- [Preview the candidate](preview.md)
 - [Streaming](stream.md)
 - [AI SDK](sdk.md)
 

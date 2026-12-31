@@ -2,6 +2,8 @@
 
 Markflow turns Markdown into a document you can inspect, update and render. Start with one complete reply, then replace the string with events as they arrive.
 
+[Candidate setup and feature map](#docs/preview) · unpublished 0.2.0-rc.0 archives only.
+
 ## Choose a path {#paths}
 
 Version `0.1.0` is available on npm. Choose one setup below. Use [the editor](#play) for free-form input or [experiments](#experiments) for guided controls.

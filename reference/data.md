@@ -1,8 +1,10 @@
 # Data API
 
-Markflow 0.2.0-rc.0 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
 
 Use `@markflowjs/data` independently of Markdown or React. Keep one selected row set for charts, tables and calculations. Treat units as metadata and convert incompatible units before aggregating.
+
+[Run the table and chart sample](preview.md#tables-and-plots) · unpublished 0.2.0-rc.0 archives only.
 
 ## Weighted result
 

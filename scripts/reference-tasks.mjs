@@ -35,9 +35,60 @@ const tasks = [
   ['safety','HTML','Handle untrusted HTML','معالجة HTML غير الموثوق'],
   ['migrate','Streamdown','Migrate an existing renderer','ترحيل عارض حالي']
 ]
+const base = [
+  ['preview','npm pack','How can I test local archives without modifying production?','كيف أختبر الأرشيفات محليًا دون تعديل تطبيق الإنتاج؟'],
+  ['start','parseDocument','Render Arabic and English in one reply','اعرض العربية والإنجليزية في رد واحد'],
+  ['core','commonmark','Select CommonMark without GFM','اختر CommonMark دون GFM'],
+  ['stream','TextDecoder','Handle split UTF-8 bytes without losing Arabic','عالج انقسام بايتات UTF-8 دون فقد العربية'],
+  ['stream','finish','Close a generation after normal EOF','أنه الجيل بعد اكتمال النقل'],
+  ['core','generation','Cancel and reject a late chunk from a previous attempt','ألغ الرد وارفض دفعة متأخرة من المحاولة السابقة'],
+  ['stream','snapshot','Repair a missing sequence with a snapshot','استعد من فجوة تسلسلية باستخدام لقطة'],
+  ['core','key','Identify blocks across revisions','تتبّع هوية الكتلة عبر المراجعات'],
+  ['inspector','createInspector','Measure updates without logging content','قس التحديثات دون تسجيل المحتوى'],
+  ['extensions','renderToStaticMarkup','Render a registered component on the server','اعرض مكونًا مسجّلًا على الخادم'],
+  ['styles','theme.css','Apply the default stylesheet to a reply','طبّق الأنماط الافتراضية على الرد'],
+  ['styles','Heading.jsx','Wrap headings and preserve other views','غلّف العناوين مع إبقاء العروض الأخرى'],
+  ['safety','HTTPS','Which link protocols keep their targets?','ما بروتوكولات الروابط التي تبقى قابلة للفتح؟'],
+  ['diagram','readDiagram','When will a diagram stay as code?','متى يبقى المخطط كودًا؟'],
+  ['preview','Mermaid','Disable Mermaid and retain the graph source','عطّل Mermaid مع حفظ المصدر'],
+  ['diagram','steps','Offer manual playback and localized controls','وفّر التنقل اليدوي وأدوات تحكم مترجمة'],
+  ['messages','ArchivedMessage','Restore a transcript without replaying tools','استعد محادثة دون إعادة الأدوات'],
+  ['messages','sources','Resolve a citation from a trusted channel','اعرض استشهادًا من قناة موثوقة'],
+  ['extensions','replace','Replace an icon without changing its ID','استبدل رمزًا مع الحفاظ على معرّفه'],
+  ['data','sortRows','Sort descending with missing values','رتّب تنازليًا مع وجود قيم مفقودة'],
+  ['data','zero-denominator','Explain a zero divisor in a report','اشرح المقام الصفري في تقرير'],
+  ['data','projectRows','Export selected columns in row ID order','صدّر أعمدة مختارة بترتيب معرّفات الصفوف'],
+  ['migrate','Streamdown','Migrate from Streamdown with rollback','انتقل من Streamdown مع مسار رجوع'],
+  ['migrate','react-markdown','Replace react-markdown with a feature flag','استبدل react-markdown بمفتاح تفعيل']
+]
+const custom = [
+  ['extensions','league.rank','Validate and register a ranking card','تحقق من بيانات بطاقة ترتيب وسجّلها'],
+  ['extensions','league:cup','Register a trophy icon and label it','سجّل أيقونة كأس مع وصف'],
+  ['extensions','th {','Restyle table headings without replacing copy','خصّص رؤوس الجدول دون استبدال النسخ'],
+  ['extensions','show(local)','Change only one reply’s icon and preserve the base','غيّر أيقونة رد واحد دون تغيير السجل الأساسي'],
+  ['extensions','كأس','Resolve Arabic and English aliases and reject duplicates','حلّ المرادفات العربية والإنجليزية وارفض التعارض'],
+  ['extensions','scope.mjs','Keep a readable fallback on icon import failure','احتفظ ببديل مقروء عند تعذر تحميل الرمز'],
+  ['extensions','history','Restore a message with an unavailable component','استعد رسالة عند غياب مكوّنها'],
+  ['extensions','revoke','Block stale clicks and compose trusted renderers','امنع النقرات القديمة وركّب العوارض الموثوقة']
+]
+assert.equal(base.length,24)
+assert.equal(custom.length,8)
 assert.equal(tasks.length,32)
-for (const [page,term,en,ar] of tasks) {
-  const text = readFileSync(new URL('../reference/'+page+'.md',import.meta.url),'utf8')
-  assert(text.toLowerCase().includes(term.toLowerCase()),page+' '+term)
-  for (const query of [en,ar]) console.log(JSON.stringify({query,term,page}))
+const prior = process.argv.includes('--prior')
+const seen = new Set()
+for (const [group,rows] of Object.entries({base,custom,prior:tasks})) {
+  for (const [i,[page,term,en,ar]] of rows.entries()) {
+    const text = readFileSync(new URL('../reference/'+page+'.md',import.meta.url),'utf8')
+    assert(text.toLowerCase().includes(term.toLowerCase()),page+' '+term)
+    assert(/[\u0600-\u06ff]/.test(ar) && /[A-Za-z]/.test(en))
+    for (const [lang,query] of Object.entries({en,ar})) {
+      const guide = readFileSync(new URL('../site/docs/'+lang+'/'+page+'.md',import.meta.url),'utf8')
+      assert(guide.startsWith('# '))
+      if (prior !== (group==='prior')) continue
+      assert(!seen.has(query))
+      seen.add(query)
+      console.log(JSON.stringify({group,id:i+1,lang,query,term,page}))
+    }
+  }
 }
+assert.equal(seen.size,64)

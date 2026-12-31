@@ -6,6 +6,8 @@
 
 تخيّل أن أول دفعة من رد المحادثة تنتهي عند `**`، ثم تصل كلمة ورمزا الإغلاق في الدفعة التالية. يحتفظ Markflow بالنص كما وصل، ويحدّث بنية المستند مع كل دفعة مقبولة. تقدر تعرض النتيجة المنسقة للمستخدم وتنسخ النص الأصلي بعلامات التنسيق.
 
+**النسخة `0.2.0-rc.0` غير منشورة.** [شغّل تطبيقًا مستقلًا من الأرشيفات](reference/preview.md) وجرّب [القراءة بعد الإلغاء](reference/stream.md#keep-reading-after-cancel) و[المستندات التقنية](reference/formats.md) و[إضافات المضيف](reference/extensions.md) و[الرياضيات وMermaid](reference/preview.md#math-on-demand) و[الجداول والرسوم](reference/preview.md#tables-and-plots). افتح `#docs/preview` في [الموقع المحلي](site/README.md) للدليل العربي. التثبيت السريع التالي للنسخة المنشورة.
+
 **إصدار 0.1.0 متاح على npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react)
 
 [![تنزيلات حزمة النواة الأسبوعية على npm](https://img.shields.io/npm/dw/%40markflowjs%2Fcore?label=core%20downloads)](https://www.npmjs.com/package/@markflowjs/core)

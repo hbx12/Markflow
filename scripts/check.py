@@ -88,6 +88,9 @@ def main():
             return
         run(SITE, "npm", "ci")
         run(SITE, "node", "docs/reference.mjs", "--check")
+        for option in ([], ["--prior"]):
+            queries = run(ROOT, "node", "scripts/reference-tasks.mjs", *option, capture=True)
+            assert len(queries.splitlines()) == 64
         run(SITE, "node", "check_charts.mjs")
         config = json.loads((ROOT / "context7.json").read_text())
         assert config["folders"] == ["reference"] and "reference" not in config["excludeFolders"]

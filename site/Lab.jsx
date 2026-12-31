@@ -132,6 +132,7 @@ export default function Lab({ t, theme, draft, edit, reduced, embedded = false, 
     {headless && <p className="note">{t('Headless removes the Markflow wrapper and copy controls. Site styles still apply.','يزيل Headless حاوية Markflow وأزرار نسخها. تبقى أنماط الموقع.')}</p>}
     {split && <p className="note">{t('Both receive the current prefix. Markflow 0.2.0-rc.0 uses document events. Streamdown 2.8.4 receives text in streaming mode and may repair unfinished syntax. Its custom view skips HTML and disables images and links. Headless and copy settings affect Markflow only.','يصل النص نفسه إلى الطرفين. يتلقى Markflow 0.2.0-rc.0 أحداث المستند وStreamdown 2.8.4 النص بوضع البث وقد يكمل الصيغ الناقصة. عطّلنا HTML والصور والروابط في عرضه المخصص. إعدادا Headless والنسخ خاصان بـ Markflow.')} {color?'Shiki 4.8.2 · @streamdown/code 2.0.2. ':''}<a href="#compare">{t('Compare standard samples','قارن العينات القياسية')} ↗</a></p>}
     {!embedded && <a className="edit-link" href="#experiments/code"><Icon name="pulse"/>{t('Try guided experiments','استكشف التجارب الموجّهة')} ↗</a>}
+    {!embedded && <a className="edit-link" href="#docs/preview">{t('Explore the candidate APIs','استكشف واجهات المرشح')} ↗</a>}
     <a className="edit-link" href="#docs/stream">{t('How streaming works','كيف يعمل البث')} <Icon name="arrow"/></a>
   </div>
 }

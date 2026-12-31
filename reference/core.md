@@ -1,6 +1,6 @@
 # Core API
 
-Markflow 0.2.0-rc.0 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
 
 Use `@markflowjs/core` for GFM by default. Import `@markflowjs/core/commonmark` for the same three operations restricted to CommonMark. Neither path requires React.
 

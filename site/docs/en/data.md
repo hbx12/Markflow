@@ -2,6 +2,8 @@
 
 Use `@markflowjs/data` independently of Markdown or React. Keep one selected row set for charts, tables and calculations. Treat units as metadata and convert incompatible units before aggregating.
 
+[Run the table and chart sample](#docs/preview/report) · unpublished 0.2.0-rc.0 archives only.
+
 ## Weighted result {#example}
 
 [Filter the report](#experiments/report). Select Riyadh to see 100.00. Try zero orders and display an explanation instead of 0.00. The host draws bars and calls projectRows on the filtered order. Data has no chart renderer.

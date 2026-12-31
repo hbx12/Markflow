@@ -17,6 +17,8 @@
 
 Markflow is a streaming Markdown engine for JavaScript and TypeScript. It keeps the source and the parsed document together as an AI chat reply arrives, even when a chunk ends halfway through a link or code fence.
 
+**Branch preview · 0.2.0-rc.0 is unpublished.** [Pack a standalone app](reference/preview.md) to try [reading after cancel](reference/stream.md#keep-reading-after-cancel), [technical Markdown](reference/formats.md), [host extensions](reference/extensions.md), [math and Mermaid](reference/preview.md#math-on-demand) and [table and plot projections](reference/preview.md#tables-and-plots). The hosted site and npm quickstart follow the public baseline.
+
 **0.1.0 on npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react) · [Try Core](#stream-your-first-reply)
 
 [![Weekly npm downloads for @markflowjs/core](https://img.shields.io/npm/dw/%40markflowjs%2Fcore?label=core%20downloads)](https://www.npmjs.com/package/@markflowjs/core)
@@ -140,13 +142,13 @@ Set panel, border, text, code and focus colors on the same parent. Omit `copy` o
 
 In the [React starter](reference/start.md), render each updated document with `<Markflow document={doc} />`. For a custom DOM view, begin with `element.textContent = doc.source` and map supported blocks explicitly. Never grant action permissions from Markdown.
 
-Follow the [Vanilla JavaScript and TypeScript guide](reference/vanilla.md) to leave React out entirely. The [Vue and Svelte examples](reference/hosts.md) use host-owned text views. Math and Mermaid use optional site adapters. Check [compatibility](reference/compatibility.md) before choosing an integration.
+Follow the [Vanilla JavaScript and TypeScript guide](reference/vanilla.md) to leave React out entirely. The [Vue and Svelte examples](reference/hosts.md) use host-owned text views. With npm 0.1.0 the site owns the math and Mermaid adapters. This branch adds optional React entries for host-supplied engines. Check [compatibility](reference/compatibility.md) before choosing an integration.
 
 ## Verify the archives and tutorial
 
 Follow the [test setup](CONTRIBUTING.md#test-your-change) in a trusted checkout. Run `python3 scripts/check.py --packages` for unit and archive checks or `python3 scripts/check.py` for the full browser and consumer journey. The full run replaces the browser clipboard.
 
-The [reference index](reference/index.md) includes expanded samples and declarations for developers and agents. Use [Context7](https://context7.com/hbx12/markflow) with library ID `/hbx12/markflow`. Check generated advice against the 0.1.0 reference.
+The [reference index](reference/index.md) includes expanded samples and declarations for developers and agents. Use [Context7](https://context7.com/hbx12/markflow) with library ID `/hbx12/markflow`. Check generated advice against the declarations for your installed version. The branch reference is a local preview.
 
 [Contributor checks](.github/workflows/checks.yml) skip private repositories. The workflow checks pull requests, pushes to main and manual runs. The [maintainer checklist](docs/maintainers.md) covers separate release decisions.
 

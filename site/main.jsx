@@ -87,6 +87,7 @@ function App() {
         <Stream theme={theme} t={t} compare={page==='compare'} reduced={reduced}/>
         {page==='compare' && <a className="edit-link" href="#play"><Icon name="code"/>{t('Compare your own Markdown in the playground','قارن نصّك في ساحة التجربة')} ↗</a>}
         <a className="edit-link" href="#experiments"><Icon name="pulse"/>{t('Explore live experiments','استكشف التجارب الحية')} <Icon name="arrow"/></a>
+        <a className="edit-link" href="#docs/preview"><Icon name="code"/>{t('Local preview','معاينة محلية')} <bdi dir="ltr">0.2.0-rc.0</bdi> ↗</a>
         {page==='home' && <Showcase t={t} theme={theme}/>}
       </>}
     </main>

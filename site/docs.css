@@ -130,3 +130,4 @@ main.wrap:has(.reader) { width:min(1350px,94%); }
   .reader :is(.compact-outline,#guide-links) a { padding-block:12px }
   .reader .find-row input { font-size:16px }
 }
+.preview-path { display:inline-block; color:var(--accent); font-size:14px; margin-bottom:16px }

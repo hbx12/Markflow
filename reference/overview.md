@@ -1,8 +1,10 @@
 # Overview
 
-Markflow 0.2.0-rc.0 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
 
 Markflow turns Markdown into a document you can inspect, update and render. Start with one complete reply, then replace the string with events as they arrive.
+
+[Candidate setup and feature map](preview.md) · unpublished 0.2.0-rc.0 archives only.
 
 ## Choose a path
 

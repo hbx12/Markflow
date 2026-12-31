@@ -1,6 +1,8 @@
 # @markflowjs/react
 
-Use React 19 with the matching Core peer. Import the optional stylesheet once in the host.
+**Unpublished 0.2.0-rc.0** · [Pack a standalone app](../../reference/preview.md) from this branch. For npm use [0.1.0](../../reference/start.md) and its matching declarations. Try Preview.jsx with @markflowjs/react/technical, /math and /mermaid. Supply trusted engines and retain source on failed loads. Use cancelView="markdown" to keep reading on cancellation.
+
+Use React ^18.3.1 or ^19 with Core exactly 0.2.0-rc.0 in this checkout. Import the optional stylesheet once in the host.
 
 ```jsx
 import React from 'react'

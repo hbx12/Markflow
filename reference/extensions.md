@@ -1,6 +1,6 @@
 # Extension registry
 
-Markflow 0.2.0-rc.0 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
 
 `createExtensions()` from `@markflowjs/react/extensions` returns an empty immutable registry. Keep the returned value after each add or replace. Spread registry.props into Markflow to install renderBlock and renderIcon.
 
@@ -92,3 +92,37 @@ Inspect registry.capabilities for immutable ID, kind and version entries. Share 
 For candidate builds call `registry.scope({allow:['trip.gate','trip:plane'],aliases:{'trip:plane':['طائرة']},locale:'ar',dir:'rtl',onAction})`. Spread scope.props on Markflow or compose via `technical({next:scope.props.renderBlock})` and pass the scoped renderIcon separately. Keep the scope stable per session. Only registered IDs may be allowed.
 
 Factories get optional host context as a second argument. Invoke `context?.request?.(value)` only from an explicit user gesture. The host receives the component ID and value and must authorize both. Call `scope.revoke()` before replacing the props or unmounting. It blocks future requests from stale callbacks without undoing existing work. Cancel pending operations separately. Re-render with a new scope and history true for literal component fences. Use ArchivedMessage for stored envelopes. This is a trusted factory contract, not a sandbox.
+
+## One reply only
+
+In the [archive app](preview.md), save **scope.mjs** and run `node scope.mjs`. Expect four true values. Register a validated ranking card and trophy, then change just the trophy in one reply by using local instead of base. Both aliases select the same icon. A duplicate alias throws. A missing registration retains the original label or component fence. If an optional icon import fails, keep the previous registry and do not grant the missing capability. Archive the source, never live callbacks. This SSR example disposes immediately. In the browser revoke on session teardown.
+
+**scope.mjs**
+
+~~~~js
+import { createElement as h } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
+import { createExtensions } from '@markflowjs/react/extensions'
+
+const trophy = {kind:'icon',id:'league:cup',version:1,source:'example'}
+const base = createExtensions()
+  .add({...trophy,render:() => h('span',null,'Cup')})
+  .add({kind:'component',id:'league.rank',version:1,source:'example',
+    parse:({rank}) => Number.isSafeInteger(rank) && rank > 0 ? {rank} : null,
+    render:({rank}) => h('strong',null,'Rank ',rank)})
+const local = base.replace({...trophy,render:() => h('b',null,'Gold')})
+const options = {allow:['league:cup','league.rank'],aliases:{'league:cup':['كأس','winner']}}
+const document = parseDocument(':icon[كأس, Winner]:\n\n~~~component\n' +
+  '{"component":"league.rank","version":1,"props":{"rank":2}}\n~~~')
+function show(registry, history=false) {
+  const scope = registry.scope({...options, history})
+  try { return renderToStaticMarkup(h(Markflow,{document,...scope.props})) }
+  finally { scope.revoke() }
+}
+console.log(show(base).includes('Cup'), show(local).includes('Gold'),
+  show(local).includes('Rank 2'), show(local,true).includes('league.rank'))
+~~~~
+
+To change only table headers, prefer host CSS such as `.reply [data-markflow-table] th { text-align: start }`. For different header markup handle the entire table in renderBlock and delegate other blocks to view(). There is no dedicated header slot. A custom table owns its copy and overflow controls. For block-specific composition see [technical slots](formats.md#return-links-and-slots).
