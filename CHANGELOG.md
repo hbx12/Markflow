@@ -2,6 +2,8 @@
 
 ## 0.2.0
 
+[GitHub release](https://github.com/hbx12/Markflow/releases/tag/v0.2.0) · [Upgrade and rollback](reference/preview.md#upgrade-and-rollback)
+
 - [Installation and source archives](reference/preview.md). React accepts React 18.3.1 or newer 18.x and React 19 with exactly Core 0.2.0. Reading after cancel is opt-in. Literal fallback remains the default.
 - Optional Core DOM mounts for formatted Markdown and reader projections for five restricted local message paths. Host frameworks and SDKs remain outside Core.
 - Optional technical and academic renderers, scoped capabilities and aliases, host-loaded math and Mermaid views. If you implement the TypeScript `Extensions` interface yourself, add `scope` and `capabilities` or use `createExtensions()`.

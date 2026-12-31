@@ -139,7 +139,7 @@ The 390 px cold Playground check recorded 773,932 decoded JavaScript bytes acros
 
 [The setup guide](../reference/preview.md) links npm installation, source checks and all experiment families. Run the pack command from this checkout. The full checker compares dry runs, actual tar paths and file bytes for Core (19 files), Data (18) and React (25). It checks all exported entry targets and the exact Core peer. The tutorial consumes the same three archives in a temporary Vite app, verifies SHA-512 against its lock, checks the scoped registry under SSR and validates report rows, projection data and two disconnected segments.
 
-The published 0.1.1 starters were checked separately from npm, including the strict TypeScript examples, chat, Vanilla, Vue and Svelte. The 0.2.0 tutorial runs SSR, calculations, formatted DOM and reader examples in both archive and registry modes.
+The 0.2.0 tutorial checks the same strict TypeScript examples, chat, SSR, calculations, formatted DOM, Vue, Svelte and reader fixtures in both archive and registry modes. The registry run uses exact npm versions without tarball substitution.
 
 A local Vite dev run recorded 14 script requests on opening Preview.jsx, 16 cumulative after the fraction and 30 after the flowchart. The browser checks loading order and output, not fixed counts or production bytes. Blocking KaTeX preserves the TeX source. The cold Playground result above is a separate production build measurement.
 
