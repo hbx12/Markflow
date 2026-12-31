@@ -141,9 +141,7 @@ export default function Docs({ t, lang, theme, slug, section }) {
     <Contents key={"outline-"+page.slug} {...{page,section:current,t}}/>
     <article key={page.slug}>
       <div className="guide-meta">
-        <span>{t(en,ar)} {['start','vanilla','hosts','chat'].includes(page.slug)
-          ? <bdi>npm 0.1.1</bdi>
-          : <bdi>{t('Source','المصدر')} <span dir="ltr">0.2.0</span></bdi>}</span>
+        <span>{t(en,ar)} <bdi dir="ltr">npm 0.2.0</bdi></span>
         <Copy value={page.markdown+'\n'} t={t} label={t('Copy Markdown','نسخ Markdown')}/>
       </div>
       {['overview','start','vanilla','hosts','dom'].includes(page.slug) &&

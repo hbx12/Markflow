@@ -1,8 +1,8 @@
 # Using Markflow 0.2.0
 
-Until all three 0.2.0 packages are available on npm, use [React 0.1.1](#docs/start) or [Vanilla](#docs/vanilla), or try the source archives below. Experiments use the version built into this site.
+For a first render choose [React](#docs/start) or [Core DOM](#docs/dom). For the full set of examples, create the standalone app below.
 
-## Install from npm once all three packages are available {#registry}
+## Install from npm {#registry}
 
 In an existing React app install matching versions together. Verify a single shared Core with npm ls @markflowjs/core.
 
@@ -10,13 +10,19 @@ In an existing React app install matching versions together. Verify a single sha
 
 [Formatted DOM and Web Components](#docs/dom) · [Display adapters and replay](#docs/readers) · [Local add-on](#docs/extensions/addon)
 
-## Install outside the checkout {#pack}
+## Standalone example app {#pack}
 
-Use the 0.2.0 checkout of hbx12/Markflow. With Node 24 and npm 11, save this as **preview.sh** outside the repository and run it with sh from the checkout root. It packs the three source directories into a fresh temporary app. Change into the printed directory. Check that npm lists a single shared Core 0.2.0. React and React DOM 18.3.1 also work as a pair for the tested hydration example.
+With Node 24 and npm 11, save **preview.sh** and run `sh preview.sh` from any folder. Change into the printed temporary directory. The script installs the three packages from npm with React and React DOM 19.3.1. Expect one shared Core 0.2.0.
 
 {{sample:preview.sh}}
 
-Keep your production lockfile separate. To roll back, restore the original app code, manifest and lockfile together and run npm ci. Never mix the 0.2.0 renderer with Core 0.1.1.
+## Upgrade and rollback {#upgrade}
+
+Keep the previous source, package.json and lockfile together. Upgrade all installed Markflow packages together. If you implement the TypeScript `Extensions` interface yourself, add scope and capabilities or use `createExtensions()`. Existing cancellation behavior stays literal unless you choose [reading mode](#docs/stream/reading).
+
+To roll back to 0.1.1, restore the app code, package.json and package-lock.json from before the upgrade, then run `npm ci` and `npm ls @markflowjs/core`. Expect one shared Core 0.1.1. Remove any imports added for 0.2.0. Never mix renderer and Core versions.
+
+For local source checks only, run `npm pack ./packages/core ./packages/data ./packages/react --ignore-scripts` from the matching checkout. Install the three resulting tarballs together in a separate app instead of changing production dependencies.
 
 ## Choose a family {#families}
 

@@ -1,6 +1,6 @@
 # Maintainer checklist
 
-Version 0.1.1 is published on npm. This source targets 0.2.0. Each transition below needs an explicit owner decision. A passing check grants no publishing authority.
+Version 0.2.0 is published on npm. Each transition below needs an explicit owner decision. A passing check grants no publishing authority.
 
 ## Before opening the repository
 

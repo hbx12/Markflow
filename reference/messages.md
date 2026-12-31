@@ -1,6 +1,6 @@
 # Sources & history
 
-Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
+Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
 
 Use `@markflowjs/react/message` for trusted message envelopes. The host defines IDs and supplies public display data. Treat each Markdown part as untrusted.
 

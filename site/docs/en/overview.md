@@ -2,13 +2,13 @@
 
 Markflow turns Markdown into a document you can inspect, update and render. Start with one complete reply, then replace the string with events as they arrive.
 
-[0.2.0 setup and feature map](#docs/preview) · Use source archives until all three packages are on npm.
+[Install 0.2.0 and explore the examples](#docs/preview) · [Upgrade and rollback](#docs/preview/upgrade)
 
 [Formatted DOM and Web Components](#docs/dom) · [Display adapters and replay](#docs/readers) · [Local add-on](#docs/extensions/addon)
 
 ## Choose a path {#paths}
 
-Version `0.1.1` is available on npm. Choose one setup below. Use [the editor](#play) for free-form input or [experiments](#experiments) for guided controls.
+Version `0.2.0` is available on npm. Choose one setup below. Use [the editor](#play) for free-form input or [experiments](#experiments) for guided controls.
 
 - [Start with React](#docs/start) for the optional UI.
 
@@ -28,7 +28,7 @@ For plain CommonMark, pair [commonmark and basic](#docs/react/basic). Add [copy 
 
 ## What you can rely on {#status}
 
-These guides cover source version **0.2.0** and use **0.1.1** for npm starters. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](#docs/compatibility) before integrating and [security](#docs/safety) before displaying model output.
+These guides cover the **0.2.0** npm packages. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](#docs/compatibility) before integrating and [security](#docs/safety) before displaying model output.
 
 ## Work with a coding assistant {#agents}
 

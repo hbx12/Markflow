@@ -1,12 +1,12 @@
 # React API
 
-Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
+Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
 
-Import `Markflow` from `@markflowjs/react`. It takes a required Document and returns a React element. Use React 19 with the matching Core peer. A raw Markdown string must go through [parseDocument](core.md#parsedocument) first.
+Import `Markflow` from `@markflowjs/react`. It takes a required Document and returns a React element. Use React `^18.3.1 || ^19.0.0` with the matching Core peer. A raw Markdown string must go through [parseDocument](core.md#parsedocument) first.
 
 ## Props and defaults
 
-Headless keeps React, semantic rendering and selection handling. It also omits the code header. Set `steps={false}` for static D2 instructions. [Choose labels and icons](diagram.md#step-diagrams) independently of copy labels. Basic only exposes document, headless, renderBlock and renderText in 0.1.1. Version 0.2.0 also accepts [cancelView](stream.md#keep-reading-after-cancel).
+Headless keeps React, semantic rendering and selection handling. It also omits the code header. Set `steps={false}` for static D2 instructions. [Choose labels and icons](diagram.md#step-diagrams) independently of copy labels. Basic only exposes document, headless, renderBlock and renderText and [cancelView](stream.md#keep-reading-after-cancel).
 
 - **headless** defaults to false. Set it to true to remove the wrapper and built-in copy controls. **copy** defaults to off. See [copy options](copy.md).
 

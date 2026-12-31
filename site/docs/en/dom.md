@@ -1,10 +1,10 @@
 # Formatted DOM without React
 
-**Requires 0.2.0.** The npm 0.1.1 [Vanilla](#docs/vanilla) and [Vue and Svelte](#docs/hosts) examples use host text mappings. Here one optional Core module mounts into a dedicated HTML element. No React, JSX, framework plugin or stylesheet is required.
+Mount formatted Markdown into an HTML element with `@markflowjs/core/dom`. No React, JSX or stylesheet is required. Compare [Vanilla](#docs/vanilla) and [Vue and Svelte](#docs/hosts) for host-controlled text rendering.
 
 ## Create the app {#install}
 
-With the 0.2.0 source save **dom.sh** outside the checkout. Run it with sh from the project root using Node 24 and npm 11. Change into the printed folder. This packs only Core. Use a fresh folder per example.
+With Node 24 and npm 11, run `sh dom.sh` and change into the printed folder. This installs only Core and the Vite development server. Use a fresh folder per example.
 
 {{sample:dom.sh}}
 

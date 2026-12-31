@@ -6,7 +6,7 @@
   <a href="README.ar.md" lang="ar" dir="rtl">العربية</a> ·
   <a href="https://hbx12.github.io/Markflow/">Website</a> ·
   <a href="https://hbx12.github.io/Markflow/#docs/start">Docs</a> ·
-  <a href="reference/index.md">Branch API reference</a> ·
+  <a href="reference/index.md">API reference</a> ·
   <a href="https://hbx12.github.io/Markflow/#play">Playground</a> ·
   <a href="#stream-your-first-reply">Quickstart</a> ·
   <a href="reference/chat.md">Build a chat</a> ·
@@ -17,25 +17,19 @@
 
 Markflow is a streaming Markdown engine for JavaScript and TypeScript. It keeps the source and the parsed document together as an AI chat reply arrives, even when a chunk ends halfway through a link or code fence.
 
-**0.1.1 on npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react) · [Try Core](#stream-your-first-reply)
+**0.2.0 on npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react) · [Try Core](#stream-your-first-reply)
 
 [![Weekly npm downloads for @markflowjs/core](https://img.shields.io/npm/dw/%40markflowjs%2Fcore?label=core%20downloads)](https://www.npmjs.com/package/@markflowjs/core)
 
-**Quick install for existing React 19 apps**
+**Quick install for React 18.3.1 or 19**
 
 ```sh
-npm install @markflowjs/core @markflowjs/react
+npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/react@0.2.0
 ```
 
-Core only: `npm install @markflowjs/core`. [Data](reference/data.md) is optional.
+Core only: `npm install --save-exact @markflowjs/core@0.2.0`. [Data](reference/data.md) is optional.
 
-**0.2.0 source** · Until all three 0.2.0 packages are available on npm, use 0.1.1 or try the archives in a separate app. Once available, install this version in a React app with the following command.
-
-```sh
-npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/data@0.2.0 @markflowjs/react@0.2.0
-```
-
-[Build a standalone app from the package archives](reference/preview.md) to try [formatted Markdown without React](reference/dom.md), [reader integrations and replay](reference/readers.md), [reading after cancel](reference/stream.md#keep-reading-after-cancel), [technical Markdown](reference/formats.md), [host extensions](reference/extensions.md), [math and Mermaid](reference/preview.md#math-on-demand) and [tables and plots](reference/preview.md#tables-and-plots).
+[Build a standalone app with npm](reference/preview.md) to try [formatted Markdown without React](reference/dom.md), [reader integrations and replay](reference/readers.md), [reading after cancel](reference/stream.md#keep-reading-after-cancel), [technical Markdown](reference/formats.md), [host extensions](reference/extensions.md), [math and Mermaid](reference/preview.md#math-on-demand) and [tables and plots](reference/preview.md#tables-and-plots).
 
 The examples use synthetic replies and need no model account.
 
@@ -86,7 +80,7 @@ Use **Node.js 24 and npm 11** in Bash or PowerShell. Start with Core alone in a 
 mkdir reply-demo
 cd reply-demo
 npm init -y
-npm install --save-exact @markflowjs/core@0.1.1
+npm install --save-exact @markflowjs/core@0.2.0
 ```
 
 Save this as `reply.mjs` in that folder and run `node reply.mjs`.
@@ -103,14 +97,28 @@ doc = applyInput(doc, { ...revision, kind: 'finish', seq: doc.seq + 1 })
 console.log(doc.phase, doc.source)
 ```
 
-Expect `finished البوابة **B4**`. The stars stay in the source. A Markdown renderer shows **B4** in bold. Use [snapshot events](reference/stream.md) if the transport repeats the full reply. Core reparses the accumulated text on accepted updates. Measure long replies in your own application.
+Expect `finished البوابة **B4**`. The stars stay in the source. A Markdown renderer shows **B4** in bold. Use [snapshot events](reference/stream.md) if the transport repeats the full reply. Core can reuse a stable prefix on append. Long paragraphs and snapshots can still require a full parse. Measure long replies in your own application.
+
+## Formatted Markdown without React
+
+In a browser module, mount once into a dedicated element and pass the latest document on each [stream update](reference/dom.md). Only Core is required.
+
+```js
+import { parseDocument } from '@markflowjs/core'
+import { mountMarkdown } from '@markflowjs/core/dom'
+
+const render = mountMarkdown(document.body.appendChild(document.createElement('article')))
+render(parseDocument('## Gate B4\n\nالبوابة **مفتوحة**'))
+```
+
+If you implement the TypeScript `Extensions` interface, add `scope` and `capabilities` or use `createExtensions()`. See [upgrade and rollback](reference/preview.md#upgrade-and-rollback).
 
 ## Arabic, RTL and custom rendering
 
-The 0.1.1 compatibility examples use all three packages in a browser project. Data is optional. The 0.1.1 renderer requires Core 0.1.1 and React 19.
+This example uses React 19 with matching Core and React renderer versions. Data is optional.
 
 ```sh
-npm install --save-exact @markflowjs/core@0.1.1 @markflowjs/data@0.1.1 @markflowjs/react@0.1.1 react@19 react-dom@19
+npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/data@0.2.0 @markflowjs/react@0.2.0 react@19 react-dom@19
 ```
 
 In the [React starter](reference/start.md), save this as `Reply.jsx` and render `<Reply />` from `main.jsx`. The host sets the reading direction and language. Paragraphs detect their own direction and code stays LTR.
@@ -142,13 +150,13 @@ Set panel, border, text, code and focus colors on the same parent. Omit `copy` o
 | Layer | What it owns | Where to start |
 | --- | --- | --- |
 | [Core](packages/core/README.md) | Immutable documents, revisions, stream events and cancellation | [API](reference/core.md) · [Document contract](docs/en/contract.md) |
-| [React](packages/react/README.md) | Optional React 19 view with an exact Core peer | [First render](reference/start.md) · [Copy controls](reference/copy.md) |
+| [React](packages/react/README.md) | Optional React 18.3.1 or 19 view with an exact Core peer | [First render](reference/start.md) · [Copy controls](reference/copy.md) |
 | [Data](packages/data/README.md) | Independent typed rows, projections, sorting and ratios | [Report example](reference/data.md) |
 | Your application | Theme, custom blocks, trusted actions, permissions and tool results | [Styles and headless mode](reference/styles.md) · [Safety](reference/safety.md) |
 
-In the [React starter](reference/start.md), render each updated document with `<Markflow document={doc} />`. For a custom DOM view, begin with `element.textContent = doc.source` and map supported blocks explicitly. Never grant action permissions from Markdown.
+In the [React starter](reference/start.md), render each updated document with `<Markflow document={doc} />`. For formatted browser output, call `mountMarkdown(element)` once and pass each updated document to the returned function. Use `element.textContent = doc.source` for a literal view. Never grant action permissions from Markdown.
 
-Follow the [Vanilla JavaScript and TypeScript guide](reference/vanilla.md) to leave React out entirely. The npm [Vue and Svelte examples](reference/hosts.md) use host text views. With npm 0.1.1 the site owns the math and Mermaid adapters. Version 0.2.0 adds optional React entries for host-supplied engines. Check [compatibility](reference/compatibility.md) before choosing an integration.
+For Vue and Svelte, choose [host text bindings](reference/hosts.md) or the [formatted DOM integration](reference/dom.md). Load `@markflowjs/react/math` and `@markflowjs/react/mermaid` with [host-supplied engines](reference/preview.md#math-on-demand) only when needed. See [compatibility](reference/compatibility.md).
 
 ## Verify the archives and tutorial
 

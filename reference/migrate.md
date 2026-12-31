@@ -1,6 +1,6 @@
 # Migration
 
-Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
+Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
 
 Keep the original renderer installed until you have verified the new view. Test the same Markdown, sequence and clipboard expectations in both paths.
 

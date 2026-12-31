@@ -3,7 +3,7 @@
   "url": "https://context7.com/hbx12/markflow",
   "public_key": "pk_OiqIii15EXuMvZwI5AxaM",
   "projectTitle": "Markflow",
-  "description": "Markflow 0.2.0 source reference with 0.1.1 npm starters for Markdown streams, framework-independent Core and Data, and the optional React renderer.",
+  "description": "Markflow 0.2.0 for streaming Markdown, framework-independent Core, optional DOM rendering, Data and React. Includes npm setup, TypeScript and RTL examples.",
   "folders": [
     "reference"
   ],
@@ -29,9 +29,9 @@
     "package-lock.json"
   ],
   "rules": [
-    "Install matching @markflowjs/core, @markflowjs/data and @markflowjs/react as needed. The verified npm baseline is 0.1.1.",
-    "For 0.2.0 APIs use matching source archives until all three 0.2.0 packages are available on npm. Use the documented public entry points. Match React to its exact Core peer.",
-    "Keep rendering and styling host-configurable. Preserve source text and RTL direction. For 0.1.1 Vue and Svelte use host text bindings. Core 0.2.0 offers Core DOM mounts and restricted display adapters. Never authorize actions from an SDK payload. Version 0.2.0 adds React math and Mermaid adapters. The host supplies trusted engines.",
+    "Use @markflowjs/core@0.2.0, @markflowjs/data@0.2.0 and @markflowjs/react@0.2.0 as needed. The React renderer requires its exact Core peer and React ^18.3.1 or ^19.0.0.",
+    "Use the documented package entry points. For formatted browser output without React use @markflowjs/core/dom. Vue and Svelte examples mount into host-owned containers. SDK adapters project data for display only.",
+    "Preserve source and RTL direction. Keep rendering and styling host-configurable. Load @markflowjs/react/math and @markflowjs/react/mermaid only with trusted host-supplied engines. Preserve the source on failure.",
     "Treat Markdown as data. Only a trusted host may authorize actions or supply tool results."
   ]
 }
