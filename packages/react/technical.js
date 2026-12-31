@@ -94,3 +94,23 @@ function notes({document,prefix,backLabel='Back to reference'}) {
     return null
   }
 }
+
+// Only single-node prose is eligible. Never reinterpret decoded escapes or entities.
+export function academic({citations = new Map(),next} = {}) {
+  const labels = new Map(citations)
+  return (text,raw,view)=>{
+    const fallback=()=>next?next(text,raw,view):view()
+    if (text!==raw||text.length>8192||text.includes(':icon[')) return fallback()
+    const pattern=/==([^=\r\n]{1,256})==|\^([^\s^]{1,48})\^|\[@([A-Za-z][\w.-]{0,63})\]/g
+    let start=0
+    const parts=[]
+    for (const match of text.matchAll(pattern)) {
+      const [,mark,power,key]=match
+      const content=mark??power??labels.get(key)
+      if (typeof content!=='string'||!content) continue
+      parts.push(text.slice(start,match.index),h(mark?'mark':power?'sup':'cite',{key:match.index},content))
+      start=match.index+match[0].length
+    }
+    return start?[...parts,text.slice(start)]:fallback()
+  }
+}

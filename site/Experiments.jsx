@@ -1,4 +1,4 @@
-import { technical } from '@markflowjs/react/technical'
+import { technical, academic } from '@markflowjs/react/technical'
 import React, { lazy, Suspense, useMemo, useState } from 'react'
 import { parseDocument, createDocument, applyInput } from '@markflowjs/core'
 import { Markflow } from '@markflowjs/react'
@@ -57,6 +57,7 @@ function Addon({id,doc,t,palette,radius}) {
 }
 
 function Result({id,text,t,palette,radius}) {
+  const [scholar,profile] = useState(false)
   const [tech,enable] = useState(false)
   const [common, dialect] = useState(false)
   const [headless,bare] = useState(false)
@@ -74,7 +75,7 @@ function Result({id,text,t,palette,radius}) {
   if (Host) return <Host key={id==='action'||id==='report'?text:id} {...{doc,text,t}}/>
   if (id==='math'||id==='mermaid') return <Addon {...{doc,id,t,palette,radius}}/>
   const options = {
-    markdown:[[common,dialect,'CommonMark'],[tech,enable,t('Technical','تقني')]],
+    markdown:[[common,dialect,'CommonMark'],[tech,enable,t("Technical","تقني")],[scholar,profile,t("Academic","أكاديمي")]],
     table:[[rtl,flip,'RTL']],
     diagram:[[custom,style,t('Graphics','الرسوم')]],
     styles:[[custom,style,t('Custom heading','عنوان مخصص')],[headless,bare,'Headless']],
@@ -95,6 +96,7 @@ function Result({id,text,t,palette,radius}) {
       <Markflow document={doc} steps={{locale:t('en','ar')}} headless={headless} copy={{locale:t('en','ar')}}
         renderIcon={id==='diagram' && !custom?null:undefined}
         renderDiagram={id==='diagram' && !custom?null:undefined}
+        renderText={id==="markdown"&&scholar ? academic({citations:new Map([["demo",t("Example source","مصدر تجريبي")]])}) : undefined}
         renderBlock={id==='markdown' && tech ? technical({alerts:true,tabs:true,footnotes:{document:doc,prefix:'mf-example',
           backLabel:t('Back to reference','عودة إلى المرجع')}}) : id==='styles' && custom?(block,view)=>block.kind==='heading'
           ? <div className="xp-pass"><Icon name="globe"/>{view()}</div>:view():undefined}/>

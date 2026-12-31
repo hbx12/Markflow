@@ -7,6 +7,26 @@ const square = a=>Array.isArray(a) && a.length>0 && a.length<=8 && [...a].every(
 
 export function calculate(engine, request) {
   try {
+    if (request.op==='fraction') {
+      const {numerator,denominator}=request
+      if (![numerator,denominator].every(Number.isSafeInteger)||!denominator) return null
+      return engine.fraction(numerator,denominator).toFraction()
+    }
+    if (request.op==='deviation') {
+      const {values,population}=request
+      if (!Array.isArray(values)||values.length>4096||values.length<2||![...values].every(scalar)||
+          typeof population!=='boolean') return null
+      const sd=engine.std(values,population?'uncorrected':'unbiased')
+      return Number.isFinite(sd)?sd:null
+    }
+    if (request.op==='integral') {
+      const {coefficients,min,max}=request
+      if (!Array.isArray(coefficients)||!coefficients.length||coefficients.length>33||
+          ![...coefficients,min,max].every(scalar)) return null
+      const area=x=>coefficients.reduceRight((sum,v,i)=>sum*x+v/(i+1),0)*x
+      const result=area(max)-area(min)
+      return Number.isFinite(result)?result:null
+    }
     if (request.op==='convert') {
       const {value,from,to} = request
       if (!scalar(value) || !units.has(from) || !units.has(to)) return null
@@ -25,9 +45,23 @@ export function calculate(engine, request) {
     const {matrix,op} = request
     if (!square(matrix)) return null
     const a = matrix.map(row=>[...row])
+    if (op==='multiply') {
+      if (!square(request.right)||request.right.length!==a.length) return null
+      const product=engine.multiply(a,request.right)
+      return square(product)?product:null
+    }
     const det = engine.det(a)
     if (!Number.isFinite(det)) return null
     if (op==='determinant') return det
+    if (op==='solve' && det!==0) {
+      const {rhs}=request
+      if (!Array.isArray(rhs)||rhs.length!==a.length||![...rhs].every(scalar)) return null
+      const solution=engine.lusolve(a,rhs)
+      if (!Array.isArray(solution)||solution.length!==a.length||
+          !solution.every(row=>Array.isArray(row)&&row.length===1&&scalar(row[0]))) return null
+      return a.every((row,i)=>Math.abs(row.reduce((sum,v,j)=>sum+v*solution[j][0],0)-rhs[i])<=
+        1e-8*Math.max(1,Math.abs(rhs[i]))) ? solution : null
+    }
     if (op!=='inverse' || det===0) return null
     const inverse = engine.inv(a)
     if (!square(inverse)) return null

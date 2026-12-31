@@ -47,3 +47,13 @@ test('capability metadata is immutable and contains no factories or origin detai
   assert.deepEqual(child.capabilities,[{id:'app:plane',kind:'icon',version:1}])
   assert.throws(()=>{ child.capabilities[0].version = 2 })
 })
+
+import {academic} from '@markflowjs/react/technical'
+test('academic markers require opt-in prose and a host citation map',()=>{
+  const document=parseDocument('==Note== x^2^ [@demo] [@unknown] `==code==` [x^2^](/docs)')
+  assert.doesNotMatch(html(h(Markflow,{document})),/<cite>|<mark>|<sup>/)
+  const output=html(h(Markflow,{document,renderText:academic({citations:new Map([['demo','<Research>']])})}))
+  assert.match(output,/<mark>Note<\/mark> x<sup>2<\/sup> <cite>&lt;Research&gt;<\/cite> \[@unknown\]/)
+  assert.match(output,/==code==/)
+  assert.match(output,/>x\^2\^<\/a>/)
+})

@@ -66,3 +66,17 @@ test('distribution and financial transforms have defined domains',()=>{
   for (const kind of ['column','bar','line','step','area','scatter','pie','donut','funnel','radial','treemap'])
     assert.equal(chartOptions([{id:'invalid',amount:NaN}],'amount',kind),null)
 })
+
+import {rowWindow,exportCSV} from '@markflowjs/data/tables'
+test('fixed-height window and spreadsheet-safe export',()=>{
+  const rows=Array.from({length:50000},(_,i)=>({id:String(i)}))
+  const view=rowWindow(rows,{top:40000,height:200,rowHeight:40,overscan:1})
+  assert.equal(view.offset,999)
+  assert.equal(view.rows.length,7)
+  assert.equal(view.after+view.before+7*40,2000000)
+  assert.equal(rowWindow(rows,{top:3e6,height:200,rowHeight:40}).rows.at(-1).id,'49999')
+  assert.throws(()=>rowWindow(rows,{top:0,height:3,rowHeight:0}))
+  assert.equal(exportCSV([{id:'=1',note:'"عربي"',n:-2}],['id','note','n']),
+    '"id","note","n"\r\n"\'=1","""عربي""","-2"')
+  assert.throws(()=>exportCSV(rows,['absent']))
+})

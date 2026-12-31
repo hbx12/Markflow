@@ -32,3 +32,42 @@ export function editCell(dataset, { revision, id, field, value }, approve) {
   })
   return approve(dataset,candidate) === true ? candidate : dataset
 }
+
+// Fixed-height virtualization over a host-owned, already filtered and sorted view.
+export function rowWindow(rows,{top,height,rowHeight,overscan=3}) {
+  if (!Array.isArray(rows)||![top,height,rowHeight].every(Number.isFinite)||top<0||height<=0||
+      rowHeight<1||height>1000*rowHeight||!Number.isSafeInteger(overscan)||overscan<0||overscan>100||
+      !Number.isSafeInteger(Math.ceil(rows.length*rowHeight))) throw RangeError('Invalid viewport')
+  const size=rows.length*rowHeight
+  const start=Math.min(top,Math.max(0,size-height))
+  const offset=Math.max(0,Math.floor(start/rowHeight)-overscan)
+  const end=Math.min(rows.length,Math.ceil((start+height)/rowHeight)+overscan)
+  return {offset,before:offset*rowHeight,after:size-end*rowHeight,rows:rows.slice(offset,end)}
+}
+
+// Text cells with formula prefixes get an apostrophe. Prefer JSON for lossless exchange.
+export function exportCSV(rows,fields) {
+  if (!Array.isArray(rows)||rows.length>100000||!Array.isArray(fields)||!fields.length||
+      fields.length>128||new Set(fields).size!==fields.length||![...fields].every(k=>typeof k==='string'&&k))
+    throw RangeError('Invalid CSV selection')
+  let remaining=4000000
+  function cell(value) {
+    if (value!==null && typeof value!=='string' && !Number.isSafeInteger(value)) throw TypeError('Invalid cell')
+    const text=String(value??'')
+    const prefix=typeof value==='string'&&/^(?:\s*[=+@\-]|[\t\r\n])/.test(text)?"'":''
+    if (text.length>remaining) throw RangeError('CSV limit')
+    const result='"'+prefix+text.replaceAll('"','""')+'"'
+    remaining-=result.length+1
+    if (remaining<0) throw RangeError('CSV limit')
+    return result
+  }
+  const output=[fields.map(cell).join(',')]
+  for (const row of rows) {
+    remaining--
+    output.push(fields.map(field=>{
+      if (!Object.hasOwn(row,field)) throw TypeError('Missing cell')
+      return cell(row[field])
+    }).join(','))
+  }
+  return output.join('\r\n')
+}

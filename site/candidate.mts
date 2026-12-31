@@ -19,5 +19,14 @@ if (!chartOptions(tablePage(updated).rows,'n','column') || updated.rows[0].n !==
 
 import { calculate } from '@markflowjs/data/math'
 import { projectChart, chartRegistry } from '@markflowjs/data/charts'
-if (chartRegistry().length!==48 || !projectChart([{id:'x',value:30}],'gauge') ||
+if (chartRegistry().length!==53 || !projectChart([{id:'x',value:30}],'gauge') ||
     typeof calculate!=='function') throw Error('Missing optional modules')
+
+import { plotSpec, plotRegistry } from '@markflowjs/data/plots'
+import { layoutRegistry } from '@markflowjs/data/layouts'
+import { rowWindow, exportCSV } from '@markflowjs/data/tables'
+import { academic } from '@markflowjs/react/technical'
+if (plotRegistry().length!==53 || layoutRegistry().length!==19 ||
+    !plotSpec([[2,1,4]],'bullet') || !academic() ||
+    exportCSV(rowWindow(data.rows,{top:0,height:120,rowHeight:24}).rows,['id'])!=='"id"\r\n"x"')
+  throw Error('Optional gallery contract failed')

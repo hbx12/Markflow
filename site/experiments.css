@@ -20,7 +20,7 @@
 .xp-title button,.xp-controls button,.xp-controls label { border:1px solid var(--border); border-radius:8px; background:var(--panel) }
 .xp-controls { flex-wrap:wrap; margin-bottom:17px; font-size:14px; gap:7px }
 .xp-controls label { min-height:42px; padding-inline:10px; cursor:pointer }
-.xp-controls input { accent-color:var(--accent); width:16px; height:16px; margin:0 }
+.xp-controls input[type=checkbox] { accent-color:var(--accent); width:16px; height:16px; margin:0 }
 .xp-controls small { margin-inline-start:auto }
 .xp-controls button:disabled { opacity:.5; cursor:default }
 .xp-panes { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr); border-radius:14px; border:1px solid var(--border); background:var(--panel) }
@@ -90,3 +90,6 @@ mark.xp-gate { color:var(--pink); border-style:solid }
   border-radius:8px; margin-block:.6rem; box-sizing:border-box
 }
 .xp-result .xp-lab,.xp-result .xp-calc { margin-block:1rem; min-width:0 }
+.xp-window [role=row] { display:grid; grid-template-columns:2fr 1fr 1fr; align-items:center; height:40px; border-bottom:1px solid var(--border); box-sizing:border-box }
+.xp-window input,.xp-controls input[type=number] { background:var(--panel); color:var(--fg); padding:8px; max-width:8em; border:1px solid var(--border); border-radius:8px }
+.xp-lab svg[data-layout] { display:block; width:100% }

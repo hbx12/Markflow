@@ -31,3 +31,7 @@ Source candidate only. Pass `technical({alerts:true, tabs:true, next:renderBlock
 ## Return links and slots {#notes}
 
 Enable Technical in [Markdown](#experiments/markdown) with CommonMark unchecked. Pass `technical({footnotes:{document:doc,prefix:'reply7'},alerts:true,slots:{alert:(block,view)=>view()}})`. Recreate the renderer with each document snapshot. Use a unique stable prefix per message. Two references like A[^n] and B[^n] followed after a blank line by a definition starting with [^n]: produce two return links. Hosts using hash routing should handle note link clicks locally. Alert and tabs slots receive a trusted fallback. They never accept a component name from Markdown.
+
+## Academic text {#academic}
+
+Enable Academic in [Markdown](#experiments/markdown) or set renderText to `academic({citations:new Map([['demo','Example source']])})` from `@markflowjs/react/technical`. Try `==result== x^2^ [@demo]`. Highlight, superscript and a host-supplied citation label apply within one plain text node up to 8192 characters. Unknown references stay literal. Escaped or decoded nodes keep the default rendering. This does not fetch sources or generate a bibliography.

@@ -10,3 +10,7 @@ The five semantic SVG icons and step controls use geometry drawn for Markflow wi
 The site optionally loads Apache ECharts 6.0.0 for reports. Keep [chart notices](site/public/chart-notices.txt) with the site. No chart engine is bundled in Data.
 
 The optional calculator uses mathjs 15.1.1. Distribute the [math notices](site/public/math-notices.txt) with the site. The Data package takes a trusted backend as an argument.
+
+The scientific gallery loads Plotly.js 3.3.1 on demand. Distribute its [MIT notice](site/public/plotly-license.txt) with the site.
+
+Optional SVG layouts use D3 7.9.0 and d3-hexbin 0.2.2. Include the [layout notices](site/public/layout-notices.txt) when redistributing the site.

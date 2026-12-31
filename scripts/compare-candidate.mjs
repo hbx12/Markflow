@@ -11,6 +11,16 @@ import {build} from 'esbuild'
 import {gzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 
+for (const name of ['core', 'react', 'react/basic', 'data', 'data/plots', 'data/layouts']) {
+  const result = await build({
+    stdin: {contents: 'export * from "@markflowjs/' + name + '"', resolveDir: process.cwd()},
+    metafile: true, bundle: true, write: false, external: ['react', 'react-dom'], format: 'esm'
+  })
+  for (const file of Object.keys(result.metafile.inputs)) {
+    assert.doesNotMatch(file.replaceAll('\\','/'), /node_modules\/(?:echarts|plotly.js-dist-min|mathjs|d3(?:-[^/]+)?|katex|shiki|mermaid|@mermaid-js)\//, name + ': ' + file)
+  }
+}
+
 const source = '## مرحبا Tokyo\n\nUse **build** at `src/chat.tsx`.\n\n- one\n- اثنان\n\n'.repeat(6)
 const id = {messageId:'demo',generation:1}
 const md = new MarkdownIt()

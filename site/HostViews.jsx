@@ -8,11 +8,17 @@ import { MessageView, ArchivedMessage, snapshotMessage } from '@markflowjs/react
 import { createDataset, ratioOfSums, projectRows } from '@markflowjs/data'
 import { Copy } from './ui.jsx'
 
+const WindowTable = React.lazy(()=>import("./WindowTable.jsx"))
+const LayoutLab = React.lazy(()=>import("./LayoutLab.jsx").catch(()=>({default:({t})=><p role="status">{t("D3 unavailable","تعذر تحميل D3")}</p>})))
+const PlotLab = React.lazy(()=>import("./PlotLab.jsx").catch(()=>({default:({t})=><p role="status">{t("Plotly unavailable","تعذر تحميل Plotly")}</p>})))
 const Explorer = React.lazy(()=>import('./ChartExplorer.jsx'))
 const Chart = React.lazy(()=>import("./ReportChart.jsx").catch(()=>({default:()=>null})))
 const kinds = ['column','bar','line','step','area','scatter','pie','donut','funnel','radial','treemap']
 
 export function Report({text,t}) {
+  const [windowed,toggleWindow] = useState(false)
+  const [layouts,showLayouts] = useState(false)
+  const [plots,load] = useState(false)
   const [explore,open] = useState(false)
   const [kind, choose] = useState('')
   const [filter, select] = useState('')
@@ -52,6 +58,12 @@ export function Report({text,t}) {
     <button type="button" aria-expanded={explore} onClick={()=>open(!explore)}>
       {t('Chart datasets','بيانات الرسوم')}</button>
     {explore && <React.Suspense fallback={null}><Explorer t={t}/></React.Suspense>}
+    <button type="button" aria-expanded={plots} onClick={()=>load(!plots)}>{t("Scientific plots","رسوم علمية")} · Plotly</button>
+    {plots && <React.Suspense fallback={null}><PlotLab t={t}/></React.Suspense>}
+    <button type="button" aria-expanded={layouts} onClick={()=>showLayouts(!layouts)}>{t("Layouts","تخطيطات")} · D3</button>
+    {layouts && <React.Suspense fallback={null}><LayoutLab t={t}/></React.Suspense>}
+    <button type="button" aria-expanded={windowed} onClick={()=>toggleWindow(!windowed)}>{t("Virtual table","جدول افتراضي")}</button>
+    {windowed && <React.Suspense fallback={null}><WindowTable t={t}/></React.Suspense>}
     <div className="xp-metric">
       <small>{t('Average per order','متوسط الطلب')}</small>
       <output>{result.status==='ready'?result.decimal:result.status==='zero-denominator'

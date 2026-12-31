@@ -18,11 +18,11 @@ Keep all three versions together. Store the previous lock and manifest for rollb
 
 | Area | Candidate evidence | Limits and next acceptance check |
 | --- | --- | --- |
-| CommonMark, GFM, RTL | Core and React suites, live copied tables and mixed CRLF code, stable selection on close | No claim of full spec coverage. Repeated GFM backlinks are opt-in. Validate citations and dialect conflict handling before adding academic profiles. |
-| [Technical](../reference/formats.md) | Optional note landmarks, repeated footnote links, keyboard panels, host-approved standalone HTTPS images. Toggle Technical in the Markdown experiment. | No automatic image requests in default renderer. Missing wiki, grid tables, rich tab content, MDX and alternate dialect profiles. |
-| [Math and flowcharts](../reference/diagram.md) | Browser checks for fractions, invalid TeX, blocked directives, theme changes and stale diagrams. Site injects KaTeX and Mermaid into package components. | Filtered MathML output only. Optional mathjs adapter for bounded derivatives, unit conversion, square determinants and inverse checks. No arbitrary MathML input, general CAS or unrestricted graph language. |
-| [Data](../reference/data.md) | 10,000-row page, grouping, selected JSON export, immutable local approval and rollback. Coefficient editing, polynomial derivative and sampling with domain checks. | In-memory scans and paging, no virtual grid or server changes. No expression evaluation. |
-| Charts | 11 single-field views plus 48 structured projections. ECharts 6 SVG SSR and browser smoke. | 59 of 136 targets. The other 77 remain unsupported. No Plotly or Vega-Lite adapter. |
+| CommonMark, GFM, RTL | Core and React suites, live copied tables and mixed CRLF code, stable selection on close | No claim of full spec coverage. Repeated GFM backlinks are opt-in. Academic is a single-node text transform for marks, superscripts and host-resolved citations. No bibliography or cross-node parsing. |
+| [Technical](../reference/formats.md) | Optional note landmarks, repeated footnote links, keyboard panels, host-approved standalone HTTPS images. Toggle Technical in the Markdown experiment. | No automatic image requests in default renderer. Missing wiki, grid tables, rich tab content and MDX. |
+| [Math and flowcharts](../reference/diagram.md) | Browser checks for fractions, invalid TeX, blocked directives, theme changes and stale diagrams. Site injects KaTeX and Mermaid into package components. | Filtered MathML output only. Optional mathjs adapter for bounded derivatives, unit conversion, square matrix products, solves, determinants, inverse checks, fractions and sample/population deviation. Polynomial definite integrals use coefficients. No arbitrary MathML input, general CAS or unrestricted graph language. |
+| [Data](../reference/data.md) | 10,000-row virtual table, filtering, grouping, paging, CSV and selected JSON export, immutable local approval and rollback. Coefficient editing, polynomial derivative and sampling with domain checks. | Fixed row height only. Filtering, sorting and export still process in-memory rows. No server changes. No expression evaluation. |
+| Charts | 136 distinct example projections across ECharts, Plotly and D3. See the fixture matrix below. | 3D requires WebGL. No arbitrary chart options, universal dataset support or Vega-Lite adapter. |
 | [Registry](../reference/extensions.md) | Immutable capability descriptions, alert and tab slots, trusted alias groups with Arabic labels, collision rejection, existing host callbacks and headless rendering | No dynamic imports from content. Keep tools and actions on trusted channels. |
 | [SDK](../reference/sdk.md) | Text projection ignores non-text parts and stale generations. Existing AI SDK 7.1.20 fixture uses the real reader. | No live provider calls, generalized UI protocol or automatic tool execution. |
 | Frameworks | React 19.3.1 browser and SSR, 18.3.1 SSR smoke. Framework-free Vanilla, Vue and Svelte samples | React 18 hydration and browser parity unverified. Vue and Svelte are host examples only. |
@@ -34,26 +34,32 @@ For manual acceptance, use VoiceOver in Safari on a Mac with keyboard navigation
 
 ## Structured chart coverage
 
-Each name below selects a distinct projection. The 11 single-field options consume filtered report rows. The other 48 have independent editable fixtures in **Reports → Chart datasets**. Inspect [field schemas](../packages/data/charts.js), [sample data](../site/chartSamples.js) and [SSR checks](../site/check_charts.mjs). The browser checks that SVG appears, not pixel accuracy. All geo examples use a synthetic rectangle and a host-supplied map. The numeric bounds are 500 rows and absolute inputs up to 10¹² for structured projections. Numeric labels are category IDs unless a numeric axis is explicitly defined.
+Count one key per implemented example projection, including variants. This is fixture coverage, not 136 independent rendering engines or exhaustive validation of every dataset. In **Reports** use the amount selector for 11 single-field views, then open the three independent editors:
 
-| Family | Covered / target | Implemented keys | Gaps include |
+- [53 structured ECharts options](../site/chartSamples.js) accept up to 500 object rows with unique IDs. ECharts 6 SVG SSR checks inspect the series and visible marks. Maps use synthetic regions, prelocated points and one-degree cluster bins.
+- [53 Plotly specifications](../site/plotSamples.js) accept up to 256 numeric tuples. [PlotLab](../site/PlotLab.jsx) loads Plotly 3.3.1 on demand (about 1.38 MB gzip including the panel in this site build). Do not assume SSR support. The Chromium check inspects marks and samples colored pixels for WebGL traces.
+- [19 D3 layouts](../site/layoutExamples.js) accept up to 128 tuples. The host supplies D3 7.9.0 and d3-hexbin 0.2.2. Inspect the generated paths and labels without a DOM. The browser check measures SVG paths.
+
+[Projection tests](../site/check_charts.mjs) reject invalid data and check representative values including mesh indexes, cohort retention, reversals, tree totals and geographic bin counts. These tests do not certify statistical or financial accuracy for production use.
+
+| Family | Covered / target | Implemented keys | Scope |
 | --- | --- | --- | --- |
-| Category | 10 / 14 | column, bar, grouped, stacked, percent, diverging, cleveland, slope, bump, radial | lollipop, dumbbell, bullet, range |
-| Trends | 9 / 16 | line, multiLine, step, area, stackedArea, normalizedArea, sparkline, control, run | seasonal subseries, uncertainty bands |
-| Distributions | 8 / 17 | histogram, kde, box, ecdf, qq, pp, agreement, survival | violin, forest, uncertainty bars |
-| Relationships | 7 / 14 | scatter, bubble, parallel, radar, polar, heatmap, bubbleMatrix | density, scatter matrix, contours |
-| Composition | 7 / 15 | pie, donut, treemap, sunburst, tree, radialTree, pyramid | packing, sets and clustering |
-| Networks | 4 / 12 | sankey, dag, adjacency, circular | force, chord and edge bundling |
-| Geography | 2 / 11 | geoSymbols, route | regional measures and geographic bins |
-| Operations | 4 / 13 | funnel, pareto, gauge, progress | interval and scheduling views |
-| Finance | 6 / 9 | candlestick, volume, depth, drawdown, bollinger, yieldCurve | OHLC bars, Renko and point-and-figure |
-| Scientific | 2 / 15 | waveform, phase | 3D surfaces, fields and spectra |
+| Category | 14 / 14 | column, bar, grouped, stacked, percent, diverging, cleveland, slope, bump, radial, lollipop, dumbbell, range, bullet | Bullet uses one target and maximum. |
+| Trends | 16 / 16 | line, multiLine, step, area, stackedArea, normalizedArea, sparkline, control, run, streamgraph, horizon, seasonal, calendar, spiral, fan, band | Seasonal needs complete periods. Fan uses five ordered quantiles. |
+| Distributions | 17 / 17 | histogram, kde, box, ecdf, qq, pp, agreement, survival, violin, swarm, strip, ridge, raincloud, stemLeaf, rug, forest, errors | Supply forest intervals. Stem-and-leaf accepts integers 0–999. |
+| Relationships | 14 / 14 | scatter, bubble, parallel, radar, polar, heatmap, bubbleMatrix, hexbin, density, splom, correlation, ternary, marginal, contour | Correlation and scatter matrix take three features. |
+| Composition | 15 / 15 | pie, donut, treemap, sunburst, tree, radialTree, pyramid, waffle, icicle, packing, mosaic, marimekko, dendrogram, upset, venn | Two sets for Venn, three for UpSet. Supply dendrogram structure. |
+| Networks | 12 / 12 | sankey, dag, adjacency, circular, alluvial, chord, force, arc, bipartite, parallelSets, bundle, hive | Three stages for alluvial and parallel sets. |
+| Geography | 11 / 11 | geoSymbols, route, choropleth, dotDensity, geoHeat, flow, isoline, cartogram, tileMap, clusters, geoHex | Equirectangular bins, rectangular cartogram and caller-defined tiles. |
+| Operations | 13 / 13 | funnel, pareto, gauge, progress, waterfall, gantt, timeline, swimlane, cohort, event, latency, flame, interval | Provide timings and cohort summaries. |
+| Finance | 9 / 9 | candlestick, volume, depth, drawdown, bollinger, yieldCurve, ohlc, renko, pointFigure | Fixed box, close prices anchored at first observation. Two-box Renko and three-box point-and-figure reversal. |
+| Scientific | 15 / 15 | waveform, phase, surface, points3d, line3d, mesh, iso, volume3d, quiver, cone, streamtube, streamlines, spectrogram, slice, complex | Supply spectral power and sampled fields. Mesh takes triangle triples. |
 
 Control limits, quartiles, ranks, hierarchy indexes and histogram counts are supplied by the caller. Phase plots connect paired states in input order and do not solve differential equations. Waveforms require ordered sample times. The graph and map fixtures demonstrate constrained rendering only. Open the [Data guide](../reference/data.md) for statistical definitions.
 
 ## Reproduce the measurements
 
-The comparison table below records the first candidate snapshot at `4500567`. It predates the structured charts and calculator. Reproduce those numbers from that revision only.
+Measured from the candidate archives with all three chart editors implemented. The script first checks esbuild input graphs for heavy engine imports in Core, React, React Basic, Data, plots and layouts.
 
 Copy [compare-candidate.mjs](../scripts/compare-candidate.mjs) beside the consumer manifest and run:
 
@@ -73,11 +79,11 @@ Linux Node 24.22.3, one warmup and three measured runs, medians. Identical Arabi
 
 | Task | 9 / 72 units, ms | Heap change, bytes (9 / 72) | Raw / gzip JS bytes |
 | --- | ---: | ---: | ---: |
-| Markflow Core + React | 34.2 / 8.7 | 6403536 / 6397096 | 106028 / 32858 |
-| Streamdown | 206.0 / 38.9 | 23667880 / 30551752 | 655294 / 202315 |
-| react-markdown | 42.9 / 8.6 | 6767440 / 6785816 | 120620 / 37243 |
-| markdown-it | 1.9 / 0.6 | 2204592 / 312536 | 147549 / 52501 |
-| streaming-markdown | 0.2 / 0.1 | 56896 / 39792 | 15084 / 4405 |
+| Markflow Core + React | 38.8 / 12.3 | 6150560 / 6393456 | 106090 / 32882 |
+| Streamdown | 232.3 / 36.1 | 14070480 / 30073472 | 655294 / 202315 |
+| react-markdown | 41.7 / 10.1 | 6675192 / 6757552 | 120620 / 37243 |
+| markdown-it | 2.6 / 0.8 | 1850512 / 315168 | 147549 / 52501 |
+| streaming-markdown | 0.3 / 0.2 | 45104 / 39792 | 15084 / 4405 |
 
 Heap change is sampled immediately after processing relative to forced GC before each run. It includes temporary allocations and varies with GC. It is neither peak nor retained memory. Bundle sizes export root entries with esbuild minification, React and React DOM external, no CSS or optional engines. The site runs a separate interactive Streamdown comparison with its code plugin. Cross-library cancellation, selection retention, URL policy and assistive technology still need matched browser trials.
 

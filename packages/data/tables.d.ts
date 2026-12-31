@@ -12,3 +12,7 @@ export function tablePage(dataset: Dataset, options?: {
 export function editCell(dataset: Dataset, change: {
   revision:number, id:string, field:string, value:Row[string]
 }, approve: (original:Dataset, candidate:Dataset) => boolean): Dataset
+export function rowWindow<T extends Row>(rows: readonly T[], options: {
+  top:number; height:number; rowHeight:number; overscan?:number
+}): {offset:number; before:number; after:number; rows:T[]}
+export function exportCSV(rows:readonly Row[], fields:readonly string[]): string

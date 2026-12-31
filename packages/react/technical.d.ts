@@ -8,3 +8,7 @@ export function technical(options?: {
   image?: (absoluteHTTPS: string) => boolean
   next?: Renderer
 }): Renderer
+export function academic(options?: {
+  citations?: ReadonlyMap<string,string>
+  next?: MarkflowProps['renderText']
+}): NonNullable<MarkflowProps['renderText']>

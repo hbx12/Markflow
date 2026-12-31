@@ -21,7 +21,7 @@ export default function ChartExplorer({t}) {
         edit(seed(item))
       }}>{catalog.map(row=><option key={row.kind}>{row.kind}</option>)}</select>
     </label>
-    <p>{t('Independent synthetic examples. The map is a test rectangle.','أمثلة اصطناعية مستقلة. الخريطة مستطيل تجريبي.')}</p>
+    <p>{t('Independent synthetic examples. Four synthetic test regions.','أمثلة اصطناعية مستقلة. أربع مناطق تجريبية.')}</p>
     <textarea dir="ltr" aria-label={t('Chart JSON','بيانات الرسم')} value={text} maxLength={32000}
       onChange={event=>edit(event.target.value)}/>
     <button type="button" onClick={()=>edit(seed(entry))}>{t('Reset rows','استعادة الصفوف')}</button>

@@ -50,6 +50,12 @@ def experiments(page, base):
     expect(result.locator("aside")).to_be_focused()
     result.locator('[role="doc-backlink"]').last.press("Enter")
     expect(result.locator('[role="doc-noteref"]').last).to_be_focused()
+    page.get_by_label("Academic").check()
+    editor.fill("==Note== x^2^ [@demo] [@unknown]")
+    expect(result.locator("mark")).to_have_text("Note")
+    expect(result.locator("cite")).to_have_text("Example source")
+    expect(result.locator("sup")).to_have_text("2")
+    expect(result).to_contain_text("[@unknown]")
     search = find(".xp-index input")
     search.fill("Tables & direction")
     search.press("Enter")
@@ -117,12 +123,28 @@ def experiments(page, base):
             expect(output).to_have_text("cos(x) + 2 * x")
             click("Convert")
             expect(output).to_have_text("5000")
+            click("Solve")
+            expect(output).to_have_text("[[2],[1]]")
+            click("Fraction")
+            expect(output).to_have_text("3/4")
+            click("Integral")
+            expect(output).to_have_text("9")
             click("Inverse")
             expect(output).to_have_text("[[0.5,0],[0,0.25]]")
             click("Calculator")
             result.locator("details summary").click()
             expect(result.locator("details p")).to_contain_text("[0,2]")
-            result.locator("details input").fill("[]")
+            page.get_by_label("Minimum x").fill("0")
+            page.get_by_label("Derivative (dashed)").check()
+            curves = result.locator("details polyline")
+            expect(curves).to_have_count(2)
+            assert curves.last.evaluate("p=>p.points.getItem(100).y") == -50
+            assert curves.first.evaluate("p=>p.points.getItem(0).y") == 12.5
+            page.get_by_label("Maximum x").fill("0")
+            expect(result.get_by_role("alert")).to_be_visible()
+            page.get_by_label("Maximum x").fill("2")
+            expect(curves).to_have_count(2)
+            page.get_by_label("Coefficients, constant first").fill("[]")
             expect(result.get_by_role("alert")).to_be_visible()
             result.locator("details summary").click()
         else:
@@ -153,7 +175,7 @@ def experiments(page, base):
             expect(image).to_have_count(0)
             expect(result).to_contain_text("Unsupported")
             click("Restore sample")
-        result.locator("input[type=checkbox]").uncheck()
+        result.get_by_role("checkbox",name="Optional adapter").uncheck()
         expect(result.locator("pre")).to_have_text(editor.input_value())
         click(unsupported)
         expect(result).to_contain_text("Unsupported")
@@ -174,13 +196,72 @@ def experiments(page, base):
     assert json.loads(clipboard(result.locator(".cap button"))) == [{"id":"Riyadh","amount":100,"orders":1}]
     click("Chart datasets")
     selector = page.get_by_label("Dataset shape")
-    expect(selector.locator("option")).to_have_count(48)
+    expect(selector.locator("option")).to_have_count(53)
     for kind in selector.locator("option").all_text_contents():
         selector.select_option(kind)
         expect(result.locator(".xp-lab svg").first).to_be_visible()
     page.get_by_label("Chart JSON").fill("[]")
     expect(result.locator(".xp-lab [role=status]")).to_be_visible()
     click("Chart datasets")
+    click("Scientific plots · Plotly")
+    plot = page.get_by_label("Plot type")
+    expect(plot.locator("option")).to_have_count(53,timeout=15000)
+    for key in plot.locator("option").all_text_contents():
+        plot.select_option(key)
+        graphic = result.locator('[data-rendered=true]')
+        expect(graphic).to_be_visible(timeout=12000)
+        if graphic.locator("canvas").count():
+            import base64
+            png = base64.b64encode(graphic.screenshot()).decode()
+            pixels = page.evaluate("""async png=>{
+              const image = new Image()
+              image.src='data:image/png;base64,'+png
+              await image.decode()
+              const canvas = document.createElement('canvas')
+              canvas.width=image.width
+              canvas.height=image.height
+              const ctx=canvas.getContext('2d')
+              ctx.drawImage(image,0,0)
+              const data=ctx.getImageData(canvas.width*.18,35,canvas.width*.5,canvas.height-80).data
+              let marked=0
+              for (let i=0;i<data.length;i+=4) {
+                const [r,g,b]=data.subarray(i,i+3)
+                if (Math.max(r,g,b)-Math.min(r,g,b)>45) marked++
+              }
+              return marked
+            }""",png)
+            print(key,pixels)
+            assert pixels>12,key
+        else:
+            marks=graphic.locator(".trace path, .hm image, .heatmaplayer image, .indicatorlayer path, .iciclelayer path, .parcatslayer path, .contourlayer path, .ohlclayer path, .waterfalllayer path, .barlayer path, .violinlayer path, .table text, .sankey-links path")
+            print(key,marks.count())
+            assert marks.count(),key
+    page.get_by_label("Numeric tuples").fill("[[]]")
+    expect(result.locator(".xp-lab [role=status]")).to_be_visible()
+    click("Scientific plots · Plotly")
+    click("Layouts · D3")
+    selector = page.get_by_label("Layout type")
+    expect(selector.locator("option")).to_have_count(19)
+    for kind in selector.locator("option").all_text_contents():
+        selector.select_option(kind)
+        svg = result.locator(f'[data-layout="{kind}"]')
+        expect(svg).to_be_visible()
+        assert svg.evaluate("""node=>[...node.querySelectorAll('path')].some(p=>
+            p.getTotalLength()>5 && !/NaN|Infinity/.test(p.getAttribute('d')))"""),kind
+    page.get_by_label("Layout tuples").fill("[]")
+    expect(result.locator(".xp-lab [role=status]")).to_be_visible()
+    click("Layouts · D3")
+    click("Virtual table")
+    window = result.locator(".xp-window")
+    expect(window.get_by_role("table")).to_have_attribute("aria-rowcount","10000")
+    viewport = window.get_by_role("region")
+    viewport.evaluate("node=>node.scrollTop=node.scrollHeight")
+    expect(window.get_by_role("row").last).to_have_attribute("aria-rowindex","10000")
+    assert window.get_by_role("row").count()<=11
+    page.get_by_label("Find ID").fill("R9999")
+    expect(window.get_by_role("row")).to_have_count(1)
+    assert '"R9999"' in clipboard(window.locator("button").last)
+    click("Virtual table")
     click("Try zero orders")
     expect(output).to_contain_text("zero orders")
     editor.fill("[")

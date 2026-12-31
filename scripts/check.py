@@ -23,7 +23,13 @@ def package(name, archives):
     folder = ROOT / "packages" / name
     run(folder, "npm", "ci")
     run(folder, "npm", "test")
-    meta = json.loads((folder / "package.json").read_text())
+    def unique_keys(pairs):
+        obj = dict(pairs)
+        assert len(obj) == len(pairs), f"Duplicate key in {name} manifest"
+        return obj
+
+    meta = json.loads((folder / "package.json").read_text(), object_pairs_hook=unique_keys)
+    assert len(set(meta["files"])) == len(meta["files"])
     assert meta["name"] == "@markflowjs/" + name
     assert "private" not in meta and meta["version"] == "0.2.0-rc.0"
     assert meta["publishConfig"] == {"access": "public"}

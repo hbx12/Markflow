@@ -43,6 +43,8 @@ const schemas = {
   tree:'parent', radialTree:'parent', sunburst:'parent value',
   sankey:'from to value', circular:'from to', dag:'from to', adjacency:'from to value',
   gauge:'value', progress:'value', waveform:'time value', phase:'x y',
+  choropleth:'rate', flow:'lon lat endLon endLat amount', dotDensity:'lon lat unitsPerDot',
+  clusters:'lon lat', force:'from to',
   route:'lon lat endLon endLat', geoSymbols:'lon lat size'
 }
 export function chartRegistry() {
@@ -90,6 +92,8 @@ function network(rows,kind) {
   if (kind==='adjacency') return heat(labels,labels,rows.map(r=>[ids.indexOf(r.from),ids.indexOf(r.to),r.value]))
   const nodes = ids.map((n,i)=>({name:labels[i],x:n*50,y:i%3*50}))
   const links = rows.map(({from,to,value})=>({source:'N'+from,target:'N'+to,value}))
+  if (kind==='force') return {series:[series('graph',nodes,{links,layout:'force',
+    force:{layoutAnimation:false,repulsion:120,edgeLength:60},label:{show:true}})]}
   if (kind==='sankey') return {series:[series('sankey',nodes,{links})]}
   return {series:[series('graph',nodes,{links,layout:kind==='dag'?'none':'circular',
     edgeSymbol:['none','arrow'],label:{show:true}})]}
@@ -101,7 +105,7 @@ function heat(xs,ys,data) {
     visualMap:{min:Math.min(...z),max:Math.max(...z),show:false} }
 }
 
-function project(rows,kind) {
+function project(rows,kind,mapName) {
   const column = key=>rows.map(r=>r[key])
   const axis = {type:'category',data:column('id')}
   const values = column('value')
@@ -242,6 +246,36 @@ function project(rows,kind) {
       const data = rows.map(r=>({value:geo?[r.lon,r.lat]:[r.x,r.y],symbolSize:40*Math.sqrt(r.size/max)}))
       return geo ? {series:[series('scatter',data,{coordinateSystem:'geo'})]} : cartesian([series('scatter',data)])
     }
+    case 'choropleth': {
+      const rates=column('rate')
+      if (Math.min(...rates)===Math.max(...rates)) return null
+      return {series:[series('map',rows.map(r=>({name:r.id,value:r.rate})),{map:mapName})],
+        visualMap:{min:Math.min(...rates),max:Math.max(...rates),show:false}}
+    }
+    case 'flow': {
+      const max=Math.max(...column('amount'))
+      if (rows.some(r=>r.amount<=0 || r.lon===r.endLon && r.lat===r.endLat)) return null
+      return {series:[series('lines',rows.map(r=>({coords:[[r.lon,r.lat],[r.endLon,r.endLat]],value:r.amount,
+        lineStyle:{width:10*r.amount/max,opacity:.8}})),{coordinateSystem:'geo',symbol:['none','arrow']})]}
+    }
+    case 'dotDensity':
+      if (rows.some(r=>r.unitsPerDot<=0||r.unitsPerDot!==rows[0].unitsPerDot)) return null
+      return {series:[series('scatter',rows.map(r=>[r.lon,r.lat]),{coordinateSystem:'geo',symbolSize:5,
+        name:String(rows[0].unitsPerDot)+' per dot'})]}
+    case 'clusters': {
+      const cells=new Map()
+      for (const {lon,lat} of rows) {
+        const key=Math.floor(lon)+':'+Math.floor(lat)
+        const cell=cells.get(key)??[0,0,0]
+        cell[0]+=lon
+        cell[1]+=lat
+        cell[2]++
+        cells.set(key,cell)
+      }
+      return {series:[series('scatter',Array.from(cells.values(),([a,b,count])=>({
+        value:[a/count,b/count,count],name:String(count),symbolSize:Math.min(60,15*Math.sqrt(count))
+      })),{coordinateSystem:'geo',label:{show:true,formatter:'{b}'}})]}
+    }
     case 'route': return {series:[series('lines',rows.map(r=>({coords:[[r.lon,r.lat],[r.endLon,r.endLat]]})),
       {coordinateSystem:'geo',symbol:['none','arrow']})]}
     case 'heatmap': {
@@ -285,7 +319,7 @@ function project(rows,kind) {
         return series('line',side.map(r=>[r.price,sum+=r[key]]),{name:key,step:'end',areaStyle:{}})
       }),{type:'value',scale:true})
     case 'tree': case 'radialTree': case 'sunburst': return hierarchy(rows,kind)
-    case 'dag': case 'circular': case 'sankey': case 'adjacency': return network(rows,kind)
+    case 'force': case 'dag': case 'circular': case 'sankey': case 'adjacency': return network(rows,kind)
     case 'gauge': case 'progress':
       if (values.some(v=>v<0||v>100)) return null
       if (kind==='gauge') return rows.length===1?{series:[series('gauge',[{value:values[0]}])]}:null
@@ -310,11 +344,11 @@ export function projectChart(input, kind, mapName) {
     }
     rows.push(item)
   }
-  const geo = kind==='route'||kind==='geoSymbols'
+  const geo = ['route','geoSymbols','flow','choropleth','dotDensity','clusters'].includes(kind)
   if (geo && (typeof mapName!=='string'||!/^mf-[a-z0-9-]{1,48}$/.test(mapName) ||
     rows.some(r=>Math.abs(r.lon)>180||Math.abs(r.lat)>90||
-      (kind==='route' && (Math.abs(r.endLon)>180||Math.abs(r.endLat)>90))))) return null
-  const options = project(rows,kind)
+      ((kind==='route'||kind==='flow') && (Math.abs(r.endLon)>180||Math.abs(r.endLat)>90))))) return null
+  const options = project(rows,kind,mapName)
   return options && {animation:false,tooltip:{show:false},aria:{enabled:true},
-    ...(geo?{geo:{map:mapName}}:{}), ...options}
+    ...(geo&&kind!=="choropleth"?{geo:{map:mapName}}:{}), ...options}
 }
