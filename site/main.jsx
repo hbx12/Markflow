@@ -21,6 +21,7 @@ function App() {
   const [installer, setInstaller] = useState('npm')
   const installCommand = installCommands[installer]
   const [draft, edit] = useState(null)
+  const [rtlDraft, editRtl] = useState(null)
   const [hash, route] = useState(location.hash)
   const [lang, language] = useState(localStorage.lang==='ar'?'ar':'en')
   const [theme, toggle] = useState(localStorage.theme==='light'?'light':'dark')
@@ -28,7 +29,8 @@ function App() {
   const ar = lang==='ar'
   const t = (en,arabic)=>ar?arabic:en
   const [,slug,section] = hash.split('/')
-  const page = hash.split('/')[0]==='#experiments'?'experiments':hash.startsWith('#docs')?'docs':hash==='#play'?'play':hash==='#compare'?'compare':'home'
+  const rtlSample = hash === '#play/rtl'
+  const page = hash.split('/')[0]==='#experiments'?'experiments':hash.startsWith('#docs')?'docs':(hash==='#play' || rtlSample)?'play':hash==='#compare'?'compare':'home'
   const links = {home:t('Home','الرئيسية'), play:t('Playground','المحرر'), experiments:t('Experiments','تجارب'), compare:t('Compare','المقارنة'), docs:t('Docs','الوثائق')}
   useEffect(()=>{
     const change = () => {route(location.hash); window.scrollTo(0,0)}
@@ -64,7 +66,8 @@ function App() {
       {page==='experiments'?<React.Suspense fallback={<p role="status">{t('Loading experiments…','تحميل التجارب…')}</p>}>
         <Experiments {...{t,theme,reduced,slug}}/>
       </React.Suspense>:page==='play'?<React.Suspense fallback={<p role="status">{t('Loading editor…','جارٍ تحميل المحرر…')}</p>}>
-        <Lab {...{t,theme,reduced,draft,edit}}/>
+        <Lab key={hash} {...{t,theme,reduced,rtlSample}}
+          draft={rtlSample ? rtlDraft : draft} edit={rtlSample ? editRtl : edit}/>
       </React.Suspense>:page==='docs'?<React.Suspense fallback={<p role="status">{t('Loading guides…','جارٍ تحميل الأدلة…')}</p>}>
         <Docs {...{ theme, t, lang, slug, section }}/>
       </React.Suspense>:<>

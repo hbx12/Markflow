@@ -5,6 +5,8 @@ import { Compare, examples, start, advance, useVisible } from './Stream.jsx'
 import { highlights } from './highlight.js'
 import { Icon, Tool, Copy } from './ui.jsx'
 
+import mixedReply from './mixed-reply.md?raw'
+
 const limit = 4096
 function preview(text) {
   if (text.length > limit) return null
@@ -31,8 +33,8 @@ export class Guard extends React.Component {
   }
 }
 
-export default function Lab({ t, theme, draft, edit, reduced, embedded = false, codeInput = false }) {
-  const [sample] = useState(()=>examples(t,true)[0][2])
+export default function Lab({ t, theme, draft, edit, reduced, rtlSample = false, embedded = false, codeInput = false }) {
+  const [sample] = useState(()=>rtlSample ? mixedReply : examples(t,true)[0][2])
   const text = draft ?? sample
   const [run, set] = useState(null)
   const [speed, rate] = useState(115)
@@ -41,7 +43,7 @@ export default function Lab({ t, theme, draft, edit, reduced, embedded = false, 
   const [readable, preserve] = useState(true)
   const [color, paint] = useState(true)
   const [copy, tools] = useState(true)
-  const [rtl, flip] = useState(t(false,true))
+  const [rtl, flip] = useState(rtlSample || t(false,true))
   const [error, fail] = useState(false)
   const revision = useRef(0)
   const panel = useRef(null)

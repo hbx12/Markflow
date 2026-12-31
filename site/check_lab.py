@@ -1,4 +1,5 @@
 """Exercise the editor with a real clipboard, local renderer pair and synthetic input."""
+from pathlib import Path
 from playwright.sync_api import expect
 
 
@@ -191,4 +192,31 @@ def playground(page, base):
     page.locator("nav a[href='#play']").click()
     expect(editor).to_have_value(source)
     expect(status).to_have_text("Preview")
+    fits(390)
+    page.emulate_media(reduced_motion="no-preference")
+    page.goto(base+"#play/rtl")
+    expect(editor).to_have_value((Path(__file__).parent / "mixed-reply.md").read_text())
+    expect(mark).to_have_css("direction", "rtl")
+    for speed in ("115", "35"):
+        page.locator(".lab select").select_option(speed)
+        click("Play")
+        expect(mark.locator("ul").first).to_be_visible()
+        paragraph = mark.locator("p").first
+        paragraph.click(click_count=3, position={"x":280,"y":12})
+        selected = paragraph.inner_text()
+        assert "src/chat.tsx" in selected and "v0.1.0" in selected
+        assert page.evaluate("getSelection().toString().trim()") == selected
+        expect(mark.locator("table")).to_be_visible()
+        assert page.locator("progress").evaluate("e=>e.position<1")
+        expect(status).to_have_text("Complete",timeout=8000)
+        assert page.evaluate("getSelection().toString().trim()") == selected
+        expect(mark.locator("ul ul li")).to_have_count(2)
+        expect(mark.locator("blockquote code")).to_have_text("PORT=3000")
+        expect(mark.locator("pre code")).to_have_text("npm run build -- --mode preview")
+        for code in mark.locator("code").all():
+            expect(code).to_have_css("direction","ltr")
+        assert mark.evaluate("e=>e.scrollWidth<=e.clientWidth")
+    editor.fill("Edited preset")
+    page.locator("nav a[href='#play']").click()
+    expect(editor).to_have_value(source)
     print("Playground lifecycle, real comparison, clipboard, safety, controls and layouts passed.")

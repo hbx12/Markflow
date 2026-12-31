@@ -55,7 +55,7 @@ def check_page(root, browser, mode, sample):
 with tempfile.TemporaryDirectory() as temp:
     root = Path(temp)
     for path in site.iterdir():
-        if path.suffix in {".jsx",".html",".css",".svg",".js"} or path.name == "package.json":
+        if path.suffix in {".jsx",".html",".css",".svg",".js"} or path.name in {"package.json", "mixed-reply.md"}:
             shutil.copyfile(path, root/path.name)
     shutil.copytree(site/"docs", root/"docs")
     try:
