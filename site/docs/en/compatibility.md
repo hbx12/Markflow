@@ -12,7 +12,7 @@ Core is independent of React. Basic local HTML, Vue, Svelte and Web Component ex
 
 - [AI SDK](#docs/sdk) covers decoded assistant text. A separate json-render 0.24.0 experiment accepts a restricted SpecStream text card. A2UI v0.9.1 frames and OpenUI lang-core 1.4.2 were evaluated as limited probes. None is a built-in general adapter.
 
-- GFM tables are built in. Expandable tables, restricted KaTeX and filtered Mermaid flowcharts are host examples. Installing Markflow does not activate those extras. Keep a text fallback for disabled or failed loaders.
+- GFM tables are built in. The candidate adds optional renderers for restricted KaTeX and filtered Mermaid flowcharts. Engines remain host dependencies. Installing Markflow does not activate those extras. Keep a text fallback for disabled or failed loaders.
 
 ## Open checks {#pending}
 

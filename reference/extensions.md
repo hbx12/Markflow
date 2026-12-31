@@ -1,6 +1,6 @@
 # Extension registry
 
-Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0-rc.0 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
 
 `createExtensions()` from `@markflowjs/react/extensions` returns an empty immutable registry. Keep the returned value after each add or replace. Spread registry.props into Markflow to install renderBlock and renderIcon.
 
@@ -65,4 +65,12 @@ export interface Extensions {
 }
 
 export function createExtensions(): Extensions
+
+export function iconAliases(groups: Record<string, readonly string[]>,
+  render?: (icon: SemanticIcon) => ReactElement | null
+): (icon: SemanticIcon) => ReactElement | null
 ~~~~
+
+## Host aliases
+
+In the candidate, pass `iconAliases({shield:['protection','درع']}, registry.props.renderIcon)` from the same entry to renderIcon. Canonical names and aliases must be unique. The host controls the group and keeps the accessible label.

@@ -1,13 +1,18 @@
+import { tablePage } from '@markflowjs/data/tables'
 import React, { useState } from 'react'
 import { createDocument } from '@markflowjs/core'
 import { createInspector } from '@markflowjs/core/inspector'
 import { Markflow } from '@markflowjs/react'
 import { createExtensions } from '@markflowjs/react/extensions'
 import { MessageView, ArchivedMessage, snapshotMessage } from '@markflowjs/react/message'
-import { createDataset, sortRows, ratioOfSums, projectRows } from '@markflowjs/data'
+import { createDataset, ratioOfSums, projectRows } from '@markflowjs/data'
 import { Copy } from './ui.jsx'
 
+const Chart = React.lazy(()=>import("./ReportChart.jsx").catch(()=>({default:()=>null})))
+const kinds = ['column','bar','line','step','area','scatter','pie','donut','funnel','radial','treemap']
+
 export function Report({text,t}) {
+  const [kind, choose] = useState('')
   const [filter, select] = useState('')
   const [descending, sort] = useState(true)
   let dataset
@@ -22,7 +27,7 @@ export function Report({text,t}) {
     return <p role="alert">{t('Use up to 30 rows, unique text IDs and nonnegative integer amounts and orders.',
       'استخدم حتى ٣٠ صفًا بمعرّفات نصية فريدة ومبالغ وأعداد طلبات صحيحة غير سالبة.')}</p>
   }
-  const rows = sortRows(dataset.rows.filter(r=>!filter || r.id===filter),'amount',descending)
+  const {rows} = tablePage(dataset,{selected:filter?[filter]:undefined,sort:'amount',descending})
   const result = ratioOfSums(rows,'amount','orders')
   const max = Math.max(1,...rows.map(r=>r.amount))
   const report = projectRows(dataset,{fields:['id','amount','orders'],rowIds:rows.map(r=>r.id)})
@@ -34,6 +39,14 @@ export function Report({text,t}) {
       </select>
       <button onClick={()=>sort(!descending)}>{t('Amount','المبلغ')} {descending?'↓':'↑'}</button>
     </div>
+    <label>{t('Amount chart','رسم المبالغ')}
+      <select aria-label={t('Chart type','نوع الرسم')} value={kind} onChange={e=>choose(e.target.value)}>
+        <option value="">{t('Table only','الجدول فقط')}</option>
+        {kinds.map((key,i)=><option key={key} value={key}>{t(key,
+          ['أعمدة','أشرطة','خط','درجات','مساحة','نقاط','دائرة','حلقة','قمع','شعاعي','خريطة شجرية'][i])}</option>)}
+      </select>
+    </label>
+    {kind && <React.Suspense fallback={null}><Chart rows={report} kind={kind} t={t}/></React.Suspense>}
     <div className="xp-metric">
       <small>{t('Average per order','متوسط الطلب')}</small>
       <output>{result.status==='ready'?result.decimal:result.status==='zero-denominator'

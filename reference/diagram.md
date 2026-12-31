@@ -1,6 +1,6 @@
 # Icons & diagrams
 
-Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0-rc.0 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
 
 The full renderer recognizes icons in prose and validated diagram fences. Use `@markflowjs/core/semantic` to inspect the same data outside React.
 
@@ -96,7 +96,7 @@ console.log(iconParts(text, text).find(part => typeof part !== 'string').label)
 
 ## Limits
 
-Mermaid is a site adapter. In **site/Experiments.jsx**, pass a trusted palette to Flow, for example `palette={ { ...palette, stroke: '#126659', arrow: '#126659' } }`. The adapter accepts six-digit hex colors for surface, node, stroke, text, edge and arrow. Keep colors outside Markdown. The experiment lets you try your own accent and corners.
+The candidate uses the optional MermaidView adapter with a site-provided engine. In **site/Experiments.jsx**, pass a trusted palette to Flow, for example `palette={ { ...palette, stroke: '#126659', arrow: '#126659' } }`. The adapter accepts six-digit hex colors for surface, node, stroke, text, edge and arrow. Keep colors outside Markdown. The experiment lets you try your own accent and corners.
 
 [Try the optional Mermaid adapter](https://hbx12.github.io/Markflow/#experiments/mermaid). It accepts one closed mermaid fence of up to 2,048 UTF-16 units with up to 24 simple flowchart edges. Disable the site adapter to inspect the source. Directives, URLs and arbitrary styles stay unsupported. The host redraws the sanitized image on color changes.
 
@@ -120,4 +120,36 @@ export function readDiagram(block: Block): Diagram | undefined
 export type StepDiagram = Diagram & { version: 'D2'; steps: DiagramStep[] }
 export function readDiagram(block: Block, options: { steps: boolean }): Diagram | StepDiagram | undefined
 export function iconParts(value: string, raw: string): (string | SemanticIcon)[]
+~~~~
+
+## Optional engines
+
+Candidate only. Lazy-load the host wrapper as in [math](https://hbx12.github.io/Markflow/#experiments/math) and [flowcharts](https://hbx12.github.io/Markflow/#experiments/mermaid). Pass the KaTeX module to MathView from `@markflowjs/react/math` as engine. Up to 512 TeX characters become filtered MathML in the browser. Pass an async function returning SVG from a trusted, strict Mermaid instance to MermaidView from `@markflowjs/react/mermaid`. Use six-digit hex colors. Supply the original fence as children for fallback. Neither module installs an engine.
+
+**@markflowjs/react/math · TypeScript**
+
+~~~~ts
+import type { ReactNode } from 'react'
+export function MathView(props: {
+  engine: { renderToString(source: string, options: object): string }
+  source: string
+  display?: boolean
+  children?: ReactNode
+}): ReactNode
+~~~~
+
+**@markflowjs/react/mermaid · TypeScript**
+
+~~~~ts
+import type { ReactNode } from 'react'
+export function MermaidView(props: {
+  render: (source: string) => Promise<string>
+  source: string
+  palette: Record<'surface'|'text'|'node'|'stroke'|'edge'|'arrow', string>
+  zoomLabel: string
+  className?: string
+  radius?: number
+  children?: ReactNode
+  waiting?: ReactNode
+}): ReactNode
 ~~~~

@@ -19,3 +19,7 @@
 ## TypeScript {#types}
 
 {{types:react/extensions}}
+
+## مرادفات المضيف {#aliases}
+
+في المرشح مرّر `iconAliases({shield:['protection','درع']}, registry.props.renderIcon)` من المدخل نفسه إلى renderIcon. يجب تفرّد الأسماء والمرادفات. يحدد التطبيق المجموعة ويبقى الوصف المقروء كما هو.

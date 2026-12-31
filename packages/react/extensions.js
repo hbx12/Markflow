@@ -86,3 +86,17 @@ function registry(entries) {
 export function createExtensions() {
   return registry(new Map())
 }
+
+// Resolve names only inside a host-owned icon renderer. No component lookup.
+export function iconAliases(groups, render = builtin => builtinGraphic(builtin.name)) {
+  const names = new Map()
+  const valid = value => typeof value === 'string' && /^[\p{L}\p{N}_:.-]{1,64}$/u.test(value)
+  for (const [canonical, aliases] of Object.entries(groups)) {
+    if (!Array.isArray(aliases)) throw TypeError('Expected icon aliases')
+    for (const name of [canonical, ...aliases]) {
+      if (!valid(name) || names.has(name)) throw TypeError('Invalid or duplicate icon name')
+      names.set(name, canonical)
+    }
+  }
+  return icon => render({ ...icon, name:names.get(icon.name) ?? icon.name }) ?? null
+}

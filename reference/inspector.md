@@ -1,6 +1,6 @@
 # Inspector
 
-Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0-rc.0 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
 
 Import `createInspector` from `@markflowjs/core/inspector`. It takes no arguments. Each instance holds a local rolling history without message text, IDs, URLs or telemetry.
 

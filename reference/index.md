@@ -1,6 +1,6 @@
 # Markflow developer reference
 
-Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0
+Markflow 0.2.0-rc.0 · Source snapshot · npm examples pinned to 0.1.0
 
 Generated from the bilingual site catalog. Use Context7 library ID /hbx12/markflow or visit https://hbx12.github.io/Markflow/#docs/start.
 
@@ -18,16 +18,22 @@ Generated from the bilingual site catalog. Use Context7 library ID /hbx12/markfl
 
 ## Public imports
 
-- `@markflowjs/core` · [Core API](core.md) · `applyInput`, `createDocument`, `parseDocument` · Types `Block`, `Dialect`, `Document`, `Input`, `Revision`, `Span`
+- `@markflowjs/core` · [Core API](core.md) · `applyInput`, `assistantSnapshot`, `createDocument`, `parseDocument` · Types `Block`, `Dialect`, `Document`, `Input`, `Revision`, `Span`
 - `@markflowjs/core/commonmark` · [Core API](core.md) · `applyInput`, `createDocument`, `parseDocument`
 - `@markflowjs/core/inspector` · [Inspector](inspector.md) · `createInspector` · Types `InspectorEvent`
 - `@markflowjs/core/semantic` · [Icons & diagrams](diagram.md) · `iconParts`, `readDiagram` · Types `Diagram`, `DiagramStep`, `SemanticIcon`, `StepDiagram`
 - `@markflowjs/data` · [Data API](data.md) · `createDataset`, `projectRows`, `ratioOfSums`, `sortRows` · Types `Column`, `Dataset`, `Ratio`, `Row`
+- `@markflowjs/data/charts` · [Data API](data.md) · `chartOptions` · Types `ChartKind`
+- `@markflowjs/data/polynomial` · [Data API](data.md) · `polynomial`
+- `@markflowjs/data/tables` · [Data API](data.md) · `editCell`, `tablePage`
 - `@markflowjs/react` · [React API](react.md) · `Markflow` · Types `CopyKind`, `CopyOptions`, `MarkflowProps`, `StepControl`, `StepOptions`
 - `@markflowjs/react/basic` · [React API](react.md) · `Markflow` · Types `BasicProps`
-- `@markflowjs/react/extensions` · [Extension registry](extensions.md) · `createExtensions` · Types `Extensions`
+- `@markflowjs/react/extensions` · [Extension registry](extensions.md) · `createExtensions`, `iconAliases` · Types `Extensions`
 - `@markflowjs/react/highlight` · [Code colors](highlight.md) · `createHighlight`
+- `@markflowjs/react/math` · [Icons & diagrams](diagram.md) · `MathView`
+- `@markflowjs/react/mermaid` · [Icons & diagrams](diagram.md) · `MermaidView`
 - `@markflowjs/react/message` · [Sources & history](messages.md) · `ArchivedMessage`, `MessageView`, `snapshotMessage` · Types `Channels`, `Message`, `MessageSnapshot`, `Source`, `ToolResult`
+- `@markflowjs/react/technical` · [Markdown & RTL](formats.md) · `technical`
 - `@markflowjs/react/theme.css` · [Optional stylesheet](styles.md) · `--markflow-accent`, `--markflow-border`, `--markflow-code`, `--markflow-code-panel`, `--markflow-focus`, `--markflow-font`, `--markflow-mono`, `--markflow-panel`, `--markflow-radius`, `--markflow-text`
 
 ## Start here

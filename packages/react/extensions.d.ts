@@ -15,3 +15,7 @@ export interface Extensions {
 }
 
 export function createExtensions(): Extensions
+
+export function iconAliases(groups: Record<string, readonly string[]>,
+  render?: (icon: SemanticIcon) => ReactElement | null
+): (icon: SemanticIcon) => ReactElement | null

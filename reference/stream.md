@@ -1,6 +1,6 @@
 # Streaming
 
-Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0-rc.0 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
 
 Feed one ordered sequence into each message generation. Use the latest returned document for every operation.
 

@@ -33,3 +33,17 @@
 ## TypeScript {#types}
 
 {{types:data}}
+
+## إسقاطات اختيارية {#projections}
+
+للمرشح فقط. استورد الدوال بالترتيب من `@markflowjs/data/tables` و`@markflowjs/data/charts` و`@markflowjs/data/polynomial`. في [التقارير](#experiments/report) جرّب `tablePage(dataset,{sort:'amount',limit:20})`. تُحسب المجموعات قبل التقسيم. صدّر الصفحة عبر json(). مرّر الصفوف إلى `chartOptions(rows,'amount','bar')` لمحرك ECharts 6. أبقِ الجدول عند رجوع null. استخدم أعدادًا صحيحة وتسميات فريدة حتى ٥٠٠ صف. المحرك غير مضمّن.
+
+في [الرياضيات](#experiments/math) تحسب `polynomial([-1,0,1],-2,2)` قيم x²−1 عند ١٠١ نقطة وتعيد معاملات المشتقة [0,2]. الحساب عشري تقريبي والأسس تصاعدية حتى الدرجة ٣٢، وعدد الفترات من ١ إلى ٢٠٤٨. النطاق غير الصحيح وتجاوز حدود الأعداد يولّدان RangeError.
+
+استخدم editCell مع رقم المراجعة الحالي ودالة موافقة من التطبيق. لا تُقبل النسخة المحلية المتحقّق منها إلا عند إعادة true صراحة. احتفظ بالأصل للتراجع. النوع الخاطئ يطلق خطأً وتبقى صلاحيات الخادم مستقلة.
+
+{{types:data/tables}}
+
+{{types:data/charts}}
+
+{{types:data/polynomial}}

@@ -1,6 +1,6 @@
 # Data API
 
-Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0-rc.0 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
 
 Use `@markflowjs/data` independently of Markdown or React. Keep one selected row set for charts, tables and calculations. Treat units as metadata and convert incompatible units before aggregating.
 
@@ -73,4 +73,48 @@ export function projectRows<K extends string>(dataset: Dataset, options: {
   fields: readonly K[]
   rowIds: readonly string[]
 }): Array<Pick<Row, K>>
+~~~~
+
+## Optional projections
+
+Candidate only. Import the functions below from `@markflowjs/data/tables`, `@markflowjs/data/charts` and `@markflowjs/data/polynomial` respectively. In [reports](https://hbx12.github.io/Markflow/#experiments/report), try `tablePage(dataset,{sort:'amount',limit:20})`. Group counts precede paging. Export the page with json(). Pass its rows to `chartOptions(rows,'amount','bar')` for ECharts 6. Keep the table when options are null. Use only integer data with unique labels, at most 500 rows. No engine is bundled.
+
+In [math](https://hbx12.github.io/Markflow/#experiments/math), `polynomial([-1,0,1],-2,2)` samples x²−1 at 101 points and returns derivative coefficients [0,2]. Floating-point arithmetic, ascending powers, degree ≤32, 1–2048 intervals. Invalid ranges and overflows throw RangeError.
+
+Use editCell with the current revision and an explicit host callback. Only literal true accepts the validated local copy. Keep the original to roll back. Invalid cell types throw. Server authorization remains separate.
+
+**@markflowjs/data/tables · TypeScript**
+
+~~~~ts
+import type { Dataset, Row } from './index.js'
+export function tablePage(dataset: Dataset, options?: {
+  search?: string
+  filter?: { field:string, value:Row[string] }
+  group?: string
+  sort?: string
+  descending?: boolean
+  selected?: readonly string[]
+  offset?: number
+  limit?: number
+}): { total:number, groups:Map<Row[string],number>, rows:Row[], json:()=>string }
+export function editCell(dataset: Dataset, change: {
+  revision:number, id:string, field:string, value:Row[string]
+}, approve: (original:Dataset, candidate:Dataset) => boolean): Dataset
+~~~~
+
+**@markflowjs/data/charts · TypeScript**
+
+~~~~ts
+import type { Row } from './index.js'
+export type ChartKind = 'column'|'bar'|'line'|'step'|'area'|'scatter'|'pie'|'donut'|'funnel'|'radial'|'treemap'
+export function chartOptions(rows: readonly Row[], field: string, kind: ChartKind): Record<string,unknown> | null
+~~~~
+
+**@markflowjs/data/polynomial · TypeScript**
+
+~~~~ts
+export function polynomial(coefficients: readonly number[], min: number, max: number, steps?: number): {
+  derivative: number[]
+  points: [number,number][]
+}
 ~~~~

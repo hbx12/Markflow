@@ -1,3 +1,4 @@
+import { technical } from '@markflowjs/react/technical'
 import React, { lazy, Suspense, useMemo, useState } from 'react'
 import { parseDocument, createDocument, applyInput } from '@markflowjs/core'
 import { Markflow } from '@markflowjs/react'
@@ -7,6 +8,7 @@ import { Icon, Copy, Tool } from './ui.jsx'
 import Lab, { Guard } from './Lab.jsx'
 import './experiments.css'
 
+const Polynomial = lazy(()=>import('./Polynomial.jsx'))
 const MathView = lazy(()=>import('./ExperimentMath.jsx'))
 const Flow = lazy(()=>import('./ExperimentMermaid.jsx'))
 // Read the active host tokens after the site applies its theme.
@@ -36,7 +38,7 @@ function Addon({id,doc,t,palette,radius}) {
   const Renderer = id==='math'?MathView:Flow
   return <>
     <div className="xp-controls"><label><input type="checkbox" checked={enabled} onChange={()=>toggle(!enabled)}/>
-      {t('Site adapter','إضافة الموقع')} · {id==='math'?'KaTeX 0.19.2':'Mermaid 13'}</label></div>
+      {t('Optional adapter','إضافة اختيارية')} · {id==='math'?'KaTeX 0.19.2':'Mermaid 13'}</label></div>
     {allowed?<div className="xp-addon" dir="ltr">
       <Guard revision={block.raw} label={fallback}>
         <Suspense fallback={waiting}><Renderer key={block.raw} source={block.data.value} display waiting={waiting} palette={palette} radius={radius} zoomLabel={t("Enlarge diagram","تكبير المخطط")}>
@@ -44,10 +46,12 @@ function Addon({id,doc,t,palette,radius}) {
         </Renderer></Suspense>
       </Guard>
     </div>:fallback}
+    {id==="math" && <Suspense fallback={waiting}><Polynomial t={t}/></Suspense>}
   </>
 }
 
 function Result({id,text,t,palette,radius}) {
+  const [tech,enable] = useState(false)
   const [common, dialect] = useState(false)
   const [headless,bare] = useState(false)
   const [custom,style] = useState(true)
@@ -64,7 +68,7 @@ function Result({id,text,t,palette,radius}) {
   if (Host) return <Host key={id==='action'||id==='report'?text:id} {...{doc,text,t}}/>
   if (id==='math'||id==='mermaid') return <Addon {...{doc,id,t,palette,radius}}/>
   const options = {
-    markdown:[[common,dialect,'CommonMark']],
+    markdown:[[common,dialect,'CommonMark'],[tech,enable,t('Technical','تقني')]],
     table:[[rtl,flip,'RTL']],
     diagram:[[custom,style,t('Graphics','الرسوم')]],
     styles:[[custom,style,t('Custom heading','عنوان مخصص')],[headless,bare,'Headless']],
@@ -80,7 +84,7 @@ function Result({id,text,t,palette,radius}) {
       <Markflow document={doc} steps={{locale:t('en','ar')}} headless={headless} copy={{locale:t('en','ar')}}
         renderIcon={id==='diagram' && !custom?null:undefined}
         renderDiagram={id==='diagram' && !custom?null:undefined}
-        renderBlock={id==='styles' && custom?(block,view)=>block.kind==='heading'
+        renderBlock={id==='markdown' && tech ? technical({alerts:true,tabs:true}) : id==='styles' && custom?(block,view)=>block.kind==='heading'
           ? <div className="xp-pass"><Icon name="globe"/>{view()}</div>:view():undefined}/>
     </div>
   </>

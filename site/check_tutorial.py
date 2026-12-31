@@ -38,7 +38,7 @@ def install(tmp, script):
         for name in ("core", "data", "react"):
             spec = f"@markflowjs/{name}@0.1.0"
             if spec in text:
-                archive = f"markflowjs-{name}-0.1.1.tgz"
+                archive = f"markflowjs-{name}-0.2.0-rc.0.tgz"
                 shutil.copyfile(Path(sys.argv[2]) / archive, tmp / archive)
                 text = text.replace(spec, f'"$TMPDIR/{archive}"')
         source = tmp / script
@@ -62,7 +62,7 @@ def setup(tmp):
         path = app / "node_modules/@markflowjs" / package
         assert path.is_dir() and path.resolve() == path
         if len(sys.argv) > 2:
-            archive = Path(sys.argv[2]) / f"markflowjs-{package}-0.1.1.tgz"
+            archive = Path(sys.argv[2]) / f"markflowjs-{package}-0.2.0-rc.0.tgz"
             assert integrity(app, package) == "sha512-" + base64.b64encode(
                 hashlib.sha512(archive.read_bytes()).digest()).decode()
     subprocess.run(["npm", "ls", "@markflowjs/core", "--all"], cwd=app, check=True)
@@ -79,6 +79,11 @@ def setup(tmp):
     shutil.copyfile(site / "consumer.mts", app / "consumer.mts")
     subprocess.run(["node", "node_modules/typescript/bin/tsc", "--noEmit", "--strict",
                     "--module", "nodenext", "--target", "es2022", "consumer.mts"], cwd=app, check=True)
+    if len(sys.argv) > 2:
+        shutil.copyfile(site / "candidate.mts", app / "candidate.mts")
+        subprocess.run(["node", "node_modules/typescript/bin/tsc", "--noEmit", "--strict",
+                        "--module", "nodenext", "--target", "es2022", "candidate.mts"], cwd=app, check=True)
+        subprocess.run(["node", "candidate.mts"], cwd=app, check=True)
     for key, expected in outputs.items():
         result = subprocess.check_output(["node", key + ".mjs"], cwd=app, text=True).strip()
         assert result == expected, (key, result)
@@ -250,7 +255,7 @@ def verify_host(app, host):
             yield from installed(child)
     assert not {"react", "react-dom", "@markflowjs/react"}.intersection(installed(tree))
     for package in ("core", "data"):
-        assert tree["dependencies"]["@markflowjs/" + package]["version"] == ("0.1.1" if len(sys.argv) > 2 else "0.1.0")
+        assert tree["dependencies"]["@markflowjs/" + package]["version"] == ("0.2.0-rc.0" if len(sys.argv) > 2 else "0.1.0")
         assert not (app / "node_modules/@markflowjs" / package).is_symlink()
     def check(page, base):
         check_vanilla(page, base)

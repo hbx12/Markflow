@@ -31,3 +31,8 @@ export type Document = Revision & Readonly<{
 export function createDocument(revision: Revision & { dialect?: Dialect }): Document
 export function applyInput(document: Document, input: Input): Document
 export function parseDocument(source: string, options?: Partial<Revision> & { dialect?: Dialect }): Document
+export function assistantSnapshot(document: Document, generation: number, message: {
+  id: string
+  role: string
+  parts: readonly { type: string; text?: unknown }[]
+}): Document
