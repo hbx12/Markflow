@@ -1,6 +1,6 @@
 # Contributing & license
 
-Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
 Markflow library code is licensed under Apache-2.0. Commercial use is free under those terms. Financial support is voluntary.
 

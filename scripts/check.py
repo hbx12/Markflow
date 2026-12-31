@@ -31,7 +31,7 @@ def package(name, archives):
     meta = json.loads((folder / "package.json").read_text(), object_pairs_hook=unique_keys)
     assert len(set(meta["files"])) == len(meta["files"])
     assert meta["name"] == "@markflowjs/" + name
-    assert "private" not in meta and meta["version"] == "0.2.0-rc.0"
+    assert "private" not in meta and meta["version"] == "0.2.0"
     assert meta["publishConfig"] == {"access": "public"}
     assert meta["homepage"] == f"https://github.com/hbx12/Markflow/blob/main/reference/{name}.md"
     assert meta["license"] == "Apache-2.0"
@@ -40,7 +40,7 @@ def package(name, archives):
     for field in ("dependencies", "peerDependencies", "optionalDependencies"):
         assert not any(v.startswith(("file:", "link:", "workspace:")) for v in meta.get(field, {}).values())
     if name == "react":
-        assert meta["peerDependencies"]["@markflowjs/core"] == "0.2.0-rc.0"
+        assert meta["peerDependencies"]["@markflowjs/core"] == "0.2.0"
         assert meta["peerDependencies"]["react"] == "^18.3.1 || ^19.0.0"
         assert meta["peerDependenciesMeta"]["shiki"]["optional"] is True
 
@@ -60,7 +60,7 @@ def package(name, archives):
                                  str(archives), *option, capture=True))
         paths = {f["path"] for f in result["files"]}
         assert paths == expected, paths ^ expected
-    with tarfile.open(archives / f"markflowjs-{name}-0.2.0-rc.0.tgz") as tar:
+    with tarfile.open(archives / f"markflowjs-{name}-0.2.0.tgz") as tar:
         assert sorted(tar.getnames()) == sorted("package/" + p for p in expected)
         for member in tar:
             assert member.isfile()

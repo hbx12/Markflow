@@ -42,7 +42,7 @@
 
 ## المحركات الاختيارية {#engines}
 
-للمرشح فقط. حمّل المكوّن عند الحاجة مثل [الرياضيات](#experiments/math) و[المخططات](#experiments/mermaid). مرّر وحدة KaTeX إلى MathView من `@markflowjs/react/math` في engine لتحويل حتى ٥١٢ محرف TeX إلى MathML منقّى داخل المتصفح. مرّر دالة غير متزامنة تعيد SVG من محرك Mermaid موثوق بالوضع الصارم إلى MermaidView من `@markflowjs/react/mermaid`. استخدم ألوانًا سداسية من ست خانات. مرّر السياج الأصلي في children عند الفشل. تثبيت المحركات مسؤولية التطبيق.
+يتطلب 0.2.0. حمّل المكوّن عند الحاجة مثل [الرياضيات](#experiments/math) و[المخططات](#experiments/mermaid). مرّر وحدة KaTeX إلى MathView من `@markflowjs/react/math` في engine لتحويل حتى ٥١٢ محرف TeX إلى MathML منقّى داخل المتصفح. مرّر دالة غير متزامنة تعيد SVG من محرك Mermaid موثوق بالوضع الصارم إلى MermaidView من `@markflowjs/react/mermaid`. استخدم ألوانًا سداسية من ست خانات. مرّر السياج الأصلي في children عند الفشل. تثبيت المحركات مسؤولية التطبيق.
 
 {{types:react/math}}
 

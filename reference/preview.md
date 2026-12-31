@@ -1,14 +1,24 @@
-# Preview the candidate
+# Using Markflow 0.2.0
 
-Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
-**0.2.0-rc.0 is unpublished.** For npm use [React 0.1.0](start.md) or [Vanilla](vanilla.md). The experiments in this checkout use candidate code. The hosted site may show an earlier build.
+Until all three 0.2.0 packages are available on npm, use [React 0.1.1](start.md) or [Vanilla](vanilla.md), or try the source archives below. Experiments use the version built into this site.
+
+## Install from npm once all three packages are available
+
+In an existing React app install matching versions together. Verify a single shared Core with npm ls @markflowjs/core.
+
+**Terminal**
+
+~~~~sh
+npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/data@0.2.0 @markflowjs/react@0.2.0
+~~~~
 
 [Formatted DOM and Web Components](dom.md) · [Display adapters and replay](readers.md) · [Local add-on](extensions.md#local-add-on)
 
 ## Install outside the checkout
 
-Use the **feature/optional-modules** branch of hbx12/Markflow. With Node 24 and npm 11, save this as **preview.sh** outside the repository and run it with sh from the checkout root. It packs the three source directories into a fresh temporary app. Change into the printed directory. Check that npm lists a single shared Core 0.2.0-rc.0. React and React DOM 18.3.1 also work as a pair for the tested hydration example.
+Use the 0.2.0 checkout of hbx12/Markflow. With Node 24 and npm 11, save this as **preview.sh** outside the repository and run it with sh from the checkout root. It packs the three source directories into a fresh temporary app. Change into the printed directory. Check that npm lists a single shared Core 0.2.0. React and React DOM 18.3.1 also work as a pair for the tested hydration example.
 
 **preview.sh**
 
@@ -19,13 +29,13 @@ npm pack ./packages/core ./packages/data ./packages/react --ignore-scripts --pac
 cd "$app"
 pwd
 npm init -y
-npm install --ignore-scripts ./markflowjs-core-0.2.0-rc.0.tgz ./markflowjs-data-0.2.0-rc.0.tgz ./markflowjs-react-0.2.0-rc.0.tgz react@19.3.1 react-dom@19.3.1
+npm install --ignore-scripts ./markflowjs-core-0.2.0.tgz ./markflowjs-data-0.2.0.tgz ./markflowjs-react-0.2.0.tgz react@19.3.1 react-dom@19.3.1
 npm ls @markflowjs/core
 npm install -D vite@8.4.6
 echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><div id="root"></div><script type="module" src="./Preview.jsx"></script>' > index.html
 ~~~~
 
-Keep your production lockfile separate. To roll back, restore the original app code, manifest and lockfile together and run npm ci. Never mix the candidate renderer with Core 0.1.0.
+Keep your production lockfile separate. To roll back, restore the original app code, manifest and lockfile together and run npm ci. Never mix the 0.2.0 renderer with Core 0.1.1.
 
 ## Choose a family
 

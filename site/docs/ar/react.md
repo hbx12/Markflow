@@ -4,7 +4,7 @@
 
 ## الخصائص والقيم الافتراضية {#props}
 
-يبقى React والعرض الدلالي ومعالجة التحديد في Headless ويختفي عنوان الكود. مرّر `steps={false}` لعرض تعليمات D2 ثابتة. [خصّص التسميات والأيقونات](#docs/diagram/steps) بمعزل عن تسميات النسخ. يقتصر Basic على document وheadless وrenderBlock وrenderText في 0.1.0. يدعم المرشح أيضًا [cancelView](#docs/stream/reading).
+يبقى React والعرض الدلالي ومعالجة التحديد في Headless ويختفي عنوان الكود. مرّر `steps={false}` لعرض تعليمات D2 ثابتة. [خصّص التسميات والأيقونات](#docs/diagram/steps) بمعزل عن تسميات النسخ. يقتصر Basic على document وheadless وrenderBlock وrenderText في 0.1.1. يدعم 0.2.0 أيضًا [cancelView](#docs/stream/reading).
 
 - القيمة الافتراضية لـ **headless** هي false. فعّله لحذف الغلاف وأزرار النسخ المدمجة. **copy** معطّل افتراضيًا. راجع [خيارات النسخ](#docs/copy).
 

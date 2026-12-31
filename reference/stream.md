@@ -1,6 +1,6 @@
 # Streaming
 
-Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
 Feed one ordered sequence into each message generation. Use the latest returned document for every operation.
 
@@ -56,11 +56,11 @@ Expect `gap 1` and then `finished Gate B4`. The missing event was never guessed.
 
 Pausing is a host decision. Stop delivering events and retain the document to resume. **finish** closes a normal reply. **cancel** ends the generation with literal fallback blocks. A new attempt needs a new generation.
 
-Version 0.1.0 reparses the accumulated source on accepted updates. The unreleased 0.1.1 branch and this candidate can reuse a stable prefix on append. Long paragraphs, references and snapshots can still require a full parse. Batch small deltas in the host for long messages and measure in your own app with the [inspector](inspector.md).
+Starting with 0.1.1, Markflow can reuse a stable prefix on append. Long paragraphs, references and snapshots can still require a full parse. Batch small deltas in the host for long messages and measure in your own app with the [inspector](inspector.md).
 
 ## Keep reading after cancel
 
-Candidate archives only. Set `<Markflow document={doc} cancelView="markdown" />` on React or Basic. Core still marks cancelled blocks as fallback. The default source view is unchanged. In reading mode React uses the parsed Markdown tree, including open code as plain code. It bypasses host block, text, diagram and icon renderers, including extensions, highlighters and external media. Normal link navigation and explicit copy controls remain available. Copy the entire received prefix from `doc.source`, including delimiters and original line endings. A code copy contains the code body.
+Requires 0.2.0. Set `<Markflow document={doc} cancelView="markdown" />` on React or Basic. Core still marks cancelled blocks as fallback. The default source view is unchanged. In reading mode React uses the parsed Markdown tree, including open code as plain code. It bypasses host block, text, diagram and icon renderers, including extensions, highlighters and external media. Normal link navigation and explicit copy controls remain available. Copy the entire received prefix from `doc.source`, including delimiters and original line endings. A code copy contains the code body.
 
 In [Playground](https://hbx12.github.io/Markflow/#play), choose Keep formatting on cancel. Try toggling after stopping. The full renderer attempts selection restoration for literal text in the same mounted message. Reopening a saved cancelled document is display-only. Save the phase as well as the text. Replaying into a fresh generation is a separate host decision. Never revive actions from a transcript.
 

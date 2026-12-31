@@ -1,6 +1,6 @@
 # Extension registry
 
-Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
 `createExtensions()` from `@markflowjs/react/extensions` returns an empty immutable registry. Keep the returned value after each add or replace. Spread registry.props into Markflow to install renderBlock and renderIcon.
 
@@ -83,13 +83,13 @@ export function iconAliases(groups: Record<string, readonly string[]>,
 
 ## Host aliases
 
-In the candidate, pass `iconAliases({shield:['protection','درع']}, registry.props.renderIcon)` from the same entry to renderIcon. Canonical names and aliases must be unique. The host controls the group and keeps the accessible label.
+In 0.2.0, pass `iconAliases({shield:['protection','درع']}, registry.props.renderIcon)` from the same entry to renderIcon. Canonical names and aliases must be unique. The host controls the group and keeps the accessible label.
 
 Inspect registry.capabilities for immutable ID, kind and version entries. Share only approved descriptors with a model. The list does not authorize tools or include callbacks.
 
 ## Session scope
 
-For candidate builds call `registry.scope({allow:['trip.gate','trip:plane'],aliases:{'trip:plane':['طائرة']},locale:'ar',dir:'rtl',onAction})`. Spread scope.props on Markflow or compose via `technical({next:scope.props.renderBlock})` and pass the scoped renderIcon separately. Keep the scope stable per session. Only registered IDs may be allowed.
+In 0.2.0 call `registry.scope({allow:['trip.gate','trip:plane'],aliases:{'trip:plane':['طائرة']},locale:'ar',dir:'rtl',onAction})`. Spread scope.props on Markflow or compose via `technical({next:scope.props.renderBlock})` and pass the scoped renderIcon separately. Keep the scope stable per session. Only registered IDs may be allowed.
 
 Factories get optional host context as a second argument. Invoke `context?.request?.(value)` only from an explicit user gesture. The host receives the component ID and value and must authorize both. Call `scope.revoke()` before replacing the props or unmounting. It blocks future requests from stale callbacks without undoing existing work. Cancel pending operations separately. Re-render with a new scope and history true for literal component fences. Use ArchivedMessage for stored envelopes. This is a trusted factory contract, not a sandbox.
 

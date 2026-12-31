@@ -1,8 +1,8 @@
 # AI SDK
 
-Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
-[Try the candidate readers and replay](readers.md) for ordered text, tool and source parts. This page starts with the published 0.1.0 text path.
+[Try the 0.2.0 readers and replay](readers.md) for ordered text, tool and source parts. This page starts with the published 0.1.1 text path.
 
 The AI SDK returns cumulative UI messages. Replace the previous view after every update. This example uses the real **ai 7.1.20** reader and a local stream of decoded UI chunks.
 
@@ -69,6 +69,6 @@ The sample joins text parts only. With a real source, intercept abort and finish
 
 This path does not implement HTTP framing, approvals, reasoning streams or provider-specific metadata. Never put a provider key in browser code.
 
-## Candidate text adapter
+## 0.2.0 text adapter
 
-With candidate Core, import `assistantSnapshot` and replace the text extraction and update inside the loop with `doc = assistantSnapshot(doc, id.generation, message)`. Capture the generation at request start. A mismatched generation, ID, role, cancelled document or missing text leaves the document unchanged. Tool parts never grant permissions. Retain finish and cancel handling in your host.
+With Core 0.2.0, import `assistantSnapshot` and replace the text extraction and update inside the loop with `doc = assistantSnapshot(doc, id.generation, message)`. Capture the generation at request start. A mismatched generation, ID, role, cancelled document or missing text leaves the document unchanged. Tool parts never grant permissions. Retain finish and cancel handling in your host.

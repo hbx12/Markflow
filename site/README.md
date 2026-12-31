@@ -2,7 +2,7 @@
 
 [Markflow](https://hbx12.github.io/Markflow/) is a bilingual React site with [English and Arabic guides](https://hbx12.github.io/Markflow/#docs/start). Examples use local Markdown and synthetic data. No backend, API key, registry release of Markflow or deployment is required.
 
-[Candidate quickstart](../reference/preview.md) tests a standalone application. For this local site open `#docs/preview` to explore each family. The published website follows main and may differ.
+[0.2.0 quickstart](../reference/preview.md) tests a standalone application. For this local site open `#docs/preview` to explore each family. The published website follows main and may differ.
 
 ## Local development
 
@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Try **Diagram**, select a node after the fence closes, then open **Compare** and pause both renderers. In **Docs**, choose React (`#docs/start`), Vanilla JS / TS (`#docs/vanilla`) or the optional Vue and Svelte host examples (`#docs/hosts`). Each starter uses a separate local application. Run the React or Vanilla setup block from the checkout root in another terminal. The npm Vue and Svelte examples build on the Vanilla setup. For formatted mounts in the local candidate, use DOM · RC (`#docs/dom`). For optional protocol readers use `#docs/readers` in the archive app.
+Open the local URL printed by Vite. Try **Diagram**, select a node after the fence closes, then open **Compare** and pause both renderers. In **Docs**, choose React (`#docs/start`), Vanilla JS / TS (`#docs/vanilla`) or the optional Vue and Svelte host examples (`#docs/hosts`). Each starter uses a separate local application. Run the React or Vanilla setup block from the checkout root in another terminal. The npm Vue and Svelte examples build on the Vanilla setup. For formatted mounts in 0.2.0, use DOM · 0.2 (`#docs/dom`). For optional protocol readers use `#docs/readers` in the archive app.
 
 npm installs copies of the local packages. Repeat `npm ci` here after changing the packages. The site owns all layout and interaction in `style.css`, `Stream.jsx` and `Wave.jsx`. The local diagram example demonstrates a host renderer for the sample path. The comparison feeds the same local prefix to Markflow and the actual Streamdown 2.8.4 React component in streaming mode with default controls. It loads [@streamdown/code](https://streamdown.ai/docs/plugins/code) 2.0.2 and scans both official distribution folders using [Tailwind v4](https://streamdown.ai/docs/getting-started). Markflow uses its optional highlight adapter. Both use Shiki 4.8.2 and GitHub token colors. The timer requests nine Unicode code points per tick at 115 ms intervals. Browser scheduling and asynchronous highlighting can affect when output appears. The preset comparison excludes Markflow-specific icons and diagram JSON. Local sample latencies are illustrative data. The replay interval and chunk count do not measure renderer speed.
 
@@ -23,7 +23,7 @@ npm installs copies of the local packages. Repeat `npm ci` here after changing t
 Open `#experiments`. Search and press Enter on desktop or use the grouped selector on mobile. Copy the source before changing example or language. Drafts are in memory and separate from `#play`. The site caps previews at 4,096 UTF-16 units. This is a host policy.
 
 - Text and streams cover Markdown dialects, table copy, open code, selection and cancellation.
-- Visuals cover custom rendering, headless mode, icons and diagram steps. The site loads KaTeX (restricted MathML, 512 characters) and Mermaid (simple flowchart edges only, 2,048 characters, up to 24 edges) on demand. Both preserve source on rejection. This branch uses the optional React math and Mermaid entries with host engines. The 0.1.0 site supplies its own adapters.
+- Visuals cover custom rendering, headless mode, icons and diagram steps. The site loads KaTeX (restricted MathML, 512 characters) and Mermaid (simple flowchart edges only, 2,048 characters, up to 24 edges) on demand. Both preserve source on rejection. Version 0.2.0 uses the optional React math and Mermaid entries with host engines. The 0.1.1 site supplies its own adapters.
 - Host integrations use Markflow Data for a weighted report with host-drawn bars, validated extensions, local seat approval and read-only message snapshots. No real reservations, tool calls or persistence. Use synthetic aliases only.
 - Boundaries cover sequence gaps, snapshot recovery and inert untrusted input.
 

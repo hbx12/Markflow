@@ -142,8 +142,8 @@ export default function Docs({ t, lang, theme, slug, section }) {
     <article key={page.slug}>
       <div className="guide-meta">
         <span>{t(en,ar)} {['start','vanilla','hosts','chat'].includes(page.slug)
-          ? <bdi>npm 0.1.0</bdi>
-          : <bdi>{t('Preview','معاينة')} <span dir="ltr">0.2.0-rc.0</span></bdi>}</span>
+          ? <bdi>npm 0.1.1</bdi>
+          : <bdi>{t('Source','المصدر')} <span dir="ltr">0.2.0</span></bdi>}</span>
         <Copy value={page.markdown+'\n'} t={t} label={t('Copy Markdown','نسخ Markdown')}/>
       </div>
       {['overview','start','vanilla','hosts','dom'].includes(page.slug) &&
@@ -151,10 +151,10 @@ export default function Docs({ t, lang, theme, slug, section }) {
           <strong>{t('Integration','التكامل')}</strong>
           {['start','vanilla','hosts','dom'].map((slug,i)=>
             <a key={slug} dir="ltr" href={url(slug)} aria-current={page.slug===slug?'page':undefined}>
-              {['React','Vanilla JS / TS','Vue / Svelte','DOM · RC'][i]}
+              {['React','Vanilla JS / TS','Vue / Svelte','DOM · 0.2'][i]}
             </a>)}
         </div>}
-      {!['preview','data','overview','compatibility'].includes(page.slug) && <a className="preview-path" href="#docs/preview">{t('Using the local candidate? Setup & examples','تستخدم النسخة المرشحة؟ التثبيت والأمثلة')} ↗</a>}
+      {!['preview','data','overview','compatibility'].includes(page.slug) && <a className="preview-path" href="#docs/preview">{t('0.2.0 setup & examples','تثبيت 0.2.0 والأمثلة')} ↗</a>}
       <Markflow document={doc} renderBlock={render}/>
       <a className="edit-link" href={experiment?'#experiments/'+experiment:'#experiments'}><Icon name="pulse"/>{experiment?t('Try this feature','جرّب هذه الميزة'):t('Try live experiments','جرّب الأمثلة الحية')} ↗</a>
       <div className="neighbors">

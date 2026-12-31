@@ -1,8 +1,16 @@
 # @markflowjs/react
 
-**Unpublished 0.2.0-rc.0** · [Pack a standalone app](../../reference/preview.md) from this branch. For npm use [0.1.0](../../reference/start.md) and its matching declarations. Try Preview.jsx with @markflowjs/react/technical, /math and /mermaid. Supply trusted engines and retain source on failed loads. Use cancelView="markdown" to keep reading on cancellation.
+Install in your application with React 18.3.1 or 19:
 
-Use React ^18.3.1 or ^19 with Core exactly 0.2.0-rc.0 in this checkout. Import the optional stylesheet once in the host.
+```sh
+npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/react@0.2.0
+```
+
+If your registry does not yet list 0.2.0, [pack the matching source](https://github.com/hbx12/Markflow/blob/main/reference/preview.md) or stay on 0.1.1 with its bundled declarations. Keep all installed Markflow packages at the same version.
+
+Try Preview.jsx with @markflowjs/react/technical, /math and /mermaid. Supply trusted engines and retain source on failed loads. Use cancelView="markdown" to keep reading on cancellation.
+
+Use React ^18.3.1 or ^19 with Core exactly 0.2.0. Import the optional stylesheet once in the host.
 
 ```jsx
 import React from 'react'

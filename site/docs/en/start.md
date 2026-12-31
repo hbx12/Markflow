@@ -4,13 +4,13 @@ Render a bilingual message with Node.js 24, npm 11 and a POSIX shell. No checkou
 
 ## Install from npm {#install}
 
-Use Bash, Git Bash or WSL for these commands. Run the block in the current shell so the directory change persists. If you run it as a script, change into the printed folder afterward. The React package requires the exact Core peer `0.1.0` and React 19. The starter uses React DOM for the browser.
+Use Bash, Git Bash or WSL for these commands. Run the block in the current shell so the directory change persists. If you run it as a script, change into the printed folder afterward. The React package requires the exact Core peer `0.1.1` and React 19. The starter uses React DOM for the browser.
 
 Stay in the printed temporary directory. Data is optional and included for later tutorials.
 
 {{sample:setup.sh}}
 
-Expect index.html and node_modules. Run `npm ls @markflowjs/core` to verify the renderer shares Core 0.1.0.
+Expect index.html and node_modules. Run `npm ls @markflowjs/core` to verify the renderer shares Core 0.1.1.
 
 ## First render {#render}
 

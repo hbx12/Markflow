@@ -42,7 +42,7 @@ The JSON body is limited to 32 KiB and eight nesting levels. Use 1–24 unique n
 
 ## Optional engines {#engines}
 
-Candidate only. Lazy-load the host wrapper as in [math](#experiments/math) and [flowcharts](#experiments/mermaid). Pass the KaTeX module to MathView from `@markflowjs/react/math` as engine. Up to 512 TeX characters become filtered MathML in the browser. Pass an async function returning SVG from a trusted, strict Mermaid instance to MermaidView from `@markflowjs/react/mermaid`. Use six-digit hex colors. Supply the original fence as children for fallback. Neither module installs an engine.
+Requires 0.2.0. Lazy-load the host wrapper as in [math](#experiments/math) and [flowcharts](#experiments/mermaid). Pass the KaTeX module to MathView from `@markflowjs/react/math` as engine. Up to 512 TeX characters become filtered MathML in the browser. Pass an async function returning SVG from a trusted, strict Mermaid instance to MermaidView from `@markflowjs/react/mermaid`. Use six-digit hex colors. Supply the original fence as children for fallback. Neither module installs an engine.
 
 {{types:react/math}}
 

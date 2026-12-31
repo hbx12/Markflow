@@ -1,16 +1,22 @@
-# Preview the candidate
+# Using Markflow 0.2.0
 
-**0.2.0-rc.0 is unpublished.** For npm use [React 0.1.0](#docs/start) or [Vanilla](#docs/vanilla). The experiments in this checkout use candidate code. The hosted site may show an earlier build.
+Until all three 0.2.0 packages are available on npm, use [React 0.1.1](#docs/start) or [Vanilla](#docs/vanilla), or try the source archives below. Experiments use the version built into this site.
+
+## Install from npm once all three packages are available {#registry}
+
+In an existing React app install matching versions together. Verify a single shared Core with npm ls @markflowjs/core.
+
+{{run:npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/data@0.2.0 @markflowjs/react@0.2.0}}
 
 [Formatted DOM and Web Components](#docs/dom) · [Display adapters and replay](#docs/readers) · [Local add-on](#docs/extensions/addon)
 
 ## Install outside the checkout {#pack}
 
-Use the **feature/optional-modules** branch of hbx12/Markflow. With Node 24 and npm 11, save this as **preview.sh** outside the repository and run it with sh from the checkout root. It packs the three source directories into a fresh temporary app. Change into the printed directory. Check that npm lists a single shared Core 0.2.0-rc.0. React and React DOM 18.3.1 also work as a pair for the tested hydration example.
+Use the 0.2.0 checkout of hbx12/Markflow. With Node 24 and npm 11, save this as **preview.sh** outside the repository and run it with sh from the checkout root. It packs the three source directories into a fresh temporary app. Change into the printed directory. Check that npm lists a single shared Core 0.2.0. React and React DOM 18.3.1 also work as a pair for the tested hydration example.
 
 {{sample:preview.sh}}
 
-Keep your production lockfile separate. To roll back, restore the original app code, manifest and lockfile together and run npm ci. Never mix the candidate renderer with Core 0.1.0.
+Keep your production lockfile separate. To roll back, restore the original app code, manifest and lockfile together and run npm ci. Never mix the 0.2.0 renderer with Core 0.1.1.
 
 ## Choose a family {#families}
 

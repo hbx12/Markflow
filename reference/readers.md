@@ -1,8 +1,8 @@
 # Display adapters and replay
 
-Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
-**Local candidate only.** Start in the [archive app](preview.md#install-outside-the-checkout). The optional `@markflowjs/core/adapters` entry imports no SDK or renderer. Install the readers below to run all fixtures. In production load just the relevant package on the server or via a host-controlled dynamic import. No provider, key, fetch or tool execution is required.
+**Requires 0.2.0.** Start in the [archive app](preview.md#install-outside-the-checkout). The optional `@markflowjs/core/adapters` entry imports no SDK or renderer. Install the readers below to run all fixtures. In production load just the relevant package on the server or via a host-controlled dynamic import. No provider, key, fetch or tool execution is required.
 
 ## Install readers
 

@@ -21,7 +21,7 @@ export function catalog() {
   for (const name of ['core','react','data']) {
     const folder = '../node_modules/@markflowjs/' + name + '/'
     const pkg = JSON.parse(read(folder+'package.json'))
-    assert(pkg.version === '0.2.0-rc.0', name)
+    assert(pkg.version === '0.2.0', name)
     for (const [key, entry] of Object.entries(pkg.exports)) {
       if (key === './theme.css') {
         assert(read('en/react.md').includes('@markflowjs/react/theme.css'), key)

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-[Render formatted Markdown without React](#docs/dom) using the unpublished candidate.
+[Render formatted Markdown without React](#docs/dom) with 0.2.0.
 
 Reproduce a problem with a short synthetic message and the exact event sequence. Avoid sharing real prompts, credentials or private IDs.
 

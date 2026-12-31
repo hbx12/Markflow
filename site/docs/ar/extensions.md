@@ -22,13 +22,13 @@
 
 ## مرادفات المضيف {#aliases}
 
-في المرشح مرّر `iconAliases({shield:['protection','درع']}, registry.props.renderIcon)` من المدخل نفسه إلى renderIcon. يجب تفرّد الأسماء والمرادفات. يحدد التطبيق المجموعة ويبقى الوصف المقروء كما هو.
+في 0.2.0 مرّر `iconAliases({shield:['protection','درع']}, registry.props.renderIcon)` من المدخل نفسه إلى renderIcon. يجب تفرّد الأسماء والمرادفات. يحدد التطبيق المجموعة ويبقى الوصف المقروء كما هو.
 
 يعرض registry.capabilities معرّف كل قدرة ونوعها وإصدارها دون دوال التنفيذ. شارك مع النموذج الأوصاف المصرّح بها فقط. لا تمنح القائمة صلاحيات للأدوات.
 
 ## نطاق الجلسة {#scope}
 
-في النسخة المرشحة استدعِ `registry.scope({allow:['trip.gate','trip:plane'],aliases:{'trip:plane':['طائرة']},locale:'ar',dir:'rtl',onAction})`. مرّر scope.props إلى Markflow أو ادمج عبر `technical({next:scope.props.renderBlock})` ومرّر renderIcon الخاص بالنطاق منفصلًا. احتفظ بالنطاق لكل جلسة واسمح فقط بالمعرّفات المسجلة.
+في 0.2.0 استدعِ `registry.scope({allow:['trip.gate','trip:plane'],aliases:{'trip:plane':['طائرة']},locale:'ar',dir:'rtl',onAction})`. مرّر scope.props إلى Markflow أو ادمج عبر `technical({next:scope.props.renderBlock})` ومرّر renderIcon الخاص بالنطاق منفصلًا. احتفظ بالنطاق لكل جلسة واسمح فقط بالمعرّفات المسجلة.
 
 تستقبل دالة العرض سياق المضيف الاختياري وسيطًا ثانيًا. استدعِ `context?.request?.(value)` من تفاعل مستخدم صريح فقط. يستقبل المضيف معرّف المكوّن والقيمة وعليه التحقق من الصلاحية لكليهما. استدعِ `scope.revoke()` قبل تغيير الخصائص أو إزالة المكوّن. يمنع الطلبات اللاحقة من المعالجات القديمة ولا يتراجع عن عمل سابق. ألغِ العمليات الجارية منفصلًا. أعد العرض بنطاق جديد وhistory بقيمة true لإبقاء سياج المكوّن حرفيًا. استخدم ArchivedMessage للرسائل المحفوظة. دوال العرض موثوقة وليست معزولة.
 

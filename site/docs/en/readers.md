@@ -1,6 +1,6 @@
 # Display adapters and replay
 
-**Local candidate only.** Start in the [archive app](#docs/preview/pack). The optional `@markflowjs/core/adapters` entry imports no SDK or renderer. Install the readers below to run all fixtures. In production load just the relevant package on the server or via a host-controlled dynamic import. No provider, key, fetch or tool execution is required.
+**Requires 0.2.0.** Start in the [archive app](#docs/preview/pack). The optional `@markflowjs/core/adapters` entry imports no SDK or renderer. Install the readers below to run all fixtures. In production load just the relevant package on the server or via a host-controlled dynamic import. No provider, key, fetch or tool execution is required.
 
 ## Install readers {#install}
 

@@ -1,6 +1,14 @@
 # @markflowjs/core
 
-**Unpublished 0.2.0-rc.0** · [Pack a standalone app](../../reference/preview.md) from this branch. For npm use [0.1.0](../../reference/start.md) and its matching declarations. Keep the active generation separate from archived messages. React reading mode uses the cancelled tree without changing document.source.
+Install in your application:
+
+```sh
+npm install --save-exact @markflowjs/core@0.2.0
+```
+
+If your registry does not yet list 0.2.0, [pack the matching source](https://github.com/hbx12/Markflow/blob/main/reference/preview.md) or stay on 0.1.1 with its bundled declarations. Keep all installed Markflow packages at the same version.
+
+Keep the active generation separate from archived messages. React reading mode uses the cancelled tree without changing document.source.
 
 ESM Markdown parser and immutable stream state. GFM is the default. Use the commonmark entry to omit GFM parsing.
 
@@ -17,4 +25,4 @@ Expect `finished Hello **world**`. Send cumulative text as a snapshot. Start a n
 
 [API and examples](https://github.com/hbx12/Markflow/blob/main/reference/core.md) · [Repository](https://github.com/hbx12/Markflow) · [Security](https://github.com/hbx12/Markflow/blob/main/SECURITY.md)
 
-Use [@markflowjs/core/dom](../../reference/dom.md) in browser hosts and [@markflowjs/core/adapters](../../reference/readers.md) for bounded display projections. Both are local candidate entries only. Neither imports React or an SDK.
+Use [@markflowjs/core/dom](https://github.com/hbx12/Markflow/blob/main/reference/dom.md) in browser hosts and [@markflowjs/core/adapters](https://github.com/hbx12/Markflow/blob/main/reference/readers.md) for bounded display projections. Neither imports React or an SDK.

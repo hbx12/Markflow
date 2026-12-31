@@ -17,7 +17,7 @@ engine=sys.argv[3] if len(sys.argv)>3 else 'chromium'
 assert engine in ('chromium','webkit')
 with tempfile.TemporaryDirectory() as directory:
     app=Path(directory)
-    archives=[Path(sys.argv[1]).resolve()/f'markflowjs-{p}-0.2.0-rc.0.tgz' for p in ('core','data','react')]
+    archives=[Path(sys.argv[1]).resolve()/f'markflowjs-{p}-0.2.0.tgz' for p in ('core','data','react')]
     (app/'package.json').write_text('{"private":true,"type":"module"}')
     (app/'index.html').write_text('<meta charset="utf-8"><div id="root"></div><script type="module" src="./main.jsx"></script>')
     shutil.copyfile(Path(__file__).with_suffix('.jsx'),app/'main.jsx')

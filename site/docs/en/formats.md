@@ -20,11 +20,11 @@ Raw HTML remains text. Images use descriptions without downloads. Malformed fina
 
 ## Selection during streaming {#selection}
 
-Keep the same mounted React instance. The full renderer tracks a single literal range across append and finish by block key and UTF-16 offsets, preserving direction when possible. It cannot restore arbitrary transformed text, deleted delimiters or remounted custom content. Default cancellation and generation changes skip restoration. The candidate markdown cancellation view attempts restoration. Scrolling and focus belong to the host.
+Keep the same mounted React instance. The full renderer tracks a single literal range across append and finish by block key and UTF-16 offsets, preserving direction when possible. It cannot restore arbitrary transformed text, deleted delimiters or remounted custom content. Default cancellation and generation changes skip restoration. Version 0.2.0 markdown cancellation view attempts restoration. Scrolling and focus belong to the host.
 
 ## Technical blocks {#technical}
 
-Source candidate only. Pass `technical({alerts:true, tabs:true, next:renderBlock})` from `@markflowjs/react/technical` as renderBlock. Omit next for the built-in fallback. A completed quote starting with > [!NOTE] gets a note landmark. In a closed tabs fence, start each of 2–8 plain text panels with :: followed by a space and its title. Standalone HTTPS images need a trusted image callback returning true for an approved absolute URL. Restrict redirects and destinations with your CSP.
+Requires 0.2.0. Pass `technical({alerts:true, tabs:true, next:renderBlock})` from `@markflowjs/react/technical` as renderBlock. Omit next for the built-in fallback. A completed quote starting with > [!NOTE] gets a note landmark. In a closed tabs fence, start each of 2–8 plain text panels with :: followed by a space and its title. Standalone HTTPS images need a trusted image callback returning true for an approved absolute URL. Restrict redirects and destinations with your CSP.
 
 {{types:react/technical}}
 
@@ -38,7 +38,7 @@ Enable Academic in [Markdown](#experiments/markdown) or set renderText to `acade
 
 ## Local references and rich panels {#papers}
 
-Candidate archives only. In the Markdown experiment enable Academic and enter `[[Notes]] [@demo]`. Supply `academic({citations,prefix:'paper',wiki:new Map([['Notes','paper-cite-demo']])})` as renderText and place `bibliography(citations,'paper','References')` after the renderer. Use a stable unique prefix per message and a Map of approved citation keys to plain labels. The list includes every valid host entry. Wiki keys resolve to host element IDs only. Hash routers should intercept clicks on a[data-markflow-ref] and focus their own targets.
+Requires 0.2.0. In the Markdown experiment enable Academic and enter `[[Notes]] [@demo]`. Supply `academic({citations,prefix:'paper',wiki:new Map([['Notes','paper-cite-demo']])})` as renderText and place `bibliography(citations,'paper','References')` after the renderer. Use a stable unique prefix per message and a Map of approved citation keys to plain labels. The list includes every valid host entry. Wiki keys resolve to host element IDs only. Hash routers should intercept clicks on a[data-markflow-ref] and focus their own targets.
 
 Enable Technical or use `technical({tabs:'markdown',details:true,grid:true})` as renderBlock. Rich tabs use the same titles as plain tabs. Details use the first line as a summary. Both parse the body once with the basic renderer without nested extensions. Each of these fences requires a closing delimiter and a body of at most 8,192 characters.
 

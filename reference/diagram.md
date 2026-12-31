@@ -1,6 +1,6 @@
 # Icons & diagrams
 
-Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
 The full renderer recognizes icons in prose and validated diagram fences. Use `@markflowjs/core/semantic` to inspect the same data outside React.
 
@@ -124,7 +124,7 @@ export function iconParts(value: string, raw: string): (string | SemanticIcon)[]
 
 ## Optional engines
 
-Candidate only. Lazy-load the host wrapper as in [math](https://hbx12.github.io/Markflow/#experiments/math) and [flowcharts](https://hbx12.github.io/Markflow/#experiments/mermaid). Pass the KaTeX module to MathView from `@markflowjs/react/math` as engine. Up to 512 TeX characters become filtered MathML in the browser. Pass an async function returning SVG from a trusted, strict Mermaid instance to MermaidView from `@markflowjs/react/mermaid`. Use six-digit hex colors. Supply the original fence as children for fallback. Neither module installs an engine.
+Requires 0.2.0. Lazy-load the host wrapper as in [math](https://hbx12.github.io/Markflow/#experiments/math) and [flowcharts](https://hbx12.github.io/Markflow/#experiments/mermaid). Pass the KaTeX module to MathView from `@markflowjs/react/math` as engine. Up to 512 TeX characters become filtered MathML in the browser. Pass an async function returning SVG from a trusted, strict Mermaid instance to MermaidView from `@markflowjs/react/mermaid`. Use six-digit hex colors. Supply the original fence as children for fallback. Neither module installs an engine.
 
 **@markflowjs/react/math · TypeScript**
 

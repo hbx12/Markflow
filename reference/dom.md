@@ -1,12 +1,12 @@
 # Formatted DOM without React
 
-Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
-**Unpublished candidate only.** The npm 0.1.0 [Vanilla](vanilla.md) and [Vue and Svelte](hosts.md) examples use host text mappings. Here one optional Core module mounts into a dedicated HTML element. No React, JSX, framework plugin or stylesheet is required.
+**Requires 0.2.0.** The npm 0.1.1 [Vanilla](vanilla.md) and [Vue and Svelte](hosts.md) examples use host text mappings. Here one optional Core module mounts into a dedicated HTML element. No React, JSX, framework plugin or stylesheet is required.
 
 ## Create the app
 
-On the feature/optional-modules branch save **dom.sh** outside the checkout. Run it with sh from the project root using Node 24 and npm 11. Change into the printed folder. This packs only Core. Use a fresh folder per example.
+With the 0.2.0 source save **dom.sh** outside the checkout. Run it with sh from the project root using Node 24 and npm 11. Change into the printed folder. This packs only Core. Use a fresh folder per example.
 
 **dom.sh**
 
@@ -17,7 +17,7 @@ npm pack ./packages/core --ignore-scripts --pack-destination "$app"
 cd "$app"
 pwd
 npm init -y
-npm install --ignore-scripts ./markflowjs-core-0.2.0-rc.0.tgz
+npm install --ignore-scripts ./markflowjs-core-0.2.0.tgz
 npm install -D vite@8.4.6
 echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><main></main><script type="module" src="./reply.mjs"></script>' > index.html
 ~~~~

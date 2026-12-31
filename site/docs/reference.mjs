@@ -26,8 +26,8 @@ for (const guides of Object.values(source.pages)) {
 }
 const files = new Map()
 const heading = label => label.toLowerCase().replace(/[^a-z0-9 -]/g, '').replaceAll(' ', '-')
-const version = '0.2.0-rc.0'
-const stamp = 'Markflow ' + version + ' · Unpublished source · npm starters use 0.1.0'
+const version = '0.2.0'
+const stamp = 'Markflow ' + version + ' · Source · compatibility starters use 0.1.1'
 const code = text => '`' + text + '`'
 const link = page => '[' + page.title + '](' + page.slug + '.md)'
 
@@ -90,12 +90,12 @@ const index = [
   '# Markflow developer reference', stamp,
   'Generated from the bilingual site catalog. The live site and Context7 library /hbx12/markflow can differ from this branch. For the published starter visit https://hbx12.github.io/Markflow/#docs/start.',
   '## Questions to check before writing code',
-  '- Which install path applies? [React](start.md) needs matching Core. [Vanilla](vanilla.md) uses Core and Data. [Vue and Svelte](hosts.md) use host text bindings on npm 0.1.0. For the candidate see [formatted DOM](dom.md) and [reader fixtures](readers.md).',
+  '- Which install path applies? [React](start.md) needs matching Core. [Vanilla](vanilla.md) uses Core and Data. [Vue and Svelte](hosts.md) use host text bindings on npm 0.1.1. For 0.2.0 see [formatted DOM](dom.md) and [reader fixtures](readers.md).',
   '- Does the transport send cumulative text? Use a snapshot. Append deltas only. Verify '+code('gap 1')+' then '+code('finished Gate B4')+' in [Streaming](stream.md).',
   '- Who controls presentation? [Host CSS](styles.md) and [React callbacks](react.md) control output. Check [copy](copy.md), [Shiki](highlight.md) and the [step player](diagram.md) separately.',
   '- Who can act? Only the [host](actions.md). Check [validated extensions](extensions.md) and [display-only history](messages.md) before connecting untrusted input.',
   '- Is the denominator zero? Check [Data](data.md) status before reading a decimal. Expect 75.00 for 300 divided by 4.',
-  '## Candidate imports (local archives only)', '[Preview setup and feature map](preview.md). This inventory follows the checkout. Do not assume every path or prop exists in npm 0.1.0.', inventory.join('\n')
+  '## 0.2.0 imports', '[0.2.0 setup and feature map](preview.md). This inventory follows the checkout. Do not assume every path or prop exists in npm 0.1.1.', inventory.join('\n')
 ]
 source.groups.forEach(([title],i)=>index.push('## '+title,pages.filter(p=>p.group===i).map(p=>'- '+link(p)).join('\n')))
 files.set('index.md',index.join('\n\n')+'\n')

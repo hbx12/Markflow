@@ -36,9 +36,9 @@ def install(tmp, script):
         # Release checks must exercise the tested tarballs, even before a version exists on npm.
         text = source.read_text()
         for name in ("core", "data", "react"):
-            spec = f"@markflowjs/{name}@0.1.0"
+            spec = f"@markflowjs/{name}@0.1.1"
             if spec in text:
-                archive = f"markflowjs-{name}-0.2.0-rc.0.tgz"
+                archive = f"markflowjs-{name}-0.2.0.tgz"
                 shutil.copyfile(Path(sys.argv[2]) / archive, tmp / archive)
                 text = text.replace(spec, f'"$TMPDIR/{archive}"')
         source = tmp / script
@@ -62,7 +62,7 @@ def setup(tmp):
         path = app / "node_modules/@markflowjs" / package
         assert path.is_dir() and path.resolve() == path
         if len(sys.argv) > 2:
-            archive = Path(sys.argv[2]) / f"markflowjs-{package}-0.2.0-rc.0.tgz"
+            archive = Path(sys.argv[2]) / f"markflowjs-{package}-0.2.0.tgz"
             assert integrity(app, package) == "sha512-" + base64.b64encode(
                 hashlib.sha512(archive.read_bytes()).digest()).decode()
     subprocess.run(["npm", "ls", "@markflowjs/core", "--all"], cwd=app, check=True)
@@ -137,11 +137,8 @@ def journey(page, base):
             assert page.evaluate("getSelection().toString().trim()") == "رسالة Hello"
         expect(code).to_have_css("direction", "ltr")
         assert code.text_content() == expected
-        # The registry starter uses 0.1.0, which falls back to plain text on CRLF.
-        # CI always exercises the candidate tarballs and requires real token colors.
-        if len(sys.argv) > 2:
-            expect(code.locator("span").first).to_be_visible()
-            assert code.evaluate("e=>new Set([...e.children].map(t=>getComputedStyle(t).color)).size") > 1
+        expect(code.locator("span").first).to_be_visible()
+        assert code.evaluate("e=>new Set([...e.children].map(t=>getComputedStyle(t).color)).size") > 1
         mixed.get_by_role("button", name=label).click()
         assert page.evaluate("navigator.clipboard.readText()") == expected
     expect(page.locator("strong")).to_have_text(["Before", "After"])
@@ -353,7 +350,7 @@ def verify_host(app, host):
             yield from installed(child)
     assert not {"react", "react-dom", "@markflowjs/react"}.intersection(installed(tree))
     for package in ("core", "data"):
-        assert tree["dependencies"]["@markflowjs/" + package]["version"] == ("0.2.0-rc.0" if len(sys.argv) > 2 else "0.1.0")
+        assert tree["dependencies"]["@markflowjs/" + package]["version"] == ("0.2.0" if len(sys.argv) > 2 else "0.1.1")
         assert not (app / "node_modules/@markflowjs" / package).is_symlink()
     def check(page, base):
         check_vanilla(page, base)

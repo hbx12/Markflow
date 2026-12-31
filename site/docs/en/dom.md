@@ -1,10 +1,10 @@
 # Formatted DOM without React
 
-**Unpublished candidate only.** The npm 0.1.0 [Vanilla](#docs/vanilla) and [Vue and Svelte](#docs/hosts) examples use host text mappings. Here one optional Core module mounts into a dedicated HTML element. No React, JSX, framework plugin or stylesheet is required.
+**Requires 0.2.0.** The npm 0.1.1 [Vanilla](#docs/vanilla) and [Vue and Svelte](#docs/hosts) examples use host text mappings. Here one optional Core module mounts into a dedicated HTML element. No React, JSX, framework plugin or stylesheet is required.
 
 ## Create the app {#install}
 
-On the feature/optional-modules branch save **dom.sh** outside the checkout. Run it with sh from the project root using Node 24 and npm 11. Change into the printed folder. This packs only Core. Use a fresh folder per example.
+With the 0.2.0 source save **dom.sh** outside the checkout. Run it with sh from the project root using Node 24 and npm 11. Change into the printed folder. This packs only Core. Use a fresh folder per example.
 
 {{sample:dom.sh}}
 

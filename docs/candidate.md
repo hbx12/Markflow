@@ -1,6 +1,6 @@
-# Optional modules · 0.2.0-rc.0
+# Optional modules · 0.2.0
 
-Branch build only. [Pack and run a standalone app](../reference/preview.md) or run the full archive checks below. The [registry starters](../reference/start.md) still use the published baseline. For this candidate use Node 24.22.3 and npm 11.19.1, follow [test setup](../CONTRIBUTING.md), then run from the checkout:
+Source validation for 0.2.0. [Pack and run a standalone app](../reference/preview.md) or run the full archive checks below. The [registry starters](../reference/start.md) still use the published baseline. For this candidate use Node 24.22.3 and npm 11.19.1, follow [test setup](../CONTRIBUTING.md), then run from the checkout:
 
 ```sh
 python scripts/check.py --artifacts ../candidate-packs
@@ -137,20 +137,20 @@ The 390 px cold Playground check recorded 773,932 decoded JavaScript bytes acros
 
 ## Standalone preview and release boundaries
 
-[Preview](../reference/preview.md) links the installed baseline, local setup and all experiment families. Run the pack command from this branch. The full checker compares dry runs, actual tar paths and file bytes for Core (19 files), Data (18) and React (25). It checks all exported entry targets and the exact Core peer. The tutorial consumes the same three archives in a temporary Vite app, verifies SHA-512 against its lock, checks the scoped registry under SSR and validates report rows, projection data and two disconnected segments.
+[Preview](../reference/preview.md) links the installed baseline, local setup and all experiment families. Run the pack command from this checkout. The full checker compares dry runs, actual tar paths and file bytes for Core (19 files), Data (18) and React (25). It checks all exported entry targets and the exact Core peer. The tutorial consumes the same three archives in a temporary Vite app, verifies SHA-512 against its lock, checks the scoped registry under SSR and validates report rows, projection data and two disconnected segments.
 
-The published 0.1.0 starters were checked separately from npm, including the strict TypeScript examples, chat, Vanilla, Vue and Svelte. Candidate-only SSR and calculation examples run exclusively against archives.
+The published 0.1.1 starters were checked separately from npm, including the strict TypeScript examples, chat, Vanilla, Vue and Svelte. Candidate-only SSR and calculation examples run exclusively against archives.
 
 A local Vite dev run recorded 14 script requests on opening Preview.jsx, 16 cumulative after the fraction and 30 after the flowchart. The browser checks loading order and output, not fixed counts or production bytes. Blocking KaTeX preserves the TeX source. The cold Playground result above is a separate production build measurement.
 
-Do not tag this candidate. The protected workflow accepts stable versions only and requires a matching main commit, owner release and enabled environment. A future release needs a separate reviewed version change across manifests, exact peer, locks, site catalog, archive checks, examples and generated reference. Rebuild and recheck the actual tarballs. The preview branch cannot serve as the 0.1.1 release source. Check the rollback path before upgrading consumers.
+Validate the exact artifacts offline with `python scripts/release.py v0.2.0 ../candidate-packs`. The [protected release](first-release.md#later-trusted-publishing) requires an owner release at the reviewed main tip and environment approval. Do not tag the feature branch. After all three packages resolve, verify integrity, provenance, the shared Core peer and a clean install before updating live-version labels and refreshing the reference.
 
 ## Browser and reader boundaries
 
 - Copy [the DOM example](../reference/dom.md) into its own Core-only Vite app. The four browser hosts passed in Chromium. Plain DOM and the light-DOM Web Component also passed in Playwright Firefox 153 on Linux. Checks include Arabic selection on a completed paragraph through cancellation and finish, code direction, list links, quotes, table cells, blocked image requests and replay. Unchanged nodes at the same position retain identity. Rewritten text, shifted nodes, SSR and native framework hydration are outside this entry.
 - The [reader examples](../reference/readers.md) use ai 7.1.20, @json-render/core 0.24.0, @a2ui/web_core 0.19.1 (v0.9.1 schema), @openuidev/lang-core 1.4.2 and @ag-ui/core 1.0.9 (1.0 event schema). The [add-on](../reference/extensions.md#local-add-on) is a local module, not evidence from another developer.
 - Separate esbuild 0.25.12 browser ESM bundles (minified, then Node gzip) measured 2,224 / 1,061 bytes for core/dom and 4,875 / 2,080 for core/adapters. Each had one input, excluding parser, readers and host code. Neither entry appeared in Core or CommonMark input graphs. These are isolated module sizes, not full application costs.
-- publint 0.3.25 passed for each package. A separate smoke app installed all three 0.1.0 packages, switched to the three local archives, then restored the original manifest and lock with npm ci. Arabic React SSR and a Data ratio passed at all three stages, with one shared Core. Remove candidate-only imports before rolling back.
+- publint 0.3.25 passed for each package. A separate smoke app installed all three 0.1.1 packages from npm, switched to the three 0.2.0 local archives, then restored the original manifest and lock with npm ci. Arabic React SSR and a Data ratio passed at all three stages, with one shared Core. Remove candidate-only imports before rolling back.
 
 ## Retrieval checks after publication
 

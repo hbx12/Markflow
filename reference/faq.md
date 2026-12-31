@@ -1,8 +1,8 @@
 # Troubleshooting
 
-Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
-[Render formatted Markdown without React](dom.md) using the unpublished candidate.
+[Render formatted Markdown without React](dom.md) with 0.2.0.
 
 Reproduce a problem with a short synthetic message and the exact event sequence. Avoid sharing real prompts, credentials or private IDs.
 

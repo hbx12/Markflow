@@ -10,7 +10,7 @@ HASHES = {name: "sha512-" + name for name in r.PACKAGES}
 def records(existing=()):
     result = {}
     for name in r.PACKAGES:
-        versions = {"0.1.0": {}}
+        versions = {"0.1.0": {}, "0.1.1": {}}
         if name in existing:
             versions[VERSION] = {"dist": {"integrity": HASHES[name],
                                           "attestations": {"provenance": {"predicateType": "test"}}}}
@@ -62,6 +62,39 @@ class ReleaseTests(unittest.TestCase):
             r.prefix(VERSION, HASHES, state)
         with self.assertRaises(KeyError):
             r.prefix(VERSION, HASHES, {})
+
+    @patch("release.subprocess.run")
+    @patch("release.live")
+    @patch("release.archives", return_value=([r.Path(x) for x in r.PACKAGES], HASHES, "trusted"))
+    @patch("release.sources", return_value=VERSION)
+    @patch("release.registry")
+    @patch("sys.argv", ["release.py", "v0.2.0", "out", "--publish"])
+    @patch.dict(r.os.environ, GITHUB_JOB="publish", RELEASE_ENABLED="true",
+                EXPECTED_DIGEST="trusted", GITHUB_RUN_ATTEMPT="1")
+    @patch("release.time.sleep")
+    def test_visibility(self, sleep, registry, sources, archives, live, run):
+        # Core first appears after 90 seconds. Only reads can be repeated.
+        registry.side_effect = [0, 0] + [0] * 9 + [1, 1, 2, 2, 3]
+        r.main()
+        self.assertEqual(sleep.call_count, 9)
+        self.assertEqual([r.Path(c.args[0][2]).name for c in run.call_args_list], list(r.PACKAGES))
+        for observed, waits in [(0, 15), (2, 0)]:
+            with self.subTest(observed=observed):
+                sleep.reset_mock()
+                run.reset_mock()
+                registry.side_effect = [0, 0] + [observed] * 16
+                with self.assertRaises(ValueError):
+                    r.main()
+                run.assert_called_once()
+                self.assertEqual(sleep.call_count, waits)
+
+    @patch("release.time.sleep")
+    @patch("release.registry", return_value=0)
+    @patch("release.time.monotonic", side_effect=[0, 151])
+    def test_slow_reads_consume_budget(self, clock, registry, sleep):
+        with self.assertRaisesRegex(ValueError, "pending"):
+            r.wait_for_visibility(0, VERSION, HASHES)
+        sleep.assert_not_called()
 
     @patch("release.subprocess.run")
     @patch("release.live")

@@ -1,10 +1,10 @@
 # Data API
 
-Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
 Use `@markflowjs/data` independently of Markdown or React. Keep one selected row set for charts, tables and calculations. Treat units as metadata and convert incompatible units before aggregating.
 
-[Run the table and chart sample](preview.md#tables-and-plots) · unpublished 0.2.0-rc.0 archives only.
+[Run the table and chart sample](preview.md#tables-and-plots) · 0.2.0.
 
 ## Weighted result
 
@@ -79,7 +79,7 @@ export function projectRows<K extends string>(dataset: Dataset, options: {
 
 ## Optional projections
 
-Candidate only. Import the functions below from `@markflowjs/data/tables`, `@markflowjs/data/charts` and `@markflowjs/data/polynomial` respectively. In [reports](https://hbx12.github.io/Markflow/#experiments/report), try `tablePage(dataset,{sort:'amount',limit:20})`. Group counts precede paging. Export the page with json(). Pass its rows to `chartOptions(rows,'amount','bar')` for ECharts 6. Keep the table when options are null. Use only integer data with unique labels, at most 500 rows. No engine is bundled.
+Requires 0.2.0. Import the functions below from `@markflowjs/data/tables`, `@markflowjs/data/charts` and `@markflowjs/data/polynomial` respectively. In [reports](https://hbx12.github.io/Markflow/#experiments/report), try `tablePage(dataset,{sort:'amount',limit:20})`. Group counts precede paging. Export the page with json(). Pass its rows to `chartOptions(rows,'amount','bar')` for ECharts 6. Keep the table when options are null. Use only integer data with unique labels, at most 500 rows. No engine is bundled.
 
 In [math](https://hbx12.github.io/Markflow/#experiments/math), `polynomial([-1,0,1],-2,2)` samples x²−1 at 101 points and returns derivative coefficients [0,2]. Floating-point arithmetic, ascending powers, degree ≤32, 1–2048 intervals. Invalid ranges and overflows throw RangeError. Edit both domain limits within ±1,000,000 and enable the dashed derivative to compare curves at the same scale.
 
@@ -230,7 +230,7 @@ Extend the trusted mathjs backend with multiply, lusolve, fraction and std. Use 
 
 ## Measured rows and paging
 
-From the candidate tables entry, build `const index = measureRows(rows, row => row.height)` using known positive pixel heights. Rebuild after sort, filtering or measurement changes. Construction costs O(n) for up to a million rows. Use `index.window(scrollTop,200)` with before and after spacing. Move with `index.move(i,event.key,200)` and scroll to `index.position(next)` before focusing the mounted row. Null means unhandled. Try Home, End, arrows, Page Down and Space on a checkbox in the Reports virtual table. The host controls layout and focus.
+From the 0.2.0 tables entry, build `const index = measureRows(rows, row => row.height)` using known positive pixel heights. Rebuild after sort, filtering or measurement changes. Construction costs O(n) for up to a million rows. Use `index.window(scrollTop,200)` with before and after spacing. Move with `index.move(i,event.key,200)` and scroll to `index.position(next)` before focusing the mounted row. Null means unhandled. Try Home, End, arrows, Page Down and Space on a checkbox in the Reports virtual table. The host controls layout and focus.
 
 Use `filterRows(dataset,[{field:'price',op:'gte',value:4}],'all')` to obtain one row set for the table, chartOptions and `pivot(rows,'city','quarter','price')`. Use up to 32 conditions, all or any, with eq, contains, gte or lte. Pivot returns nested Maps with exact bigint sums and counts excluding nulls. Update stable IDs via `selectRows(ids,page.rows,true)` across pages. Clear IDs when the dataset changes.
 
