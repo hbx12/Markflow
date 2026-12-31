@@ -6,7 +6,7 @@
   <a href="README.ar.md" lang="ar" dir="rtl">العربية</a> ·
   <a href="https://hbx12.github.io/Markflow/">Website</a> ·
   <a href="https://hbx12.github.io/Markflow/#docs/start">Docs</a> ·
-  <a href="reference/index.md">API reference</a> ·
+  <a href="reference/index.md">Branch API reference</a> ·
   <a href="https://hbx12.github.io/Markflow/#play">Playground</a> ·
   <a href="#stream-your-first-reply">Quickstart</a> ·
   <a href="reference/chat.md">Build a chat</a> ·
@@ -16,8 +16,6 @@
 </p>
 
 Markflow is a streaming Markdown engine for JavaScript and TypeScript. It keeps the source and the parsed document together as an AI chat reply arrives, even when a chunk ends halfway through a link or code fence.
-
-**Branch preview · 0.2.0-rc.0 is unpublished.** [Pack a standalone app](reference/preview.md) to try [reading after cancel](reference/stream.md#keep-reading-after-cancel), [technical Markdown](reference/formats.md), [host extensions](reference/extensions.md), [math and Mermaid](reference/preview.md#math-on-demand) and [table and plot projections](reference/preview.md#tables-and-plots). The hosted site and npm quickstart follow the public baseline.
 
 **0.1.0 on npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react) · [Try Core](#stream-your-first-reply)
 
@@ -30,6 +28,8 @@ npm install @markflowjs/core @markflowjs/react
 ```
 
 Core only: `npm install @markflowjs/core`. [Data](reference/data.md) is optional.
+
+**Branch preview · `0.2.0-rc.0` is unpublished.** [Build a standalone app from the package archives](reference/preview.md) to try [formatted Markdown without React](reference/dom.md), [reader integrations and replay](reference/readers.md), [reading after cancel](reference/stream.md#keep-reading-after-cancel), [technical Markdown](reference/formats.md), [host extensions](reference/extensions.md), [math and Mermaid](reference/preview.md#math-on-demand) and [tables and plots](reference/preview.md#tables-and-plots).
 
 The examples use synthetic replies and need no model account.
 
@@ -142,7 +142,7 @@ Set panel, border, text, code and focus colors on the same parent. Omit `copy` o
 
 In the [React starter](reference/start.md), render each updated document with `<Markflow document={doc} />`. For a custom DOM view, begin with `element.textContent = doc.source` and map supported blocks explicitly. Never grant action permissions from Markdown.
 
-Follow the [Vanilla JavaScript and TypeScript guide](reference/vanilla.md) to leave React out entirely. The npm [Vue and Svelte examples](reference/hosts.md) use host text views. Candidate archives add [formatted DOM mounts](reference/dom.md) and [five bounded display adapters](reference/readers.md). With npm 0.1.0 the site owns the math and Mermaid adapters. This branch adds optional React entries for host-supplied engines. Check [compatibility](reference/compatibility.md) before choosing an integration.
+Follow the [Vanilla JavaScript and TypeScript guide](reference/vanilla.md) to leave React out entirely. The npm [Vue and Svelte examples](reference/hosts.md) use host text views. With npm 0.1.0 the site owns the math and Mermaid adapters. This branch adds optional React entries for host-supplied engines. Check [compatibility](reference/compatibility.md) before choosing an integration.
 
 ## Verify the archives and tutorial
 
