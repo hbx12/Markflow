@@ -1,6 +1,6 @@
 # AI SDK
 
-[Try the 0.2.0 readers and replay](#docs/readers) for ordered text, tool and source parts. This page starts with the published 0.1.1 text path.
+[Try the 0.2.0 readers and replay](#docs/readers) for ordered text, tool and source parts. This page starts with the published 0.2.0 text path.
 
 The AI SDK returns cumulative UI messages. Replace the previous view after every update. This example uses the real **ai 7.1.20** reader and a local stream of decoded UI chunks.
 

@@ -32,7 +32,7 @@
 
 ## الحدود {#limits}
 
-استخدم [Preview.jsx](#docs/preview/math) من الأرشيفات المحلية. مرّر ألوان التطبيق إلى MermaidView من `@markflowjs/react/mermaid`. عيّن stroke وarrow إلى #126659 مثلًا. يبدأ كل لون من surface وnode وstroke وtext وedge وarrow بالرمز # ثم ست خانات ست عشرية. أبقِ الألوان خارج ماركداون.
+استخدم [Preview.jsx](#docs/preview/math) في التطبيق المستقل. مرّر ألوان التطبيق إلى MermaidView من `@markflowjs/react/mermaid`. عيّن stroke وarrow إلى #126659 مثلًا. يبدأ كل لون من surface وnode وstroke وtext وedge وarrow بالرمز # ثم ست خانات ست عشرية. أبقِ الألوان خارج ماركداون.
 
 [جرّب إضافة Mermaid الاختيارية](#experiments/mermaid). تقبل كتلة mermaid مغلقة واحدة حتى ٢٠٤٨ وحدة UTF-16 و٢٤ وصلة بسيطة. عطّل إضافة المضيف لمعاينة المصدر. لا تدعم تعليمات التحكم أو الروابط أو الأنماط الحرة. يحدّث التطبيق الصورة المنقّاة عند تغيير الألوان.
 

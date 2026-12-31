@@ -1,6 +1,6 @@
 # Icons & diagrams
 
-Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
+Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
 
 The full renderer recognizes icons in prose and validated diagram fences. Use `@markflowjs/core/semantic` to inspect the same data outside React.
 
@@ -96,7 +96,7 @@ console.log(iconParts(text, text).find(part => typeof part !== 'string').label)
 
 ## Limits
 
-Use [Preview.jsx](preview.md#math-on-demand) from the local archives. Pass a host-owned palette to MermaidView from `@markflowjs/react/mermaid`. Set stroke and arrow to #126659, for example. Each surface, node, stroke, text, edge and arrow color requires a hash and six hex digits. Never take colors from Markdown.
+Use [Preview.jsx](preview.md#math-on-demand) in the standalone app. Pass a host-owned palette to MermaidView from `@markflowjs/react/mermaid`. Set stroke and arrow to #126659, for example. Each surface, node, stroke, text, edge and arrow color requires a hash and six hex digits. Never take colors from Markdown.
 
 [Try the optional Mermaid adapter](https://hbx12.github.io/Markflow/#experiments/mermaid). It accepts one closed mermaid fence of up to 2,048 UTF-16 units with up to 24 simple flowchart edges. Disable the host adapter to inspect the source. Directives, URLs and arbitrary styles stay unsupported. The host redraws the sanitized image on color changes.
 

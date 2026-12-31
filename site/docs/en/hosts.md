@@ -1,6 +1,6 @@
 # Vue and Svelte examples
 
-[Render formatted Markdown without React](#docs/dom) with 0.2.0. The npm 0.1.1 examples below keep the original host bindings.
+The examples below map text in the host. For rich output use [Core DOM](#docs/dom) with the same package.
 
 Start with the [Vanilla application](#docs/vanilla). Stop Vite. Keep vanilla.mjs, the installed packages and the host buttons. Pick one example per app. Both adapters receive real Core documents and display raw block text, including heading markers. These are local experiments with no framework package from Markflow.
 

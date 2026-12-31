@@ -32,7 +32,7 @@ Use `<Markflow document={doc} steps={ { locale: 'ar', labels: { next: 'تقدم'
 
 ## Limits {#limits}
 
-Use [Preview.jsx](#docs/preview/math) from the local archives. Pass a host-owned palette to MermaidView from `@markflowjs/react/mermaid`. Set stroke and arrow to #126659, for example. Each surface, node, stroke, text, edge and arrow color requires a hash and six hex digits. Never take colors from Markdown.
+Use [Preview.jsx](#docs/preview/math) in the standalone app. Pass a host-owned palette to MermaidView from `@markflowjs/react/mermaid`. Set stroke and arrow to #126659, for example. Each surface, node, stroke, text, edge and arrow color requires a hash and six hex digits. Never take colors from Markdown.
 
 [Try the optional Mermaid adapter](#experiments/mermaid). It accepts one closed mermaid fence of up to 2,048 UTF-16 units with up to 24 simple flowchart edges. Disable the host adapter to inspect the source. Directives, URLs and arbitrary styles stay unsupported. The host redraws the sanitized image on color changes.
 

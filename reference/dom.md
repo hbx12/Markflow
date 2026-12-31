@@ -1,23 +1,22 @@
 # Formatted DOM without React
 
-Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
+Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
 
-**Requires 0.2.0.** The npm 0.1.1 [Vanilla](vanilla.md) and [Vue and Svelte](hosts.md) examples use host text mappings. Here one optional Core module mounts into a dedicated HTML element. No React, JSX, framework plugin or stylesheet is required.
+Mount formatted Markdown into an HTML element with `@markflowjs/core/dom`. No React, JSX or stylesheet is required. Compare [Vanilla](vanilla.md) and [Vue and Svelte](hosts.md) for host-controlled text rendering.
 
 ## Create the app
 
-With the 0.2.0 source save **dom.sh** outside the checkout. Run it with sh from the project root using Node 24 and npm 11. Change into the printed folder. This packs only Core. Use a fresh folder per example.
+With Node 24 and npm 11, run `sh dom.sh` and change into the printed folder. This installs only Core and the Vite development server. Use a fresh folder per example.
 
 **dom.sh**
 
 ~~~~sh
 set -eu
 app=$(mktemp -d)
-npm pack ./packages/core --ignore-scripts --pack-destination "$app"
 cd "$app"
 pwd
 npm init -y
-npm install --ignore-scripts ./markflowjs-core-0.2.0.tgz
+npm install --ignore-scripts --save-exact @markflowjs/core@0.2.0
 npm install -D vite@8.4.6
 echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><main></main><script type="module" src="./reply.mjs"></script>' > index.html
 ~~~~

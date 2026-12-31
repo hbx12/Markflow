@@ -12,7 +12,7 @@ const Experiments = React.lazy(() => import('./Experiments.jsx'))
 const Lab = React.lazy(() => import('./Lab.jsx'))
 const Docs = React.lazy(() => import("./Docs.jsx"))
 
-const installCommand = 'npm install @markflowjs/core @markflowjs/react'
+const installCommand = 'npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/react@0.2.0'
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 function App() {
   const [draft, edit] = useState(null)
@@ -76,7 +76,7 @@ function App() {
             <div className="quick-install" dir="ltr">
               <span aria-hidden="true">$</span>
               <code>{installCommand}</code>
-              <Copy value={installCommand} t={t} iconLabel={t('Copy install command for React 19','نسخ أمر التثبيت لمشروع React 19')}/>
+              <Copy value={installCommand} t={t} iconLabel={t('Copy Markflow 0.2.0 install command for React','نسخ أمر تثبيت Markflow 0.2.0 لمشروع React')}/>
             </div>
           </div>
         </div>:<div className="lead">

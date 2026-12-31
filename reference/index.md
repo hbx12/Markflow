@@ -1,12 +1,12 @@
 # Markflow developer reference
 
-Markflow 0.2.0 · Source · compatibility starters use 0.1.1
+Markflow 0.2.0 · npm · TypeScript and runnable examples
 
-Generated from the bilingual site catalog. The live site and Context7 library /hbx12/markflow can differ from this branch. For the published starter visit https://hbx12.github.io/Markflow/#docs/start.
+Generated from the bilingual site catalog. Check that answers from Context7 library /hbx12/markflow match the installed version. For the React starter visit https://hbx12.github.io/Markflow/#docs/start.
 
 ## Questions to check before writing code
 
-- Which install path applies? [React](start.md) needs matching Core. [Vanilla](vanilla.md) uses Core and Data. [Vue and Svelte](hosts.md) use host text bindings on npm 0.1.1. For 0.2.0 see [formatted DOM](dom.md) and [reader fixtures](readers.md).
+- Which install path applies? [React](start.md) needs matching Core. [Vanilla](vanilla.md) uses Core and Data. [Vue and Svelte](hosts.md) can use host text bindings. See also [formatted DOM](dom.md) and [reader fixtures](readers.md).
 
 - Does the transport send cumulative text? Use a snapshot. Append deltas only. Verify `gap 1` then `finished Gate B4` in [Streaming](stream.md).
 
@@ -18,7 +18,7 @@ Generated from the bilingual site catalog. The live site and Context7 library /h
 
 ## 0.2.0 imports
 
-[0.2.0 setup and feature map](preview.md). This inventory follows the checkout. Do not assume every path or prop exists in npm 0.1.1.
+[0.2.0 setup and feature map](preview.md). Use the 0.2.0 declarations and match the Core peer exactly.
 
 - `@markflowjs/core` · [Core API](core.md) · `applyInput`, `assistantSnapshot`, `createDocument`, `parseDocument` · Types `Block`, `Dialect`, `Document`, `Input`, `Revision`, `Span`
 - `@markflowjs/core/adapters` · [Display adapters and replay](readers.md) · `assistantParts`, `openText`, `runView`, `textCard`, `textSurface` · Types `DisplayMessage`, `DisplayPart`, `RunView`

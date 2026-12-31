@@ -1,8 +1,8 @@
 # Vue and Svelte examples
 
-Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
+Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
 
-[Render formatted Markdown without React](dom.md) with 0.2.0. The npm 0.1.1 examples below keep the original host bindings.
+The examples below map text in the host. For rich output use [Core DOM](dom.md) with the same package.
 
 Start with the [Vanilla application](vanilla.md). Stop Vite. Keep vanilla.mjs, the installed packages and the host buttons. Pick one example per app. Both adapters receive real Core documents and display raw block text, including heading markers. These are local experiments with no framework package from Markflow.
 

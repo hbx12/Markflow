@@ -1,6 +1,6 @@
 # Code colors
 
-Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
+Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
 
 The separate `@markflowjs/react/highlight` entry uses Shiki to produce React text spans. The main and basic entries do not load it.
 

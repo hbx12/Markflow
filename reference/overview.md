@@ -1,16 +1,16 @@
 # Overview
 
-Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
+Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
 
 Markflow turns Markdown into a document you can inspect, update and render. Start with one complete reply, then replace the string with events as they arrive.
 
-[0.2.0 setup and feature map](preview.md) · Use source archives until all three packages are on npm.
+[Install 0.2.0 and explore the examples](preview.md) · [Upgrade and rollback](preview.md#upgrade-and-rollback)
 
 [Formatted DOM and Web Components](dom.md) · [Display adapters and replay](readers.md) · [Local add-on](extensions.md#local-add-on)
 
 ## Choose a path
 
-Version `0.1.1` is available on npm. Choose one setup below. Use [the editor](https://hbx12.github.io/Markflow/#play) for free-form input or [experiments](https://hbx12.github.io/Markflow/#experiments) for guided controls.
+Version `0.2.0` is available on npm. Choose one setup below. Use [the editor](https://hbx12.github.io/Markflow/#play) for free-form input or [experiments](https://hbx12.github.io/Markflow/#experiments) for guided controls.
 
 - [Start with React](start.md) for the optional UI.
 
@@ -30,7 +30,7 @@ For plain CommonMark, pair [commonmark and basic](react.md#minimal-renderer). Ad
 
 ## What you can rely on
 
-These guides cover source version **0.2.0** and use **0.1.1** for npm starters. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](compatibility.md) before integrating and [security](safety.md) before displaying model output.
+These guides cover the **0.2.0** npm packages. They include the installed TypeScript declarations and examples you can run without a provider account. Check [compatibility](compatibility.md) before integrating and [security](safety.md) before displaying model output.
 
 ## Work with a coding assistant
 

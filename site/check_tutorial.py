@@ -36,7 +36,7 @@ def install(tmp, script):
         # Release checks must exercise the tested tarballs, even before a version exists on npm.
         text = source.read_text()
         for name in ("core", "data", "react"):
-            spec = f"@markflowjs/{name}@0.1.1"
+            spec = f"@markflowjs/{name}@0.2.0"
             if spec in text:
                 archive = f"markflowjs-{name}-0.2.0.tgz"
                 shutil.copyfile(Path(sys.argv[2]) / archive, tmp / archive)
@@ -45,7 +45,20 @@ def install(tmp, script):
         source.write_text(text)
     subprocess.run(["sh", "-ec", '. "$1"\nprintf "%s" "$app" > "$TMPDIR/location"',
                     "sh", source], cwd=site.parent, check=True)
-    return Path((tmp / "location").read_text())
+    app = Path((tmp / "location").read_text())
+    tree = json.loads((app / "package-lock.json").read_bytes())["packages"]
+    expected = {"core"}
+    if script != "dom.sh":
+        expected.add("data")
+    if script in ("setup.sh", "preview.sh"):
+        expected.add("react")
+    assert {key.split("/")[-1] for key in tree if key.startswith("node_modules/@markflowjs/")} == expected
+    for name in expected:
+        entry = tree["node_modules/@markflowjs/" + name]
+        assert entry["version"] == "0.2.0" and not entry.get("link")
+        if len(sys.argv) == 2:
+            assert entry["resolved"].startswith("https://registry.npmjs.org/@markflowjs/")
+    return app
 
 
 def integrity(app, package):
@@ -79,11 +92,10 @@ def setup(tmp):
     shutil.copyfile(site / "consumer.mts", app / "consumer.mts")
     subprocess.run(["node", "node_modules/typescript/bin/tsc", "--noEmit", "--strict",
                     "--module", "nodenext", "--target", "es2022", "consumer.mts"], cwd=app, check=True)
-    if len(sys.argv) > 2:
-        shutil.copyfile(site / "candidate.mts", app / "candidate.mts")
-        subprocess.run(["node", "node_modules/typescript/bin/tsc", "--noEmit", "--strict",
-                        "--module", "nodenext", "--target", "es2022", "candidate.mts"], cwd=app, check=True)
-        subprocess.run(["node", "candidate.mts"], cwd=app, check=True)
+    shutil.copyfile(site / "candidate.mts", app / "candidate.mts")
+    subprocess.run(["node", "node_modules/typescript/bin/tsc", "--noEmit", "--strict",
+                    "--module", "nodenext", "--target", "es2022", "candidate.mts"], cwd=app, check=True)
+    subprocess.run(["node", "candidate.mts"], cwd=app, check=True)
     for key, expected in outputs.items():
         result = subprocess.check_output(["node", key + ".mjs"], cwd=app, text=True).strip()
         assert result == expected, (key, result)
@@ -257,7 +269,7 @@ def verify_preview(app):
     subprocess.run(["sh", "analysis.sh"], cwd=app, check=True)
     analysis = subprocess.check_output(["node", "analysis.mjs"], cwd=app, text=True)
     assert analysis.splitlines() == ["[[2],[1]]", "3", "true"], analysis
-    print("Passed preview archives, scoped SSR, cancellation, engine loading, reports and calculations.")
+    print("Passed standalone example, scoped SSR, cancellation, engine loading, reports and calculations.")
 
 
 def dom_journey(page, base):
@@ -350,7 +362,7 @@ def verify_host(app, host):
             yield from installed(child)
     assert not {"react", "react-dom", "@markflowjs/react"}.intersection(installed(tree))
     for package in ("core", "data"):
-        assert tree["dependencies"]["@markflowjs/" + package]["version"] == ("0.2.0" if len(sys.argv) > 2 else "0.1.1")
+        assert tree["dependencies"]["@markflowjs/" + package]["version"] == "0.2.0"
         assert not (app / "node_modules/@markflowjs" / package).is_symlink()
     def check(page, base):
         check_vanilla(page, base)
@@ -386,11 +398,12 @@ def verify_vanilla(tmp, react):
         entry = variant / "vanilla.mjs"
         entry.write_text(entry.read_text().replace("./view.mjs", "./" + host + "-view.mjs"))
         verify_host(variant, host)
-        if len(sys.argv)>2:
-            check_dom(variant,host)
-    if len(sys.argv)>2:
-        check_dom(app,'dom')
-        check_dom(app,'element')
+        check_dom(variant, host)
+    dom = install(tmp, "dom.sh")
+    assert integrity(dom, "core") == integrity(react, "core")
+    assert not (dom / "node_modules/react").exists()
+    check_dom(dom, "dom")
+    check_dom(dom, "element")
 
 
 with tempfile.TemporaryDirectory() as folder:
@@ -403,20 +416,13 @@ with tempfile.TemporaryDirectory() as folder:
     print("Passed first render, chat lifecycle, history, recovery and six component examples.")
     verify_vanilla(Path(folder), app)
 
-    if len(sys.argv) > 2:
-        # Use exactly the artifacts checked above. Exercise the documented setup in a separate app.
-        command = (copies / "preview.sh").read_text()
-        pack = next(line for line in command.splitlines() if line.startswith("npm pack "))
-        command = command.replace(pack, 'cp "$TMPDIR"/markflowjs-*.tgz "$app/"')
-        subprocess.run(["sh", "-ec", command + '\nprintf "%s" "$app" > "$TMPDIR/location"'],
-                       cwd=site.parent, check=True)
-        preview_app = Path((Path(folder) / "location").read_text())
-        for file in ("Preview.jsx","report.mjs","engines.sh","scope.mjs","analysis.sh","analysis.mjs","cancel.mjs"):
-            shutil.copyfile(copies / file, preview_app / file)
-        for package in ("core","data","react"):
-            assert integrity(preview_app,package) == integrity(app,package)
-        verify_preview(preview_app)
-        for file in ("readers.sh", "gate-addon.mjs", "addon.mjs"):
-            shutil.copyfile(copies / file, preview_app / file)
-        assert subprocess.check_output(["node","addon.mjs"],cwd=preview_app,text=True).strip()=="true true true"
-        check_readers(preview_app)
+    preview_app = install(Path(folder), "preview.sh")
+    for file in ("Preview.jsx","report.mjs","engines.sh","scope.mjs","analysis.sh","analysis.mjs","cancel.mjs"):
+        shutil.copyfile(copies / file, preview_app / file)
+    for package in ("core","data","react"):
+        assert integrity(preview_app,package) == integrity(app,package)
+    verify_preview(preview_app)
+    for file in ("readers.sh", "gate-addon.mjs", "addon.mjs"):
+        shutil.copyfile(copies / file, preview_app / file)
+    assert subprocess.check_output(["node","addon.mjs"],cwd=preview_app,text=True).strip()=="true true true"
+    check_readers(preview_app)

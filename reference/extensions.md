@@ -1,6 +1,6 @@
 # Extension registry
 
-Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
+Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
 
 `createExtensions()` from `@markflowjs/react/extensions` returns an empty immutable registry. Keep the returned value after each add or replace. Spread registry.props into Markflow to install renderBlock and renderIcon.
 
@@ -95,7 +95,7 @@ Factories get optional host context as a second argument. Invoke `context?.reque
 
 ## One reply only
 
-In the [archive app](preview.md), save **scope.mjs** and run `node scope.mjs`. Expect four true values. Register a validated ranking card and trophy, then change just the trophy in one reply by using local instead of base. Both aliases select the same icon. A duplicate alias throws. A missing registration retains the original label or component fence. If an optional icon import fails, keep the previous registry and do not grant the missing capability. Archive the source, never live callbacks. This SSR example disposes immediately. In the browser revoke on session teardown.
+In the [standalone app](preview.md), save **scope.mjs** and run `node scope.mjs`. Expect four true values. Register a validated ranking card and trophy, then change just the trophy in one reply by using local instead of base. Both aliases select the same icon. A duplicate alias throws. A missing registration retains the original label or component fence. If an optional icon import fails, keep the previous registry and do not grant the missing capability. Archive the source, never live callbacks. This SSR example disposes immediately. In the browser revoke on session teardown.
 
 **scope.mjs**
 
@@ -129,7 +129,7 @@ To change only table headers, prefer host CSS such as `.reply [data-markflow-tab
 
 ## Local add-on
 
-In the [archive app](preview.md) save both files and run `node addon.mjs`. Expect true true true for the registered gate, version mismatch and removal. This separate host module uses the public registry. It demonstrates a local integration, not an external contributor test. See [model instructions](readers.md#instructions-for-a-model).
+In the [standalone app](preview.md) save both files and run `node addon.mjs`. Expect true true true for the registered gate, version mismatch and removal. This separate host module uses the public registry. It demonstrates a local integration, not an external contributor test. See [model instructions](readers.md#instructions-for-a-model).
 
 **gate-addon.mjs**
 
