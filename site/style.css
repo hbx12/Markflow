@@ -47,9 +47,13 @@ i.on { background:var(--accent); box-shadow:0 0 0 5px color-mix(in srgb,var(--ac
 h1 { margin:0; font-size:clamp(62px,7.4vw,100px); letter-spacing:-.078em; line-height:.99; font-weight:600 }
 em { font-style:normal; color:var(--accent) }
 .intro p,.lead p { color:var(--muted); font-size:18px; max-width:475px; margin:23px 0 30px }
+.install-method { display:flex; gap:4px; margin:14px 0 5px }
+.install-method button { font:13px var(--mono); min-height:32px; color:var(--muted); border:1px solid transparent }
+.install-method button[aria-pressed=true] { color:var(--fg); border-color:var(--border); background:var(--soft) }
+.install-method button:hover { color:var(--accent) }
 .quick-install {
   position:relative; display:flex; align-items:center; gap:10px; width:fit-content; max-width:100%;
-  margin-top:16px; padding:2px 3px 2px 14px; border:1px solid var(--border); border-radius:10px;
+  padding:2px 3px 2px 14px; border:1px solid var(--border); border-radius:10px;
   background:var(--panel); font:14px/1.55 var(--mono); text-align:left;
 }
 .quick-install > span[aria-hidden] { align-self:flex-start; padding-top:10px; color:var(--accent); user-select:none }
@@ -62,6 +66,10 @@ em { font-style:normal; color:var(--accent) }
   .quick-install { font-size:13px; gap:7px; padding-left:10px }
   .quick-install code { text-wrap:balance }
   .quick-install > span[aria-hidden] { padding-top:6px }
+}
+@media(max-width:360px) {
+  .quick-install > span[aria-hidden] { display:none }
+  .quick-install { gap:4px; padding-left:8px }
 }
 .actions a,.secondary { padding:0 21px; min-height:46px; border-radius:9px; font-size:15px; font-weight:550; width:fit-content; transition:background .2s }
 .primary { background:var(--fg); color:var(--bg) }

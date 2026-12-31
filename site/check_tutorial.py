@@ -16,7 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 site = Path(__file__).resolve().parent
 copies = Path(sys.argv[1]).resolve()
 samples = site / "docs/samples"
-assert (copies / "2").read_text() == "npx vite"
+assert (copies / "3").read_text() == "npx vite"
 outputs = {
     "decode": "finished مرحبا Tokyo",
     "stream": "gap 1\nfinished Gate B4",

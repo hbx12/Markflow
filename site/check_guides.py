@@ -53,7 +53,8 @@ def guides(page, base, output=None):
     page.locator("#guide-links").get_by_role("link",name="Renderer & Headless").click()
     expect(page.locator("article")).to_contain_text("renderBlock")
     page.locator('#guide-links a[href="#docs/start"]').click()
-    expect(page.locator(".snippet")).to_have_count(3)
+    expect(page.locator(".snippet")).to_have_count(6)
+    assert page.locator(".snippet code").first.text_content().strip() == "npm install @markflowjs/core @markflowjs/react"
     expect(page.locator(".live-doc strong")).to_have_text("بالعالم")
     switch = page.locator(".guide-paths")
     switch.locator("[href='#docs/vanilla']").press("Enter")

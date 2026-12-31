@@ -127,7 +127,7 @@ export default function Docs({ t, lang, theme, slug, section }) {
     </div>
     if (block.kind!=='code') return view()
     const file = page.files[snippets.indexOf(block)]
-    return <div className="snippet" dir="ltr">
+    return <div className="snippet" dir="ltr" data-terminal={file === 'Terminal' || undefined}>
       <div className="cap"><Icon name="code"/><bdi>{file}</bdi><Copy value={block.data.value} t={t}/></div>
       {highlights[theme](block,view)}
     </div>

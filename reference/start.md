@@ -2,31 +2,29 @@
 
 Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
 
-Render a bilingual message with Node.js 24, npm 11 and a POSIX shell. No checkout required.
+Run this command in your existing React app.
 
 ## Install from npm
 
-Use Bash, Git Bash or WSL for these commands. Run the block in the current shell so the directory change persists. If you run it as a script, change into the printed folder afterward. The React package requires the exact Core peer `0.2.0` and React `^18.3.1 || ^19.0.0`. The example uses React 19. The starter uses React DOM for the browser.
-
-Stay in the printed temporary directory. Data is optional and included for later tutorials.
-
-**setup.sh**
+**Terminal**
 
 ~~~~sh
-app=$(mktemp -d)
-cd "$app"
-pwd
-npm init -y
-npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/data@0.2.0 @markflowjs/react@0.2.0 react@19.3.1 react-dom@19.3.1
-npm install -D vite@8.4.6
-echo '<meta charset="UTF-8"><meta name="viewport" content="width=device-width"><div id="root"></div><script type="module" src="./main.jsx"></script>' > index.html
+npm install @markflowjs/core @markflowjs/react
 ~~~~
 
-Expect index.html and node_modules. Run `npm ls @markflowjs/core` to verify the renderer shares Core 0.2.0.
+Alternatively, run the latest npm CLI through npx to perform the same installation. Markflow has no CLI.
+
+**Terminal**
+
+~~~~sh
+npx npm@latest install @markflowjs/core @markflowjs/react
+~~~~
+
+Data is optional for rendering messages. Starting from scratch? [Create a sample app](start.md#reproduce-the-examples-with-pinned-versions), then return to the first render.
 
 ## First render
 
-Save the following as **main.jsx** next to index.html. The theme import is scoped to the Markflow wrapper.
+In Vite, replace the contents of your **main.jsx** entry with this example. The theme import is scoped to the Markflow wrapper.
 
 **main.jsx**
 
@@ -60,3 +58,31 @@ You should see **Hello Markflow** above a right-to-left paragraph with the last 
 مرحبًا **بالعالم**
 
 If the page is empty, confirm the file is named main.jsx and check [troubleshooting](faq.md). Continue to [mini chat](chat.md).
+
+## Upgrade an existing app
+
+Upgrade Core and the renderer together. If your app uses Data, append `@markflowjs/data@latest`.
+
+**Terminal**
+
+~~~~sh
+npm install @markflowjs/core@latest @markflowjs/react@latest
+~~~~
+
+## Reproduce the examples with pinned versions
+
+For a separate demo, run these commands in Bash, Git Bash or WSL with Node 24 and npm 11. Stay in the printed temporary directory. The script includes Data for later tutorials.
+
+**setup.sh**
+
+~~~~sh
+app=$(mktemp -d)
+cd "$app"
+pwd
+npm init -y
+npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/data@0.2.0 @markflowjs/react@0.2.0 react@19.3.1 react-dom@19.3.1
+npm install -D vite@8.4.6
+echo '<meta charset="UTF-8"><meta name="viewport" content="width=device-width"><div id="root"></div><script type="module" src="./main.jsx"></script>' > index.html
+~~~~
+
+Check for one shared Core with `npm ls @markflowjs/core`, then continue to [first render](start.md#first-render).

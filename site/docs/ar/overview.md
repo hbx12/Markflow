@@ -2,6 +2,10 @@
 
 يحوّل Markflow نص ماركداون إلى مستند يمكنك فحصه وتحديثه وعرضه. ابدأ بردّ كامل، ثم استبدل النص الثابت بأحداث تصل تدريجيًا.
 
+لإضافته إلى تطبيق React موجود:
+
+{{run:npm install @markflowjs/core @markflowjs/react}}
+
 [ثبّت 0.2.0 واستكشف الأمثلة](#docs/preview) · [الترقية والرجوع](#docs/preview/upgrade)
 
 [عرض DOM منسق وعناصر الويب](#docs/dom) · [محوّلات العرض والاستعادة](#docs/readers) · [إضافة محلية](#docs/extensions/addon)

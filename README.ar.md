@@ -8,19 +8,32 @@
 
 **إصدار 0.2.0 متاح على npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react)
 
-[![تنزيلات حزمة النواة الأسبوعية على npm](https://img.shields.io/npm/dw/%40markflowjs%2Fcore?label=core%20downloads)](https://www.npmjs.com/package/@markflowjs/core)
+[![تنزيلات @markflowjs/core الشهرية من npm](https://img.shields.io/npm/dm/%40markflowjs%2Fcore?label=%40markflowjs%2Fcore%20downloads)](https://www.npmjs.com/package/@markflowjs/core)
 
 **تثبيت سريع لمشروع React بإصدار 18.3.1 أو 19**
 
 <div dir="ltr">
 
 ```sh
-npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/react@0.2.0
+npm install @markflowjs/core @markflowjs/react
 ```
 
 </div>
 
-للنواة فقط استخدم `npm install --save-exact @markflowjs/core@0.2.0`. حزمة [البيانات](reference/data.md) اختيارية.
+<details>
+<summary>عبر npx لتشغيل آخر إصدار من npm</summary>
+
+<div dir="ltr">
+
+```sh
+npx npm@latest install @markflowjs/core @markflowjs/react
+```
+
+</div>
+
+</details>
+
+للنواة فقط استخدم `npm install @markflowjs/core`. حزمة [البيانات](reference/data.md) اختيارية.
 
 [أنشئ تطبيقًا مستقلًا من npm](reference/preview.md) وجرّب [عرض ماركداون المنسّق دون React](reference/dom.md) و[تكاملات القراءة وإعادة العرض](reference/readers.md) و[القراءة بعد الإلغاء](reference/stream.md#keep-reading-after-cancel) و[المستندات التقنية](reference/formats.md) و[إضافات المضيف](reference/extensions.md) و[الرياضيات وMermaid](reference/preview.md#math-on-demand) و[الجداول والرسوم](reference/preview.md#tables-and-plots).
 
@@ -49,7 +62,7 @@ npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/react@0.2.0
 mkdir reply-ar
 cd reply-ar
 npm init -y
-npm install --save-exact @markflowjs/core@0.2.0
+npm install @markflowjs/core
 ```
 
 <div dir="rtl">
@@ -102,7 +115,7 @@ render(parseDocument('## Gate B4\n\nالبوابة **مفتوحة**'))
 </div>
 
 ```sh
-npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/data@0.2.0 @markflowjs/react@0.2.0 react@19 react-dom@19
+npm install @markflowjs/core @markflowjs/react react react-dom
 ```
 
 <div dir="rtl">
