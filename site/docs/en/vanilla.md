@@ -1,5 +1,7 @@
 # Vanilla JavaScript & TypeScript
 
+[Render formatted Markdown without React](#docs/dom) using the unpublished candidate. The npm 0.1.0 examples below keep the original host bindings.
+
 Use Markflow without React or JSX. Core turns Markdown into an immutable document. Your renderer decides which nodes to create. Data can compute a result from ordinary rows without importing Core.
 
 ## Install Core and Data from npm {#install}

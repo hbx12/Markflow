@@ -6,7 +6,7 @@ Generated from the bilingual site catalog. The live site and Context7 library /h
 
 ## Questions to check before writing code
 
-- Which install path applies? [React](start.md) needs matching Core. [Vanilla](vanilla.md) uses Core and Data. [Vue and Svelte](hosts.md) supply their own text bindings.
+- Which install path applies? [React](start.md) needs matching Core. [Vanilla](vanilla.md) uses Core and Data. [Vue and Svelte](hosts.md) use host text bindings on npm 0.1.0. For the candidate see [formatted DOM](dom.md) and [reader fixtures](readers.md).
 
 - Does the transport send cumulative text? Use a snapshot. Append deltas only. Verify `gap 1` then `finished Gate B4` in [Streaming](stream.md).
 
@@ -21,7 +21,9 @@ Generated from the bilingual site catalog. The live site and Context7 library /h
 [Preview setup and feature map](preview.md). This inventory follows the checkout. Do not assume every path or prop exists in npm 0.1.0.
 
 - `@markflowjs/core` · [Core API](core.md) · `applyInput`, `assistantSnapshot`, `createDocument`, `parseDocument` · Types `Block`, `Dialect`, `Document`, `Input`, `Revision`, `Span`
+- `@markflowjs/core/adapters` · [Display adapters and replay](readers.md) · `assistantParts`, `openText`, `runView`, `textCard`, `textSurface` · Types `DisplayMessage`, `DisplayPart`, `RunView`
 - `@markflowjs/core/commonmark` · [Core API](core.md) · `applyInput`, `createDocument`, `parseDocument`
+- `@markflowjs/core/dom` · [Formatted DOM without React](dom.md) · `mountMarkdown`
 - `@markflowjs/core/inspector` · [Inspector](inspector.md) · `createInspector` · Types `InspectorEvent`
 - `@markflowjs/core/semantic` · [Icons & diagrams](diagram.md) · `iconParts`, `readDiagram` · Types `Diagram`, `DiagramStep`, `SemanticIcon`, `StepDiagram`
 - `@markflowjs/data` · [Data API](data.md) · `createDataset`, `projectRows`, `ratioOfSums`, `sortRows` · Types `Column`, `Dataset`, `Ratio`, `Row`
@@ -48,9 +50,11 @@ Generated from the bilingual site catalog. The live site and Context7 library /h
 - [Build a mini chat](chat.md)
 - [Vanilla JavaScript & TypeScript](vanilla.md)
 - [Vue and Svelte examples](hosts.md)
+- [Formatted DOM without React](dom.md)
 - [Preview the candidate](preview.md)
 - [Streaming](stream.md)
 - [AI SDK](sdk.md)
+- [Display adapters and replay](readers.md)
 
 ## Rendering
 

@@ -263,6 +263,65 @@ def verify_preview(app):
     print("Passed preview archives, scoped SSR, cancellation, engine loading, reports and calculations.")
 
 
+def dom_journey(page, base):
+    page.goto(base)
+    root = page.locator("article")
+    status = page.locator("output")
+    expect(root.locator("h2")).to_have_text("Gate B4")
+    page.get_by_text("Replay",exact=True).click()
+    strong = root.locator("strong")
+    expect(strong).to_have_text("مفتوحة")
+    expect(root.locator("p").first).to_have_css("direction","rtl")
+    expect(root.locator("code").first).to_have_css("direction","ltr")
+    strong.evaluate("el=>getSelection().selectAllChildren(el)")
+    expect(root.locator("tbody td").last).to_have_text("3")
+    page.get_by_text("Cancel",exact=True).click()
+    expect(status).to_have_text("cancelled")
+    assert page.evaluate("getSelection().toString()") == "مفتوحة"
+    page.wait_for_timeout(600)
+    expect(status).to_have_text("cancelled")
+    page.get_by_text("Replay",exact=True).click()
+    strong.evaluate("el=>getSelection().selectAllChildren(el)")
+    expect(status).to_have_text("finished",timeout=10000)
+    assert page.evaluate("getSelection().toString()") == "مفتوحة"
+    expect(root.locator("li a")).to_have_attribute("href","https://example.org/")
+    expect(root.locator("blockquote em")).to_have_text("Ready")
+    expect(root.locator("pre code")).to_have_text("const x = 2")
+    expect(root.locator("pre")).to_have_css("direction","ltr")
+    expect(root.locator("img,script,button,iframe")).to_have_count(0)
+    expect(root).to_contain_text('<img src="/blocked">')
+    assert not any("blocked" in r for r in page.evaluate("performance.getEntriesByType('resource').map(e=>e.name)"))
+
+
+def check_dom(app, host):
+    entry = (copies / "reply.mjs").read_text()
+    if host!="dom":
+        module = {"element":"element.mjs","vue":"vue-dom.mjs","svelte":"svelte-dom.mjs"}[host]
+        shutil.copyfile(copies / module, app / module)
+        if host=="svelte":
+            shutil.copyfile(copies / "Dom.svelte",app / "Dom.svelte")
+        entry = entry.replace("mountMarkdown as attach } from '@markflowjs/core/dom'", "attach } from './"+module+"'")
+    (app / "reply.mjs").write_text(entry)
+    (app / "index.html").write_text((app / "index.html").read_text().replace("vanilla.mjs","reply.mjs"))
+    test_browser(app, dom_journey)
+    print("Passed formatted DOM stream:", host)
+
+
+def check_readers(app):
+    subprocess.run(["sh","readers.sh"], cwd=app,check=True)
+    def example(name):
+        shutil.copyfile(copies / name, app / name)
+        return subprocess.check_output(["node",name],cwd=app,text=True).splitlines()
+    parts = json.loads(example("resume.mjs")[0])
+    assert [item["kind"] for item in parts] == ["text","tool","source","text"]
+    assert [p.get("markdown") for p in parts] == ["Gate",None,None,"**B4**"]
+    assert parts[1]["callId"]=="call" and parts[2]["sourceId"]=="schedule"
+    assert example("restore.mjs")[-1] == "true true true true"
+    assert example("surfaces.mjs") == ["B4","Waiting","A1 B4","null","B4","Unsupported"]
+    assert example("run.mjs") == ["Gate lookup finished true"]
+    print("Passed AI SDK resume, SpecStream, A2UI, OpenUI and AG-UI display fixtures.")
+
+
 def check_vanilla(page, base):
     page.goto(base)
     status = page.locator("output")
@@ -330,6 +389,11 @@ def verify_vanilla(tmp, react):
         entry = variant / "vanilla.mjs"
         entry.write_text(entry.read_text().replace("./view.mjs", "./" + host + "-view.mjs"))
         verify_host(variant, host)
+        if len(sys.argv)>2:
+            check_dom(variant,host)
+    if len(sys.argv)>2:
+        check_dom(app,'dom')
+        check_dom(app,'element')
 
 
 with tempfile.TemporaryDirectory() as folder:
@@ -355,3 +419,7 @@ with tempfile.TemporaryDirectory() as folder:
         for package in ("core","data","react"):
             assert integrity(preview_app,package) == integrity(app,package)
         verify_preview(preview_app)
+        for file in ("readers.sh", "gate-addon.mjs", "addon.mjs"):
+            shutil.copyfile(copies / file, preview_app / file)
+        assert subprocess.check_output(["node","addon.mjs"],cwd=preview_app,text=True).strip()=="true true true"
+        check_readers(preview_app)

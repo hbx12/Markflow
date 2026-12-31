@@ -39,3 +39,11 @@ In the [archive app](#docs/preview), save **scope.mjs** and run `node scope.mjs`
 {{sample:scope.mjs}}
 
 To change only table headers, prefer host CSS such as `.reply [data-markflow-table] th { text-align: start }`. For different header markup handle the entire table in renderBlock and delegate other blocks to view(). There is no dedicated header slot. A custom table owns its copy and overflow controls. For block-specific composition see [technical slots](#docs/formats/notes).
+
+## Local add-on {#addon}
+
+In the [archive app](#docs/preview) save both files and run `node addon.mjs`. Expect true true true for the registered gate, version mismatch and removal. This separate host module uses the public registry. It demonstrates a local integration, not an external contributor test. See [model instructions](#docs/readers/prompt).
+
+{{sample:gate-addon.mjs}}
+
+{{sample:addon.mjs}}

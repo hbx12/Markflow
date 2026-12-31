@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const groups = [
-  ['Start here', 'ابدأ هنا', 'overview start chat vanilla hosts preview stream sdk'],
+  ['Start here', 'ابدأ هنا', 'overview start chat vanilla hosts dom preview stream sdk readers'],
   ['Rendering', 'العرض', 'formats copy highlight styles diagram'],
   ['Host integration', 'تكامل التطبيق', 'extensions messages actions migrate'],
   ['API reference', 'مرجع الواجهات', 'core react data inspector'],

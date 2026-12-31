@@ -14,6 +14,8 @@
   "bugs": { "url": "https://github.com/hbx12/Markflow/issues" },
   "type": "module",
   "exports": {
+    "./dom": { "types": "./src/dom.d.ts", "import": "./src/dom.js" },
+    "./adapters": { "types": "./src/adapters.d.ts", "import": "./src/adapters.js" },
     "./commonmark": {
       "types": "./src/commonmark.d.ts",
       "import": "./src/commonmark.js"

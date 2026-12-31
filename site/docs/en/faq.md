@@ -1,5 +1,7 @@
 # Troubleshooting
 
+[Render formatted Markdown without React](#docs/dom) using the unpublished candidate.
+
 Reproduce a problem with a short synthetic message and the exact event sequence. Avoid sharing real prompts, credentials or private IDs.
 
 ## Why is the page blank? {#install}

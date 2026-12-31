@@ -90,7 +90,7 @@ const index = [
   '# Markflow developer reference', stamp,
   'Generated from the bilingual site catalog. The live site and Context7 library /hbx12/markflow can differ from this branch. For the published starter visit https://hbx12.github.io/Markflow/#docs/start.',
   '## Questions to check before writing code',
-  '- Which install path applies? [React](start.md) needs matching Core. [Vanilla](vanilla.md) uses Core and Data. [Vue and Svelte](hosts.md) supply their own text bindings.',
+  '- Which install path applies? [React](start.md) needs matching Core. [Vanilla](vanilla.md) uses Core and Data. [Vue and Svelte](hosts.md) use host text bindings on npm 0.1.0. For the candidate see [formatted DOM](dom.md) and [reader fixtures](readers.md).',
   '- Does the transport send cumulative text? Use a snapshot. Append deltas only. Verify '+code('gap 1')+' then '+code('finished Gate B4')+' in [Streaming](stream.md).',
   '- Who controls presentation? [Host CSS](styles.md) and [React callbacks](react.md) control output. Check [copy](copy.md), [Shiki](highlight.md) and the [step player](diagram.md) separately.',
   '- Who can act? Only the [host](actions.md). Check [validated extensions](extensions.md) and [display-only history](messages.md) before connecting untrusted input.',
@@ -102,7 +102,9 @@ files.set('index.md',index.join('\n\n')+'\n')
 
 for (const [name,text] of files) {
   assert(!/\{\{(?:types|run|sample|preview):|\{#[a-z-]+\}|\]\(#/.test(text),name)
-  for (const [,target] of text.matchAll(/\]\(([^)]+)\)/g)) {
+  // Markdown fixtures inside expanded code samples are not navigation links.
+  const prose = text.replace(/^~~~~[a-z]+\n[\s\S]*?^~~~~$/gm,'')
+  for (const [,target] of prose.matchAll(/\]\(([^)]+)\)/g)) {
     if (target.startsWith('https://hbx12.github.io/Markflow/#')) continue
     if (['https://developercertificate.org/','https://www.apache.org/licenses/LICENSE-2.0'].includes(target)) continue
     const [path,id] = target.split('#')

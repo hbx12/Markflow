@@ -44,3 +44,11 @@ if (pivot(filtered,'id','n','n').get('x')?.get(1)?.sum!==1n ||
     !bibliography(new Map([['demo','Sample']]),'demo') ||
     !technical({grid:true,tabs:'markdown',details:true,next:scope.props.renderBlock}))
   throw Error('Candidate host integration failed')
+
+import { mountMarkdown } from '@markflowjs/core/dom'
+import { assistantParts, textCard, runView, textSurface, openText } from '@markflowjs/core/adapters'
+import type { Message } from '@markflowjs/react/message'
+const message: Message = assistantParts({messageId:'m',generation:0}).read()
+if (message.parts.length || ![mountMarkdown,textCard,runView,textSurface,openText].every(fn=>typeof fn==='function')) {
+  throw Error('Missing independent entry')
+}

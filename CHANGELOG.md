@@ -3,6 +3,7 @@
 ## 0.2.0-rc.0 (unpublished branch preview)
 
 - [Local packages only](reference/preview.md). React accepts React 18.3.1 or newer 18.x and React 19 with exactly Core 0.2.0-rc.0. Reading after cancel is opt-in. Literal fallback remains the default.
+- Optional Core DOM mounts for formatted Markdown and reader projections for five restricted local message paths. Host frameworks and SDKs remain outside Core.
 - Optional technical and academic renderers, scoped capabilities and aliases, host-loaded math and Mermaid views.
 - Data adds table queries, measured rows, projections, chart specifications and bounded calculations. Applications supply drawing engines, access control and persistence. See [verified limits](docs/candidate.md).
 

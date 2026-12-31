@@ -2,6 +2,8 @@
 
 Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
 
+[Render formatted Markdown without React](dom.md) using the unpublished candidate. The npm 0.1.0 examples below keep the original host bindings.
+
 Use Markflow without React or JSX. Core turns Markdown into an immutable document. Your renderer decides which nodes to create. Data can compute a result from ordinary rows without importing Core.
 
 ## Install Core and Data from npm

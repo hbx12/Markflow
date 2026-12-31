@@ -2,6 +2,8 @@
 
 Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
 
+[Render formatted Markdown without React](dom.md) using the unpublished candidate.
+
 Reproduce a problem with a short synthetic message and the exact event sequence. Avoid sharing real prompts, credentials or private IDs.
 
 ## Why is the page blank?

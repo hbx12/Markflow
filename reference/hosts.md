@@ -2,6 +2,8 @@
 
 Markflow 0.2.0-rc.0 · Unpublished source · npm starters use 0.1.0 · [Reference](index.md)
 
+[Render formatted Markdown without React](dom.md) using the unpublished candidate. The npm 0.1.0 examples below keep the original host bindings.
+
 Start with the [Vanilla application](vanilla.md). Stop Vite. Keep vanilla.mjs, the installed packages and the host buttons. Pick one example per app. Both adapters receive real Core documents and display raw block text, including heading markers. These are local experiments with no framework package from Markflow.
 
 ## Vue 3

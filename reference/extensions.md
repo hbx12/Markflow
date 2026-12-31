@@ -126,3 +126,45 @@ console.log(show(base).includes('Cup'), show(local).includes('Gold'),
 ~~~~
 
 To change only table headers, prefer host CSS such as `.reply [data-markflow-table] th { text-align: start }`. For different header markup handle the entire table in renderBlock and delegate other blocks to view(). There is no dedicated header slot. A custom table owns its copy and overflow controls. For block-specific composition see [technical slots](formats.md#return-links-and-slots).
+
+## Local add-on
+
+In the [archive app](preview.md) save both files and run `node addon.mjs`. Expect true true true for the registered gate, version mismatch and removal. This separate host module uses the public registry. It demonstrates a local integration, not an external contributor test. See [model instructions](readers.md#instructions-for-a-model).
+
+**gate-addon.mjs**
+
+~~~~js
+// An application module, installed by the host. No registry mutation on import.
+import { createElement as h } from 'react'
+
+export function installGate(registry) {
+  return registry.add({
+    kind:'component', id:'airport.gate', source:'airport-demo', version:1,
+    parse: props => Object.keys(props).length === 1 &&
+      typeof props.gate === 'string' && /^[A-Z][0-9]{1,2}$/.test(props.gate)
+        ? {gate:props.gate} : null,
+    render: ({gate}) => h('bdi', {dir:'ltr'}, gate)
+  })
+}
+~~~~
+
+**addon.mjs**
+
+~~~~js
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { parseDocument } from '@markflowjs/core'
+import { Markflow } from '@markflowjs/react'
+import { createExtensions } from '@markflowjs/react/extensions'
+import { installGate } from './gate-addon.mjs'
+
+const base = createExtensions()
+const active = installGate(base)
+function show(registry, version) {
+  const request = {component:'airport.gate',version,props:{gate:'B4'}}
+  const document = parseDocument('~~~component\n'+JSON.stringify(request)+'\n~~~')
+  return renderToStaticMarkup(createElement(Markflow,{document,...registry.props}))
+}
+console.log(show(active,1).includes('<bdi dir="ltr">B4</bdi>'),
+  show(active,2).includes('<pre'), show(base,1).includes('<pre'))
+~~~~

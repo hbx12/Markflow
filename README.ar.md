@@ -37,7 +37,7 @@ npm install @markflowjs/core @markflowjs/react
 - **Core** مستقل عن إطار العرض. [دليل البث](reference/stream.md) يشرح الدفعات المتتابعة واستبدال النص كاملًا والإلغاء.
 - **React** عارض اختياري. [ابدأ برسالة واحدة](reference/start.md) ثم أضف [إعادة المحاولة وسجل المحادثة](reference/chat.md). طابق نسخة Core المطلوبة بالضبط.
 - **Data** يعالج الصفوف والفرز والنسب دون React. [مثال التقرير](reference/data.md) يوضح طريقة حساب النسبة من مجموع القيم وكيفية التعامل مع المقام صفر. التطبيق يرسم المخطط البياني.
-- إذا كنت تبني واجهتك بنفسك، جرّب [JavaScript أو TypeScript مع DOM](reference/vanilla.md). أمثلة [Vue وSvelte](reference/hosts.md) تعرض النص بمكونات التطبيق.
+- إذا كنت تبني واجهتك بنفسك، جرّب [JavaScript أو TypeScript مع DOM](reference/vanilla.md). تعرض أمثلة [Vue وSvelte](reference/hosts.md) المنشورة النص بمكونات التطبيق. تضيف الأرشيفات المرشحة [عرض DOM المنسق](reference/dom.md) و[خمسة مسارات عرض مقيّدة](reference/readers.md).
 
 ## شغّل أول رسالة
 

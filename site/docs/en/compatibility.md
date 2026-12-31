@@ -14,7 +14,7 @@ Candidate hydration passed with React 18.3.1 and 19.3.1 in Chromium and 19.3.1 i
 
 ## Optional integrations {#integrations}
 
-- [AI SDK](#docs/sdk) covers decoded assistant text. A separate json-render 0.24.0 experiment accepts a restricted SpecStream text card. A2UI v0.9.1 frames and OpenUI lang-core 1.4.2 were evaluated as limited probes. None is a built-in general adapter.
+- [AI SDK](#docs/sdk) starts with text on npm. [Candidate readers](#docs/readers) add local replay fixtures for AI SDK, json-render, A2UI, OpenUI and AG-UI. [Core DOM](#docs/dom) renders a Markdown subset in browser containers. No complete protocol or framework parity.
 
 - GFM tables are built in. The candidate adds optional renderers for restricted KaTeX and filtered Mermaid flowcharts. Engines remain host dependencies. Installing Markflow does not activate those extras. Keep a text fallback for disabled or failed loaders.
 

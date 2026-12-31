@@ -146,12 +146,12 @@ export default function Docs({ t, lang, theme, slug, section }) {
           : <bdi>{t('Preview','معاينة')} <span dir="ltr">0.2.0-rc.0</span></bdi>}</span>
         <Copy value={page.markdown+'\n'} t={t} label={t('Copy Markdown','نسخ Markdown')}/>
       </div>
-      {['overview','start','vanilla','hosts'].includes(page.slug) &&
+      {['overview','start','vanilla','hosts','dom'].includes(page.slug) &&
         <div className="guide-paths" role="navigation" aria-label={t('Choose a renderer','اختر العارض')}>
           <strong>{t('Integration','التكامل')}</strong>
-          {['start','vanilla','hosts'].map((slug,i)=>
+          {['start','vanilla','hosts','dom'].map((slug,i)=>
             <a key={slug} dir="ltr" href={url(slug)} aria-current={page.slug===slug?'page':undefined}>
-              {['React','Vanilla JS / TS','Vue / Svelte'][i]}
+              {['React','Vanilla JS / TS','Vue / Svelte','DOM · RC'][i]}
             </a>)}
         </div>}
       {!['preview','data','overview','compatibility'].includes(page.slug) && <a className="preview-path" href="#docs/preview">{t('Using the local candidate? Setup & examples','تستخدم النسخة المرشحة؟ التثبيت والأمثلة')} ↗</a>}

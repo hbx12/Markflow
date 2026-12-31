@@ -6,6 +6,8 @@ Markflow turns Markdown into a document you can inspect, update and render. Star
 
 [Candidate setup and feature map](preview.md) · unpublished 0.2.0-rc.0 archives only.
 
+[Formatted DOM and Web Components](dom.md) · [Display adapters and replay](readers.md) · [Local add-on](extensions.md#local-add-on)
+
 ## Choose a path
 
 Version `0.1.0` is available on npm. Choose one setup below. Use [the editor](https://hbx12.github.io/Markflow/#play) for free-form input or [experiments](https://hbx12.github.io/Markflow/#experiments) for guided controls.
