@@ -91,5 +91,8 @@ mark.xp-gate { color:var(--pink); border-style:solid }
 }
 .xp-result .xp-lab,.xp-result .xp-calc { margin-block:1rem; min-width:0 }
 .xp-window [role=row] { display:grid; grid-template-columns:2fr 1fr 1fr; align-items:center; height:40px; border-bottom:1px solid var(--border); box-sizing:border-box }
-.xp-window input,.xp-controls input[type=number] { background:var(--panel); color:var(--fg); padding:8px; max-width:8em; border:1px solid var(--border); border-radius:8px }
+.xp-window input:not([type=checkbox]),.xp-controls input[type=number] { background:var(--panel); color:var(--fg); padding:8px; max-width:8em; border:1px solid var(--border); border-radius:8px }
 .xp-lab svg[data-layout] { display:block; width:100% }
+.xp-window [role=table] { min-width:195px }
+.xp-window [role=row] label { display:flex; gap:4px; align-items:center }
+.xp-window input[type=checkbox] { accent-color:var(--accent); width:16px; height:16px }

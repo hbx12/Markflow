@@ -35,3 +35,29 @@ Enable Technical in [Markdown](#experiments/markdown) with CommonMark unchecked.
 ## Academic text {#academic}
 
 Enable Academic in [Markdown](#experiments/markdown) or set renderText to `academic({citations:new Map([['demo','Example source']])})` from `@markflowjs/react/technical`. Try `==result== x^2^ [@demo]`. Highlight, superscript and a host-supplied citation label apply within one plain text node up to 8192 characters. Unknown references stay literal. Escaped or decoded nodes keep the default rendering. This does not fetch sources or generate a bibliography.
+
+## Local references and rich panels {#papers}
+
+Candidate archives only. In the Markdown experiment enable Academic and enter `[[Notes]] [@demo]`. Supply `academic({citations,prefix:'paper',wiki:new Map([['Notes','paper-cite-demo']])})` as renderText and place `bibliography(citations,'paper','References')` after the renderer. Use a stable unique prefix per message and a Map of approved citation keys to plain labels. The list includes every valid host entry. Wiki keys resolve to host element IDs only. Hash routers should intercept clicks on a[data-markflow-ref] and focus their own targets.
+
+Enable Technical or use `technical({tabs:'markdown',details:true,grid:true})` as renderBlock. Rich tabs use the same titles as plain tabs. Details use the first line as a summary. Both parse the body once with the basic renderer without nested extensions. Each of these fences requires a closing delimiter and a body of at most 8,192 characters.
+
+~~~~markdown
+```tabs
+:: Read
+**Hello**
+:: Try
+- One
+- Two
+```
+
+```grid
++---+---+
+| A | B |
++===+===+
+| 1 | 2 |
++---+---+
+```
+~~~~
+
+Grid cells are plain text, measured in code points with up to 16 columns and 100 body rows. Consecutive pipe lines within a row form multiline cells. Spans are unsupported. For audio or video pass a media Map from short IDs to host-owned entries such as `{kind:'audio',src:'https://example.org/lesson.ogg',label:'Lesson'}`. An audio fence must contain only the ID. Restrict destinations and redirects with media-src CSP. Omit media for no loading. No MDX execution.

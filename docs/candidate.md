@@ -18,19 +18,27 @@ Keep all three versions together. Store the previous lock and manifest for rollb
 
 | Area | Candidate evidence | Limits and next acceptance check |
 | --- | --- | --- |
-| CommonMark, GFM, RTL | Core and React suites, live copied tables and mixed CRLF code, stable selection on close | No claim of full spec coverage. Repeated GFM backlinks are opt-in. Academic is a single-node text transform for marks, superscripts and host-resolved citations. No bibliography or cross-node parsing. |
-| [Technical](../reference/formats.md) | Optional note landmarks, repeated footnote links, keyboard panels, host-approved standalone HTTPS images. Toggle Technical in the Markdown experiment. | No automatic image requests in default renderer. Missing wiki, grid tables, rich tab content and MDX. |
+| CommonMark, GFM, RTL | Core and React suites, live copied tables and mixed CRLF code, stable selection on close | No claim of full spec coverage. Repeated GFM backlinks are opt-in. Academic is a single-node text transform for marks, superscripts and host-resolved citations. Bibliographies use host entries only. No cross-node parsing. |
+| [Technical](../reference/formats.md) | Optional note landmarks, repeated footnote links, keyboard Markdown panels, collapsible sections, fixed-width multiline grid fences and host-approved standalone HTTPS images. Toggle Technical in the Markdown experiment. | No automatic image requests in default renderer. Wiki links target host DOM IDs. Audio and video use approved IDs only. MDX is not executed. |
 | [Math and flowcharts](../reference/diagram.md) | Browser checks for fractions, invalid TeX, blocked directives, theme changes and stale diagrams. Site injects KaTeX and Mermaid into package components. | Filtered MathML output only. Optional mathjs adapter for bounded derivatives, unit conversion, square matrix products, solves, determinants, inverse checks, fractions and sample/population deviation. Polynomial definite integrals use coefficients. No arbitrary MathML input, general CAS or unrestricted graph language. |
-| [Data](../reference/data.md) | 10,000-row virtual table, filtering, grouping, paging, CSV and selected JSON export, immutable local approval and rollback. Coefficient editing, polynomial derivative and sampling with domain checks. | Fixed row height only. Filtering, sorting and export still process in-memory rows. No server changes. No expression evaluation. |
+| [Data](../reference/data.md) | 10,000-row virtual table, filtering, grouping, paging, CSV and selected JSON export, immutable local approval and rollback. Coefficient editing, polynomial derivative and sampling with domain checks. | Variable heights supplied by the host. Filtering, sorting and export operate on loaded rows. Host owns page retrieval and persistence. No expression evaluation. |
 | Charts | 136 distinct example projections across ECharts, Plotly and D3. See the fixture matrix below. | 3D requires WebGL. No arbitrary chart options, universal dataset support or Vega-Lite adapter. |
-| [Registry](../reference/extensions.md) | Immutable capability descriptions, alert and tab slots, trusted alias groups with Arabic labels, collision rejection, existing host callbacks and headless rendering | No dynamic imports from content. Keep tools and actions on trusted channels. |
+| [Registry](../reference/extensions.md) | Immutable capability descriptions, alert and tab slots, trusted alias groups with Arabic labels, collision rejection, scoped permissions and aliases, revocation and read-only history, host callbacks and headless rendering | No dynamic imports from content. Keep tools and actions on trusted channels. |
 | [SDK](../reference/sdk.md) | Text projection ignores non-text parts and stale generations. Existing AI SDK 7.1.20 fixture uses the real reader. | No live provider calls, generalized UI protocol or automatic tool execution. |
-| Frameworks | React 19.3.1 browser and SSR, 18.3.1 SSR smoke. Framework-free Vanilla, Vue and Svelte samples | React 18 hydration and browser parity unverified. Vue and Svelte are host examples only. |
+| Frameworks | React 19.3.1 browser and SSR, 18.3.1 SSR smoke and production Chromium client. Framework-free Vanilla, Vue and Svelte samples | React 18 hydration and cross-browser parity unverified. Vue and Svelte are host examples only. |
 | Discovery | Local reference regeneration and bilingual examples | No remote refresh. After owner-authorized release and reindexing, verify the exact version and examples in both languages. |
 
 For chart mapping, see [chartOptions](../packages/data/charts.js). The two bar orientations swap category and value axes. Step and area specialize line. Donut specializes pie. Radial uses a polar bar. Scatter uses a categorical axis. Funnel, pie and treemap require nonnegative values with a positive total. The host retains the original table for every result. No model-supplied renderer options are forwarded.
 
 For manual acceptance, use VoiceOver in Safari on a Mac with keyboard navigation enabled. Read a mixed-language paragraph while a second paragraph streams, navigate to a copy button and link, then advance diagram steps with reduced motion. Record OS, browser, spoken labels, repeated text and focus changes. Ask an independent developer to reproduce installation and rollback from a fresh directory. These checks remain open.
+
+## Format and host boundaries
+
+- Technical formatting is opt-in. Tab and details bodies parse with Basic once. Even a nested closed media fence stays code. Source fidelity, missing terminators, CRLF splits, escaped delimiters, dollar prices and link labels have targeted tests in [optional.test.js](../packages/react/test/optional.test.js). The default renderer does not load remote assets. Audio/video acceptance here checks generated elements, not playback or captions.
+- Academic text recognizes citation keys, highlights, superscripts and approved wiki labels in individual text nodes. Enable Academic in Markdown and paste `[[Notes]] [@demo]`. The host supplies the list and unique IDs. This does not implement Pandoc, MyST or Markdown Extra as dialects. Automatic numbering, citation styles, definition lists, file groups, full editing syntax, inline diffs, responsive media sources, merged grid cells and a trusted MDX build pipeline remain outside this fixture set.
+- [Table API](../reference/data.md) indexes host-provided heights and preserves selected IDs across page boundaries. Keyboard checks include Home, End and Page Down on Arabic mobile. Pivot cells count observations and sum integers exactly. JSON input uses the host schema. CSV export is for spreadsheets, not a round-trip import format.
+- [Local load simulation](../packages/data/test/modules.test.js) allocates ten rows for two five-row reads out of a logical ten million. Superseded success and delayed failure cannot replace a newer page. No remote server, full-dataset throughput, automatic DOM measurement, cross-page database transactions or concurrent write resolution was tested.
+- [Scoped extensions](../reference/extensions.md) carry host locale and direction. Revoke before changing permissions. Previously captured request handlers then stop forwarding. Re-render with new props to update mounted controls. The host must still check permissions and cancel ongoing work.
 
 ## Structured chart coverage
 
@@ -85,7 +93,20 @@ Linux Node 24.22.3, one warmup and three measured runs, medians. Identical Arabi
 | markdown-it | 2.6 / 0.8 | 1850512 / 315168 | 147549 / 52501 |
 | streaming-markdown | 0.3 / 0.2 | 45104 / 39792 | 15084 / 4405 |
 
-Heap change is sampled immediately after processing relative to forced GC before each run. It includes temporary allocations and varies with GC. It is neither peak nor retained memory. Bundle sizes export root entries with esbuild minification, React and React DOM external, no CSS or optional engines. The site runs a separate interactive Streamdown comparison with its code plugin. Cross-library cancellation, selection retention, URL policy and assistive technology still need matched browser trials.
+Heap change is sampled immediately after processing relative to forced GC before each run. It includes temporary allocations and varies with GC. It is neither peak nor retained memory. Bundle sizes export root entries with esbuild minification, React and React DOM external, no CSS or optional engines. The site runs a separate interactive Streamdown comparison with its code plugin. Matched URL policy and assistive technology trials remain open. The SSR table was recorded at the chart milestone, before the optional table and technical additions.
+
+## Browser comparison and independent sample
+
+Run `python scripts/browser-consumer.py ../candidate-packs` from the checkout after generating the archives above. It builds [a standalone Vite client](../scripts/browser-consumer.jsx) in a temporary directory using public imports only. The app requests the last five rows from a local provider on click, filters them and renders two table rows, a pivot sum of 9 and host SVG bars of heights 40 and 50 from the same data. Switching to history removes the action.
+
+Linux, Chromium 151.0.7922.34, React 18.3.1 production, 390 × 820. Both renderers receive a completed Arabic/English paragraph then identical slices of a list, 277 UTF-16 units total. One update per animation frame. No plugins. Timings sum synchronous input and React flush work including cancellation and one late event. They exclude waiting for frames and painting. One warmup then median of three, with other local tests running. These numbers describe one short example and are not speed guarantees.
+
+| Renderer | 9 units (ms) | 72 units (ms) | Result after cancellation |
+| --- | ---: | ---: | --- |
+| Markflow candidate | 35.8 | 7.3 | Core cancels and ignores late input. Both blocks display literal Markdown. |
+| Streamdown 2.8.4 | 78.4 | 9.1 | Host stops supplying new text and sets isAnimating false. 16 list items stay rendered. |
+
+Both kept the selected Arabic word during append, rendered 16 list items before cancellation and excluded the late suffix. This compares different cancellation contracts. It does not test selection across arbitrary edits or after cancellation.
 
 ## Retrieval checks after publication
 

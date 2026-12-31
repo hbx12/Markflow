@@ -80,3 +80,56 @@ test('fixed-height window and spreadsheet-safe export',()=>{
     '"id","note","n"\r\n"\'=1","""عربي""","-2"')
   assert.throws(()=>exportCSV(rows,['absent']))
 })
+
+import {measureRows,filterRows,pivot,selectRows,importRows,pageSource} from '@markflowjs/data/tables'
+const schema={id:'stock',revision:1,columns:{n:{type:'integer'},city:{type:'string'}}}
+const source=Array.from({length:10},(_,i)=>({id:'x'+i,n:i,city:i%2?'جدة':'Tokyo'}))
+test('variable height index handles boundaries and does not rescan on scroll',()=>{
+  let calls=0
+  const index=measureRows(source,r=>{calls++;return r.n%2?60:40})
+  assert.equal(index.total,500)
+  assert.deepEqual(index.window(40,60,0),{offset:1,rows:[source[1]],before:40,after:400})
+  assert.equal(index.window(600,101,0).offset,7)
+  assert.equal(index.position(9),440)
+  assert.equal(calls,10)
+  assert.throws(()=>measureRows(source,()=>0))
+  assert.deepEqual(measureRows([],()=>1).window(0,30).rows,[])
+})
+test('one filtered dataset drives selections, sparse sums and chart',()=>{
+  const data=importRows(schema,JSON.stringify(source))
+  const rules=[{op:'contains',field:'city',value:'جد'},{op:'gte',field:'n',value:6}]
+  const rows=filterRows(data,rules)
+  assert.equal(filterRows(data,rules,'any').length,7)
+  assert.equal(pivot(rows,'city','city','n').get('جدة').get('جدة').sum,16n)
+  assert.deepEqual(chartOptions(rows,'n','line').series[0].data,[7,9])
+  assert.throws(()=>filterRows(data,[{op:'contains',field:'constructor',value:''}]))
+  let selected=[]
+  for (const offset of [0,4]) selected=selectRows(selected,tablePage(data,{offset,limit:2}).rows,true)
+  assert.deepEqual(tablePage(data,{selected}).rows.map(r=>r.n),[0,1,4,5])
+  assert.deepEqual(selectRows(selected,source.slice(0,2),false),['x4','x5'])
+  for (const text of ['[{"id":"a","n":1,"city":"ok","__proto__":1}]','[]x',JSON.stringify([source[0],source[0]])])
+    assert.throws(()=>importRows(schema,text))
+})
+test('ten million virtual records, bounded reads, stale success and cancellation',async()=>{
+  const pending=[]
+  let generated=0
+  const pages=pageSource(schema,({offset,limit,signal})=>new Promise((resolve,reject)=>{
+    pending.push({signal,reject,done:()=>resolve({total:10000000,rows:Array.from({length:limit},(_,i)=>{
+      generated++
+      return {id:String(offset+i),city:'جدة',n:i}
+    })})})
+  }))
+  const stale=pages.read(0,5), last=pages.read(9999995,5)
+  assert(pending[0].signal.aborted)
+  pending[1].done()
+  assert.equal((await last).rows.at(-1).id,'9999999')
+  pending[0].done()
+  assert.equal(await stale,null)
+  const cancelled=pages.read(10,5)
+  pages.cancel()
+  pending[2].reject(Error('delayed'))
+  assert.equal(await cancelled,null)
+  assert.equal(generated,10)
+  await assert.rejects(pages.read(0,501))
+  await assert.rejects(pageSource(schema,async()=>({total:2,rows:[]})).read(0,2))
+})

@@ -84,3 +84,13 @@
 ## حسابات إضافية {#numeric}
 
 أضف multiply وlusolve وfraction وstd من mathjs للمحرك الموثوق. ناتج `calculate(engine,{op:'solve',matrix:[[2,1],[1,1]],rhs:[5,3]})` هو [[2],[1]]. ترجع الأنظمة المفردة null. اضرب مصفوفتين مربعتين متماثلتي الأبعاد عبر multiply وright. للحصول على ٣/٤ مرّر fraction مع numerator يساوي ٤٢ وdenominator يساوي ٥٦. يقبل deviation من قيمتين إلى ٤٠٩٦ قيمة وراية population. لتكامل س² من صفر إلى ثلاثة مرّر `{op:'integral',coefficients:[0,0,1],min:0,max:3}` لتحصل على ٩. المعامل الثابت أولًا حتى الدرجة ٣٢.
+
+## قياس الصفوف والصفحات {#paging}
+
+من مدخل الجداول المرشح أنشئ `const index = measureRows(rows, row => row.height)` بارتفاعات موجبة معلومة بالبكسل. أعد البناء عند الفرز أو التصفية أو تغيّر القياسات. تكلفة الإنشاء خطية حتى مليون صف. استخدم `index.window(scrollTop,200)` ومسافتي before وafter. انتقل عبر `index.move(i,event.key,200)` ومرّر إلى `index.position(next)` قبل التركيز على الصف. تعني null أن المفتاح غير معالج. جرّب Home وEnd والأسهم وPage Down والمسافة على مربع تحديد في الجدول الافتراضي للتقارير. يتحكم المضيف بالتخطيط والتركيز.
+
+استخدم `filterRows(dataset,[{field:'price',op:'gte',value:4}],'all')` للحصول على الصفوف نفسها للجدول وchartOptions و`pivot(rows,'city','quarter','price')`. يمكن دمج ٣٢ شرطًا عبر all أو any مع eq وcontains وgte وlte. يعيد الجدول المحوري خرائط متداخلة بمجاميع bigint وأعداد تستبعد القيم الغائبة. حدّث المعرّفات الثابتة عبر الصفحات بـ`selectRows(ids,page.rows,true)` وامسحها عند تغيير مجموعة البيانات.
+
+استورد مصفوفة صفوف JSON عبر `importRows(schema,text)`. حدّد id وrevision وcolumns بنفسك. تُرفض الحقول الزائدة أو الناقصة. الحد أربعة ملايين محرف ومئة ألف صف. CSV للتصدير فقط.
+
+استخدم `const pages = pageSource(schema,load)` ودالة load تستقبل كائنًا يحوي offset وlimit وإشارة الإلغاء signal. أعد وعدًا بالمجموع والشريحة المطلوبة بالضبط مع تقصيرها عند النهاية. يلغي كل `await pages.read(0,50)` الطلبات السابقة التي تعيد null. يرفض الوعد عند خطأ الطلب الحالي. استدعِ `pages.cancel()` عند المغادرة. الحد ٥٠٠ صف للطلب. طبّق الصلاحيات وحدود الحجم وثبات الترتيب واللقطة على الخادم.

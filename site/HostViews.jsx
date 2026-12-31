@@ -91,11 +91,20 @@ const registries = [base,compact,createExtensions()]
 
 export function Registry({doc,t}) {
   const [mode, change] = useState(0)
+  const [history, replay] = useState(false)
+  const registry=registries[mode]
+  const locale=t('en','ar')
+  const scope=React.useMemo(()=>registry.scope({
+    allow:registry.capabilities.map(item=>item.id),history,locale,dir:locale==='ar'?'rtl':'ltr',
+    aliases:mode===2?{}:{'trip:plane':['plane','طائرة']}
+  }),[registry,history,locale,mode])
   return <>
     <div className="xp-controls">{[t('Original','الأصل'),t('Replace','استبدال'),t('Disable','تعطيل')].map((label,i)=>
       <button key={i} aria-pressed={mode===i} onClick={()=>change(i)}>{label}</button>)}</div>
     <p dir="ltr">{registries[mode].capabilities.map(item=>item.id+" v"+item.version).join(" · ")}</p>
-    <Markflow steps={{locale:t('en','ar')}} document={doc} {...registries[mode].props}/>
+    <label><input type="checkbox" checked={history} onChange={e=>replay(e.target.checked)}/>
+      {t('Read-only history','سجل للقراءة فقط')}</label>
+    <Markflow steps={{locale}} document={doc} {...scope.props}/>
     <p className="note">{t('Only gates like B4 pass. Unrecognized cards remain code.','تُقبل بوابات مثل B4 فقط. تبقى البطاقة غير المعروفة كودًا.')}</p>
   </>
 }

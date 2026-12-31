@@ -30,3 +30,17 @@ if (plotRegistry().length!==53 || layoutRegistry().length!==19 ||
     !plotSpec([[2,1,4]],'bullet') || !academic() ||
     exportCSV(rowWindow(data.rows,{top:0,height:120,rowHeight:24}).rows,['id'])!=='"id"\r\n"x"')
   throw Error('Optional gallery contract failed')
+
+import { filterRows, pivot, selectRows, pageSource, measureRows, importRows } from '@markflowjs/data/tables'
+import { createExtensions } from '@markflowjs/react/extensions'
+import { bibliography } from '@markflowjs/react/technical'
+const connection=pageSource(data,async()=>({total:1,rows:data.rows}))
+const page=await connection.read(0,1)
+const filtered=filterRows(importRows(data,JSON.stringify(page?.rows)),[{field:'n',op:'gte',value:1}])
+const scope=createExtensions().scope({allow:[],history:true})
+scope.revoke()
+if (pivot(filtered,'id','n','n').get('x')?.get(1)?.sum!==1n ||
+    selectRows([],filtered,true)[0]!=='x'||measureRows(filtered,()=>48).move(0,'End',200)!==0 ||
+    !bibliography(new Map([['demo','Sample']]),'demo') ||
+    !technical({grid:true,tabs:'markdown',details:true,next:scope.props.renderBlock}))
+  throw Error('Candidate host integration failed')

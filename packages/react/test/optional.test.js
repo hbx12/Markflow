@@ -57,3 +57,73 @@ test('academic markers require opt-in prose and a host citation map',()=>{
   assert.match(output,/==code==/)
   assert.match(output,/>x\^2\^<\/a>/)
 })
+
+import {bibliography} from '@markflowjs/react/technical'
+test('host reference targets preserve prices, escapes, link text and code',()=>{
+  const citations=new Map([['ref','A & B']])
+  const wiki=new Map([['أنواع','part2'],['unsafe','javascript:test']])
+  const document=parseDocument('$4.20 [[أنواع]] [@ref] [[unsafe]] `[@ref]` [==link==](/x)\n\n\\==escaped==')
+  const text=html(h(Markflow,{document,renderText:academic({citations,wiki,prefix:'r'})}))
+  assert.match(text,/\$4.20 .*href="#part2".*href="#r-cite-ref".*A &amp; B.*\[\[unsafe\]\].*\[@ref\]/)
+  assert.doesNotMatch(text,/javascript|<mark>/)
+  assert.match(html(bibliography(citations,'r')),/id="r-cite-ref".*A &amp; B/)
+  assert.throws(()=>bibliography(citations,'bad prefix'))
+})
+test('rich tabs, grid, details and host media require complete explicit fences',()=>{
+  const options={tabs:'markdown',grid:true,details:true,media:new Map([
+    ['intro',{kind:'video',src:'https://example.org/a',label:'Intro'}],
+    ['bad',{kind:'audio',src:'javascript:x',label:'X'}]])}
+  const render=s=>html(h(Markflow,{document:parseDocument(s),renderBlock:technical(options)}))
+  const tabs='~~~tabs\n:: One\n**bold** [x](javascript:test) <img>\n:: Two\nmore'
+  assert.doesNotMatch(render(tabs),/role="tab"/)
+  const out=render(tabs+'\n~~~')
+  assert.match(out,/<strong>bold/)
+  assert.doesNotMatch(out,/<img|href=/)
+  assert.match(render('~~~details\nRead\n- detail\n~~~'),/<details>.*<li/)
+  const grid='~~~grid\n+---+---+\n| A | B |\n+===+===+\n| 1 | س |\n| 2 | 3 |\n+---+---+\n~~~'
+  assert.match(render(grid),/<thead>.*1\n2.*س\n3/s)
+  assert.doesNotMatch(render(grid.replace(' 1 ','1')),/<table/)
+  assert.match(render('~~~video\nintro\n~~~'),/<video.*preload="none"/)
+  assert.doesNotMatch(render('~~~audio\nbad\n~~~\n\n~~~video\nhttps://example.org\n~~~'),/<video|<audio/)
+})
+test('scoped registry denies history, conflicts and stale event callbacks',()=>{
+  let handler
+  const requests=[]
+  const app=createExtensions().add({id:'app.send',source:'app',version:1,kind:'component',
+    parse:data=>({title:data.title}),render:(data,ctx)=>{
+      handler=()=>ctx.request(data.title)
+      return h('button',{dir:ctx.dir,onClick:handler},ctx.locale)
+    }}).add({id:'app:moon',source:'app',version:1,kind:'icon',render:()=>h('i',null,'moon')})
+  const opts={allow:['app.send','app:moon'],aliases:{'app:moon':['قمر']},dir:'rtl',locale:'ar',
+    onAction:(...args)=>requests.push(args)}
+  const document=parseDocument('~~~component\n{"component":"app.send","version":1,"props":{"title":"ok"}}\n~~~')
+  const render=scope=>html(h(Markflow,{document,...scope.props}))
+  const scope=app.scope(opts)
+  assert.match(render(scope),/<button dir="rtl">ar/)
+  assert.equal(requests.length,0)
+  assert.match(html(scope.props.renderIcon({name:'قمر',label:'moon'})),/<i>moon/)
+  handler()
+  scope.revoke()
+  handler()
+  assert.deepEqual(requests,[['app.send','ok']])
+  assert.doesNotMatch(render(scope),/<button/)
+  assert.doesNotMatch(render(app.scope({...opts,history:true})),/<button/)
+  assert.throws(()=>app.scope({...opts,aliases:{'app:moon':['app:moon']}}))
+})
+
+import {createDocument,applyInput} from '@markflowjs/core'
+test('fragmented nested panels never activate a host media slot',()=>{
+  const id={messageId:'m',generation:1}
+  let doc=createDocument(id)
+  const source='~~~~tabs\r\n:: A\r\n~~~video\r\nintro\r\n~~~\r\n:: B\r\n$50\r\n~~~~\r\n'
+  const renderBlock=technical({tabs:'markdown',media:new Map([['intro',
+    {kind:'video',src:'https://example.org/clip',label:'Clip'}]])})
+  const render=()=>html(h(Markflow,{document:doc,renderBlock}))
+  for (const text of source) {
+    doc=applyInput(doc,{...id,kind:'append',seq:doc.seq+1,text})
+    assert.doesNotMatch(render(),/<video/)
+  }
+  doc=applyInput(doc,{...id,kind:'finish',seq:doc.seq+1})
+  assert.equal(doc.source,source)
+  assert.match(render(),/role="tabpanel".*data-language="video".*intro/s)
+})

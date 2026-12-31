@@ -84,3 +84,13 @@ In the virtual table scroll through 10,000 rows. After filtering and sorting, ca
 ## More calculations {#numeric}
 
 Extend the trusted mathjs backend with multiply, lusolve, fraction and std. Use `calculate(engine,{op:'solve',matrix:[[2,1],[1,1]],rhs:[5,3]})` for [[2],[1]]. Singular systems return null. Multiply equally sized square matrices with op multiply and right. For 3/4 pass op fraction with numerator 42 and denominator 56. Deviation takes 2–4096 values and a population boolean. For the integral of x² from zero to three pass `{op:'integral',coefficients:[0,0,1],min:0,max:3}` to get 9. Coefficients are constant first, up to degree 32.
+
+## Measured rows and paging {#paging}
+
+From the candidate tables entry, build `const index = measureRows(rows, row => row.height)` using known positive pixel heights. Rebuild after sort, filtering or measurement changes. Construction costs O(n) for up to a million rows. Use `index.window(scrollTop,200)` with before and after spacing. Move with `index.move(i,event.key,200)` and scroll to `index.position(next)` before focusing the mounted row. Null means unhandled. Try Home, End, arrows, Page Down and Space on a checkbox in the Reports virtual table. The host controls layout and focus.
+
+Use `filterRows(dataset,[{field:'price',op:'gte',value:4}],'all')` to obtain one row set for the table, chartOptions and `pivot(rows,'city','quarter','price')`. Use up to 32 conditions, all or any, with eq, contains, gte or lte. Pivot returns nested Maps with exact bigint sums and counts excluding nulls. Update stable IDs via `selectRows(ids,page.rows,true)` across pages. Clear IDs when the dataset changes.
+
+Import an array of JSON rows via `importRows(schema,text)`. Supply id, revision and columns yourself. Reject extra or missing fields. Limit input to four million characters and 100,000 rows. CSV is export only.
+
+Use `const pages = pageSource(schema,load)` where load receives offset, limit and AbortSignal as properties of one object. Return a promise of total and the exact requested slice, shortened at the end. Each `await pages.read(0,50)` supersedes earlier requests. Superseded reads return null. Current failures reject. Call `pages.cancel()` on disposal. Limit reads to 500 rows. Enforce permissions, byte limits, stable ordering and snapshot consistency on your server.

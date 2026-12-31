@@ -1,4 +1,4 @@
-import { technical, academic } from '@markflowjs/react/technical'
+import { technical, academic, bibliography } from '@markflowjs/react/technical'
 import React, { lazy, Suspense, useMemo, useState } from 'react'
 import { parseDocument, createDocument, applyInput } from '@markflowjs/core'
 import { Markflow } from '@markflowjs/react'
@@ -71,6 +71,7 @@ function Result({id,text,t,palette,radius}) {
     }
     return parseDocument(text,{dialect:common?'commonmark':'gfm'})
   },[text,common,finished,id])
+  const citations = new Map([['demo',t('Example source','مصدر تجريبي')]])
   const Host = hosts[id]
   if (Host) return <Host key={id==='action'||id==='report'?text:id} {...{doc,text,t}}/>
   if (id==='math'||id==='mermaid') return <Addon {...{doc,id,t,palette,radius}}/>
@@ -88,7 +89,7 @@ function Result({id,text,t,palette,radius}) {
       <small dir="ltr">{id==='markdown'?doc.dialect:doc.blocks.at(-1)?.state}</small>
     </div>
     <div dir={rtl?'rtl':'ltr'} onClick={event=>{
-      const anchor = event.target.closest('a[role="doc-noteref"],a[role="doc-backlink"]')
+      const anchor = event.target.closest('a[role="doc-noteref"],a[role="doc-backlink"],a[data-markflow-ref]')
       if (!anchor) return
       event.preventDefault()
       document.getElementById(anchor.hash.slice(1))?.focus()
@@ -96,10 +97,11 @@ function Result({id,text,t,palette,radius}) {
       <Markflow document={doc} steps={{locale:t('en','ar')}} headless={headless} copy={{locale:t('en','ar')}}
         renderIcon={id==='diagram' && !custom?null:undefined}
         renderDiagram={id==='diagram' && !custom?null:undefined}
-        renderText={id==="markdown"&&scholar ? academic({citations:new Map([["demo",t("Example source","مصدر تجريبي")]])}) : undefined}
-        renderBlock={id==='markdown' && tech ? technical({alerts:true,tabs:true,footnotes:{document:doc,prefix:'mf-example',
+        renderText={id==="markdown"&&scholar ? academic({citations,prefix:'reply',wiki:new Map([['Notes','reply-cite-demo'],['ملاحظات','reply-cite-demo']])}) : undefined}
+        renderBlock={id==='markdown' && tech ? technical({alerts:true,tabs:'markdown',grid:true,details:true,footnotes:{document:doc,prefix:'mf-example',
           backLabel:t('Back to reference','عودة إلى المرجع')}}) : id==='styles' && custom?(block,view)=>block.kind==='heading'
           ? <div className="xp-pass"><Icon name="globe"/>{view()}</div>:view():undefined}/>
+      {id==='markdown' && scholar && bibliography(citations,'reply',t('References','المراجع'))}
     </div>
   </>
 }

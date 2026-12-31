@@ -52,9 +52,13 @@ import type { ReactElement } from 'react'
 import type { SemanticIcon } from '@markflowjs/core/semantic'
 import type { MarkflowProps } from './index.js'
 
+export type ExtensionContext = Readonly<{
+  locale:string; dir:'rtl'|'ltr'|'auto'; history:boolean
+  request?: (value:unknown)=>unknown
+}>
 type Identity = { id: string; version: number; source: string }
-type Icon = Identity & { kind: 'icon'; render: (icon: SemanticIcon) => ReactElement | null }
-type Card<T> = Identity & { kind: 'component'; render: (data: T) => ReactElement | null }
+type Icon = Identity & { kind: 'icon'; render: (icon: SemanticIcon, context?:ExtensionContext) => ReactElement | null }
+type Card<T> = Identity & { kind: 'component'; render: (data: T, context?:ExtensionContext) => ReactElement | null }
 
 export interface Extensions {
   readonly capabilities: readonly Readonly<{id:string; kind:"icon"|"component"; version:number}>[]
@@ -62,6 +66,11 @@ export interface Extensions {
     parse: (props: Record<string, unknown>) => T | null
   })): Extensions
   replace<T extends object>(definition: Icon | Card<T>): Extensions
+  scope(options:{
+    allow:readonly string[]; locale?:string; dir?:'rtl'|'ltr'|'auto'; history?:boolean
+    aliases?:Record<string,readonly string[]>
+    onAction?:(id:string,value:unknown)=>unknown
+  }):{readonly props:Extensions['props']; revoke():void}
   readonly props: Readonly<Required<Pick<MarkflowProps, 'renderIcon' | 'renderBlock'>>>
 }
 
@@ -77,3 +86,9 @@ export function iconAliases(groups: Record<string, readonly string[]>,
 In the candidate, pass `iconAliases({shield:['protection','درع']}, registry.props.renderIcon)` from the same entry to renderIcon. Canonical names and aliases must be unique. The host controls the group and keeps the accessible label.
 
 Inspect registry.capabilities for immutable ID, kind and version entries. Share only approved descriptors with a model. The list does not authorize tools or include callbacks.
+
+## Session scope
+
+For candidate builds call `registry.scope({allow:['trip.gate','trip:plane'],aliases:{'trip:plane':['طائرة']},locale:'ar',dir:'rtl',onAction})`. Spread scope.props on Markflow or compose via `technical({next:scope.props.renderBlock})` and pass the scoped renderIcon separately. Keep the scope stable per session. Only registered IDs may be allowed.
+
+Factories get optional host context as a second argument. Invoke `context?.request?.(value)` only from an explicit user gesture. The host receives the component ID and value and must authorize both. Call `scope.revoke()` before replacing the props or unmounting. It blocks future requests from stale callbacks without undoing existing work. Cancel pending operations separately. Re-render with a new scope and history true for literal component fences. Use ArchivedMessage for stored envelopes. This is a trusted factory contract, not a sandbox.
