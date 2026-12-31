@@ -49,9 +49,15 @@ Source candidate only. Pass `technical({alerts:true, tabs:true, next:renderBlock
 import type { MarkflowProps } from './index.js'
 type Renderer = NonNullable<MarkflowProps['renderBlock']>
 export function technical(options?: {
+  footnotes?: { document: MarkflowProps['document']; prefix:string; backLabel?:string }
+  slots?: Partial<Record<'alert'|'tabs', Renderer>>
   alerts?: boolean
   tabs?: boolean
   image?: (absoluteHTTPS: string) => boolean
   next?: Renderer
 }): Renderer
 ~~~~
+
+## Return links and slots
+
+Enable Technical in [Markdown](https://hbx12.github.io/Markflow/#experiments/markdown) with CommonMark unchecked. Pass `technical({footnotes:{document:doc,prefix:'reply7'},alerts:true,slots:{alert:(block,view)=>view()}})`. Recreate the renderer with each document snapshot. Use a unique stable prefix per message. Two references like A[^n] and B[^n] followed after a blank line by a definition starting with [^n]: produce two return links. Hosts using hash routing should handle note link clicks locally. Alert and tabs slots receive a trusted fallback. They never accept a component name from Markdown.

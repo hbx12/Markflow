@@ -18,12 +18,12 @@ Keep all three versions together. Store the previous lock and manifest for rollb
 
 | Area | Candidate evidence | Limits and next acceptance check |
 | --- | --- | --- |
-| CommonMark, GFM, RTL | Core and React suites, live copied tables and mixed CRLF code, stable selection on close | No claim of full spec coverage. Validate repeated footnote backlinks, citations and conflict handling before adding academic profiles. |
-| [Technical](../reference/formats.md) | Optional note landmarks, plain panels, host-approved standalone HTTPS images. Toggle Technical in the Markdown experiment. | No automatic image requests in default renderer. Missing wiki, grid tables, rich tab content, MDX and alternate dialect profiles. |
-| [Math and flowcharts](../reference/diagram.md) | Browser checks for fractions, invalid TeX, blocked directives, theme changes and stale diagrams. Site injects KaTeX and Mermaid into package components. | Filtered MathML output only. No arbitrary MathML input, general CAS, units, matrix solver or arbitrary graph language. |
+| CommonMark, GFM, RTL | Core and React suites, live copied tables and mixed CRLF code, stable selection on close | No claim of full spec coverage. Repeated GFM backlinks are opt-in. Validate citations and dialect conflict handling before adding academic profiles. |
+| [Technical](../reference/formats.md) | Optional note landmarks, repeated footnote links, keyboard panels, host-approved standalone HTTPS images. Toggle Technical in the Markdown experiment. | No automatic image requests in default renderer. Missing wiki, grid tables, rich tab content, MDX and alternate dialect profiles. |
+| [Math and flowcharts](../reference/diagram.md) | Browser checks for fractions, invalid TeX, blocked directives, theme changes and stale diagrams. Site injects KaTeX and Mermaid into package components. | Filtered MathML output only. Optional mathjs adapter for bounded derivatives, unit conversion, square determinants and inverse checks. No arbitrary MathML input, general CAS or unrestricted graph language. |
 | [Data](../reference/data.md) | 10,000-row page, grouping, selected JSON export, immutable local approval and rollback. Coefficient editing, polynomial derivative and sampling with domain checks. | In-memory scans and paging, no virtual grid or server changes. No expression evaluation. |
-| Charts | Report experiment feeds filtered rows to 11 ECharts 6 variants. SVG SSR and browser smoke. | 11 of 136 targets. The other 125 remain unsupported. No approximations for distributions, maps, finance, 3D or network structures. No Plotly or Vega-Lite adapter. |
-| [Registry](../reference/extensions.md) | Trusted alias groups with Arabic labels, collision rejection, existing host callbacks and headless rendering | No dynamic imports from content. Keep tools and actions on trusted channels. |
+| Charts | 11 single-field views plus 48 structured projections. ECharts 6 SVG SSR and browser smoke. | 59 of 136 targets. The other 77 remain unsupported. No Plotly or Vega-Lite adapter. |
+| [Registry](../reference/extensions.md) | Immutable capability descriptions, alert and tab slots, trusted alias groups with Arabic labels, collision rejection, existing host callbacks and headless rendering | No dynamic imports from content. Keep tools and actions on trusted channels. |
 | [SDK](../reference/sdk.md) | Text projection ignores non-text parts and stale generations. Existing AI SDK 7.1.20 fixture uses the real reader. | No live provider calls, generalized UI protocol or automatic tool execution. |
 | Frameworks | React 19.3.1 browser and SSR, 18.3.1 SSR smoke. Framework-free Vanilla, Vue and Svelte samples | React 18 hydration and browser parity unverified. Vue and Svelte are host examples only. |
 | Discovery | Local reference regeneration and bilingual examples | No remote refresh. After owner-authorized release and reindexing, verify the exact version and examples in both languages. |
@@ -32,7 +32,28 @@ For chart mapping, see [chartOptions](../packages/data/charts.js). The two bar o
 
 For manual acceptance, use VoiceOver in Safari on a Mac with keyboard navigation enabled. Read a mixed-language paragraph while a second paragraph streams, navigate to a copy button and link, then advance diagram steps with reduced motion. Record OS, browser, spoken labels, repeated text and focus changes. Ask an independent developer to reproduce installation and rollback from a fresh directory. These checks remain open.
 
+## Structured chart coverage
+
+Each name below selects a distinct projection. The 11 single-field options consume filtered report rows. The other 48 have independent editable fixtures in **Reports → Chart datasets**. Inspect [field schemas](../packages/data/charts.js), [sample data](../site/chartSamples.js) and [SSR checks](../site/check_charts.mjs). The browser checks that SVG appears, not pixel accuracy. All geo examples use a synthetic rectangle and a host-supplied map. The numeric bounds are 500 rows and absolute inputs up to 10¹² for structured projections. Numeric labels are category IDs unless a numeric axis is explicitly defined.
+
+| Family | Covered / target | Implemented keys | Gaps include |
+| --- | --- | --- | --- |
+| Category | 10 / 14 | column, bar, grouped, stacked, percent, diverging, cleveland, slope, bump, radial | lollipop, dumbbell, bullet, range |
+| Trends | 9 / 16 | line, multiLine, step, area, stackedArea, normalizedArea, sparkline, control, run | seasonal subseries, uncertainty bands |
+| Distributions | 8 / 17 | histogram, kde, box, ecdf, qq, pp, agreement, survival | violin, forest, uncertainty bars |
+| Relationships | 7 / 14 | scatter, bubble, parallel, radar, polar, heatmap, bubbleMatrix | density, scatter matrix, contours |
+| Composition | 7 / 15 | pie, donut, treemap, sunburst, tree, radialTree, pyramid | packing, sets and clustering |
+| Networks | 4 / 12 | sankey, dag, adjacency, circular | force, chord and edge bundling |
+| Geography | 2 / 11 | geoSymbols, route | regional measures and geographic bins |
+| Operations | 4 / 13 | funnel, pareto, gauge, progress | interval and scheduling views |
+| Finance | 6 / 9 | candlestick, volume, depth, drawdown, bollinger, yieldCurve | OHLC bars, Renko and point-and-figure |
+| Scientific | 2 / 15 | waveform, phase | 3D surfaces, fields and spectra |
+
+Control limits, quartiles, ranks, hierarchy indexes and histogram counts are supplied by the caller. Phase plots connect paired states in input order and do not solve differential equations. Waveforms require ordered sample times. The graph and map fixtures demonstrate constrained rendering only. Open the [Data guide](../reference/data.md) for statistical definitions.
+
 ## Reproduce the measurements
+
+The comparison table below records the first candidate snapshot at `4500567`. It predates the structured charts and calculator. Reproduce those numbers from that revision only.
 
 Copy [compare-candidate.mjs](../scripts/compare-candidate.mjs) beside the consumer manifest and run:
 

@@ -77,6 +77,7 @@ function registry(entries) {
   }
 
   return Object.freeze({
+    capabilities: Object.freeze(Array.from(entries, ([id,{kind,version}])=>Object.freeze({id,kind,version}))),
     add: definition => register(definition, false),
     replace: definition => register(definition, true),
     props: Object.freeze({ renderIcon, renderBlock }),

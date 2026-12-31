@@ -27,3 +27,7 @@ Keep the same mounted React instance. The full renderer tracks a single literal 
 Source candidate only. Pass `technical({alerts:true, tabs:true, next:renderBlock})` from `@markflowjs/react/technical` as renderBlock. Omit next for the built-in fallback. A completed quote starting with > [!NOTE] gets a note landmark. In a closed tabs fence, start each of 2–8 plain text panels with :: followed by a space and its title. Standalone HTTPS images need a trusted image callback returning true for an approved absolute URL. Restrict redirects and destinations with your CSP.
 
 {{types:react/technical}}
+
+## Return links and slots {#notes}
+
+Enable Technical in [Markdown](#experiments/markdown) with CommonMark unchecked. Pass `technical({footnotes:{document:doc,prefix:'reply7'},alerts:true,slots:{alert:(block,view)=>view()}})`. Recreate the renderer with each document snapshot. Use a unique stable prefix per message. Two references like A[^n] and B[^n] followed after a blank line by a definition starting with [^n]: produce two return links. Hosts using hash routing should handle note link clicks locally. Alert and tabs slots receive a trusted fallback. They never accept a component name from Markdown.

@@ -7,7 +7,7 @@ from check_lab import live_code
 def experiments(page, base):
     find = page.locator
     result = find(".xp-result")
-    editor = find(".xp-panes textarea")
+    editor = find(".xp-panes section:first-child textarea")
     output = result.locator("output")
     unsupported = "Try unsupported input"
 
@@ -39,8 +39,17 @@ def experiments(page, base):
     page.get_by_label("Technical").check()
     editor.fill("> [!NOTE]\n> مرحبا\n\n~~~tabs\n:: One\nFirst\n:: Two\nSecond\n~~~")
     expect(result.get_by_role("note")).to_contain_text("مرحبا")
-    click("Two")
-    expect(result.locator("pre")).to_have_text("Second")
+    result.get_by_role("tab",name="One").press("End")
+    expect(result.get_by_role("tab",name="Two")).to_be_focused()
+    expect(result.get_by_role("tabpanel")).to_have_text("Second")
+    result.get_by_role("tab",name="Two").press("Home")
+    expect(result.get_by_role("tabpanel")).to_have_text("First")
+    page.get_by_label("CommonMark").uncheck()
+    editor.fill("Here[^x] وهنا[^x]\n\n[^x]: Note")
+    result.locator('[role="doc-noteref"]').last.click()
+    expect(result.locator("aside")).to_be_focused()
+    result.locator('[role="doc-backlink"]').last.press("Enter")
+    expect(result.locator('[role="doc-noteref"]').last).to_be_focused()
     search = find(".xp-index input")
     search.fill("Tables & direction")
     search.press("Enter")
@@ -104,6 +113,13 @@ def experiments(page, base):
         choose(key)
         if key == "math":
             expect(result.locator("math mfrac")).to_have_count(1)
+            click("Calculator")
+            expect(output).to_have_text("cos(x) + 2 * x")
+            click("Convert")
+            expect(output).to_have_text("5000")
+            click("Inverse")
+            expect(output).to_have_text("[[0.5,0],[0,0.25]]")
+            click("Calculator")
             result.locator("details summary").click()
             expect(result.locator("details p")).to_contain_text("[0,2]")
             result.locator("details input").fill("[]")
@@ -156,6 +172,15 @@ def experiments(page, base):
     result.get_by_label("Region",exact=True).select_option("Riyadh")
     expect(output).to_have_text("100.00")
     assert json.loads(clipboard(result.locator(".cap button"))) == [{"id":"Riyadh","amount":100,"orders":1}]
+    click("Chart datasets")
+    selector = page.get_by_label("Dataset shape")
+    expect(selector.locator("option")).to_have_count(48)
+    for kind in selector.locator("option").all_text_contents():
+        selector.select_option(kind)
+        expect(result.locator(".xp-lab svg").first).to_be_visible()
+    page.get_by_label("Chart JSON").fill("[]")
+    expect(result.locator(".xp-lab [role=status]")).to_be_visible()
+    click("Chart datasets")
     click("Try zero orders")
     expect(output).to_contain_text("zero orders")
     editor.fill("[")

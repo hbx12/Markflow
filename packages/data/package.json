@@ -14,6 +14,7 @@
   "bugs": { "url": "https://github.com/hbx12/Markflow/issues" },
   "type": "module",
   "exports": {
+    "./math": { "types": "./math.d.ts", "import": "./math.js" },
     "./polynomial": { "types": "./polynomial.d.ts", "import": "./polynomial.js" },
     "./charts": { "types": "./charts.d.ts", "import": "./charts.js" },
     "./tables": { "types": "./tables.d.ts", "import": "./tables.js" },
@@ -23,6 +24,7 @@
     }
   },
   "files": [
+    "math.js", "math.d.ts",
     "polynomial.js", "polynomial.d.ts",
     "charts.js", "charts.d.ts",
     "tables.js", "tables.d.ts","LICENSE", "NOTICE", "index.js", "index.d.ts"],

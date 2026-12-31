@@ -23,7 +23,8 @@ Generated from the bilingual site catalog. Use Context7 library ID /hbx12/markfl
 - `@markflowjs/core/inspector` · [Inspector](inspector.md) · `createInspector` · Types `InspectorEvent`
 - `@markflowjs/core/semantic` · [Icons & diagrams](diagram.md) · `iconParts`, `readDiagram` · Types `Diagram`, `DiagramStep`, `SemanticIcon`, `StepDiagram`
 - `@markflowjs/data` · [Data API](data.md) · `createDataset`, `projectRows`, `ratioOfSums`, `sortRows` · Types `Column`, `Dataset`, `Ratio`, `Row`
-- `@markflowjs/data/charts` · [Data API](data.md) · `chartOptions` · Types `ChartKind`
+- `@markflowjs/data/charts` · [Data API](data.md) · `chartOptions`, `chartRegistry`, `projectChart` · Types `ChartKind`
+- `@markflowjs/data/math` · [Data API](data.md) · `calculate` · Types `Calculation`, `MathEngine`
 - `@markflowjs/data/polynomial` · [Data API](data.md) · `polynomial`
 - `@markflowjs/data/tables` · [Data API](data.md) · `editCell`, `tablePage`
 - `@markflowjs/react` · [React API](react.md) · `Markflow` · Types `CopyKind`, `CopyOptions`, `MarkflowProps`, `StepControl`, `StepOptions`

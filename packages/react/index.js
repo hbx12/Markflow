@@ -5,21 +5,21 @@ import { iconView, diagramView, StepPlayer } from './semantic.js'
 import { cloneElement, Component, createElement as h, Fragment, memo } from 'react'
 import { captureSelection, restoreSelection } from './selection.js'
 
-function renderBlockContent(block, renderIcon, renderDiagram, renderText, steps) {
+function renderBlockContent(block, renderIcon, renderDiagram, renderText, steps, note) {
   if (block.state === 'fallback') return h('pre', { dir: 'auto' }, block.raw)
   const graph = readDiagram(block, { steps: true })
   if (graph?.steps && steps !== false) return h(StepPlayer, { key: block.raw, graph, renderDiagram, renderIcon, steps })
   if (graph) return diagramView(graph, renderDiagram, renderIcon)
   return markdown(block, renderText, (value, raw) =>
     iconParts(value, raw).map((part, key) => typeof part === 'string'
-      ? part : h(Fragment, { key }, iconView(part, renderIcon))))
+      ? part : h(Fragment, { key }, iconView(part, renderIcon))), note)
 }
 
 // Unchanged blocks keep their DOM nodes and refs as the tail grows.
 const BlockView = memo(function BlockView({ block, roots, renderBlock, renderIcon, renderDiagram, renderText, steps, copy, codeHeader }) {
   let kind
-  function defaultView() {
-    const view = renderBlockContent(block, renderIcon, renderDiagram, renderText, steps)
+  function defaultView(note) {
+    const view = renderBlockContent(block, renderIcon, renderDiagram, renderText, steps, typeof note === "function" ? note : undefined)
     if ((copy || codeHeader) && block.state !== 'fallback') {
       if (view?.type === 'pre' && block.data.type === 'code') kind = 'code'
       if (view?.type === 'table') kind = 'table'

@@ -8,10 +8,12 @@ import { MessageView, ArchivedMessage, snapshotMessage } from '@markflowjs/react
 import { createDataset, ratioOfSums, projectRows } from '@markflowjs/data'
 import { Copy } from './ui.jsx'
 
+const Explorer = React.lazy(()=>import('./ChartExplorer.jsx'))
 const Chart = React.lazy(()=>import("./ReportChart.jsx").catch(()=>({default:()=>null})))
 const kinds = ['column','bar','line','step','area','scatter','pie','donut','funnel','radial','treemap']
 
 export function Report({text,t}) {
+  const [explore,open] = useState(false)
   const [kind, choose] = useState('')
   const [filter, select] = useState('')
   const [descending, sort] = useState(true)
@@ -47,6 +49,9 @@ export function Report({text,t}) {
       </select>
     </label>
     {kind && <React.Suspense fallback={null}><Chart rows={report} kind={kind} t={t}/></React.Suspense>}
+    <button type="button" aria-expanded={explore} onClick={()=>open(!explore)}>
+      {t('Chart datasets','بيانات الرسوم')}</button>
+    {explore && <React.Suspense fallback={null}><Explorer t={t}/></React.Suspense>}
     <div className="xp-metric">
       <small>{t('Average per order','متوسط الطلب')}</small>
       <output>{result.status==='ready'?result.decimal:result.status==='zero-denominator'
@@ -77,6 +82,7 @@ export function Registry({doc,t}) {
   return <>
     <div className="xp-controls">{[t('Original','الأصل'),t('Replace','استبدال'),t('Disable','تعطيل')].map((label,i)=>
       <button key={i} aria-pressed={mode===i} onClick={()=>change(i)}>{label}</button>)}</div>
+    <p dir="ltr">{registries[mode].capabilities.map(item=>item.id+" v"+item.version).join(" · ")}</p>
     <Markflow steps={{locale:t('en','ar')}} document={doc} {...registries[mode].props}/>
     <p className="note">{t('Only gates like B4 pass. Unrecognized cards remain code.','تُقبل بوابات مثل B4 فقط. تبقى البطاقة غير المعروفة كودًا.')}</p>
   </>

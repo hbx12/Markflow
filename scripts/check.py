@@ -82,6 +82,7 @@ def main():
             return
         run(SITE, "npm", "ci")
         run(SITE, "node", "docs/reference.mjs", "--check")
+        run(SITE, "node", "check_charts.mjs")
         config = json.loads((ROOT / "context7.json").read_text())
         assert config["folders"] == ["reference"] and "reference" not in config["excludeFolders"]
         assert config["$schema"] == "https://context7.com/schema/context7.json"

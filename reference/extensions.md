@@ -57,6 +57,7 @@ type Icon = Identity & { kind: 'icon'; render: (icon: SemanticIcon) => ReactElem
 type Card<T> = Identity & { kind: 'component'; render: (data: T) => ReactElement | null }
 
 export interface Extensions {
+  readonly capabilities: readonly Readonly<{id:string; kind:"icon"|"component"; version:number}>[]
   add<T extends object>(definition: Icon | (Card<T> & {
     parse: (props: Record<string, unknown>) => T | null
   })): Extensions
@@ -74,3 +75,5 @@ export function iconAliases(groups: Record<string, readonly string[]>,
 ## Host aliases
 
 In the candidate, pass `iconAliases({shield:['protection','درع']}, registry.props.renderIcon)` from the same entry to renderIcon. Canonical names and aliases must be unique. The host controls the group and keeps the accessible label.
+
+Inspect registry.capabilities for immutable ID, kind and version entries. Share only approved descriptors with a model. The list does not authorize tools or include callbacks.

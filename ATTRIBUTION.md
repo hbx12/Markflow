@@ -8,3 +8,5 @@ The site loads KaTeX 0.19.2 and Mermaid 13.0.0 modules (MIT) for optional experi
 
 The five semantic SVG icons and step controls use geometry drawn for Markflow with AI assistance. The generated English reference expands Markflow's guide sources, examples and public declarations. It does not include third-party documentation or the external conformance fixture collections. The project license applies to project-owned material only. See [NOTICE](NOTICE).
 The site optionally loads Apache ECharts 6.0.0 for reports. Keep [chart notices](site/public/chart-notices.txt) with the site. No chart engine is bundled in Data.
+
+The optional calculator uses mathjs 15.1.1. Distribute the [math notices](site/public/math-notices.txt) with the site. The Data package takes a trusted backend as an argument.

@@ -7,6 +7,7 @@ type Icon = Identity & { kind: 'icon'; render: (icon: SemanticIcon) => ReactElem
 type Card<T> = Identity & { kind: 'component'; render: (data: T) => ReactElement | null }
 
 export interface Extensions {
+  readonly capabilities: readonly Readonly<{id:string; kind:"icon"|"component"; version:number}>[]
   add<T extends object>(definition: Icon | (Card<T> & {
     parse: (props: Record<string, unknown>) => T | null
   })): Extensions

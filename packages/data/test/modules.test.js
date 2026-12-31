@@ -36,3 +36,33 @@ test('edits require current revision, valid value and explicit host approval',()
   assert.equal(editCell(updated,edit,()=>true),updated)
   assert.throws(()=>editCell(original,{...edit,value:'9'},()=>true),TypeError)
 })
+
+import { projectChart } from '@markflowjs/data/charts'
+test('reject invalid domains and verify transformations',()=>{
+  const one = (kind,data)=>projectChart([{id:'r',...data}],kind,'mf-demo')
+  assert.equal(one('candlestick',{low:2,high:3,open:1,close:3}),null)
+  assert.equal(one('sankey',{from:2,to:1,value:5}),null)
+  assert.equal(one('geoSymbols',{lon:181,lat:50,size:5}),null)
+  assert.equal(one('tree',{parent:0}),null)
+  assert.equal(one('percent',{a:0,b:0}),null)
+  assert.equal(one('constructor',{}),null)
+  assert.deepEqual(one('percent',{a:1,b:3}).series.map(s=>s.data[0]),[25,75])
+  const rows = [4,2,2,8].map((price,time)=>({id:String(time),price,time,value:price}))
+  assert.deepEqual(projectChart(rows,'drawdown').series[0].data,[[0,0],[1,-50],[2,-50],[3,0]])
+  assert.deepEqual(projectChart(rows,'ecdf').series[0].data,[[2,0],[2,.5],[4,.75],[8,1]])
+})
+
+test('distribution and financial transforms have defined domains',()=>{
+  const chart = (kind,rows)=>projectChart(rows.map((r,i)=>({id:'r'+i,...r})),kind)
+  const times = [{time:1,event:1},{time:1,event:0},{time:2,event:1}]
+  assert.deepEqual(chart('survival',times).series[0].data,[[0,1],[1,1-1/3],[2,0]])
+  assert.equal(chart('survival',[{time:1,event:2}]),null)
+  assert.equal(chart('kde',[{value:1},{value:1}]),null)
+  assert.equal(chart('bump',[{a:1,b:1,c:3}]),null)
+  const rows = Array.from({length:20},(_,time)=>({time,price:time+1}))
+  assert.equal(chart('bollinger',rows.slice(1)),null)
+  assert.deepEqual(chart('bollinger',rows).series[2].data,[[19,10.5]])
+  assert.deepEqual(chart('pareto',[{value:1},{value:4}]).series[1].data,[80,100])
+  for (const kind of ['column','bar','line','step','area','scatter','pie','donut','funnel','radial','treemap'])
+    assert.equal(chartOptions([{id:'invalid',amount:NaN}],'amount',kind),null)
+})

@@ -47,3 +47,21 @@ Use editCell with the current revision and an explicit host callback. Only liter
 {{types:data/charts}}
 
 {{types:data/polynomial}}
+
+## Structured charts {#structured}
+
+In [reports](#experiments/report) open Chart datasets. The 48 structured shapes are independent of the amount chart. Use `chartRegistry()` for required numeric fields and pass up to 500 rows with unique string IDs to `projectChart(rows, kind)` from `@markflowjs/data/charts`. Pass valid options to ECharts 6. Retain the source table on null. For example `projectChart([{id:'Q1',open:2,close:4,low:1,high:6}],'candlestick')`. IDs label ordered categories. Times and yields require strictly increasing coordinates.
+
+Trees use zero-based parent indexes with root −1 and parents before children. Sunburst internal values must be zero. Network endpoints are integers 0–63. Directed acyclic and Sankey links must increase in index. Geo routes and proportional symbols require the third argument, a host-registered map name starting with mf-. Never fetch a map specified by Markdown. The demo uses synthetic coordinates.
+
+## Constrained calculation {#calculation}
+
+In [math](#experiments/math) open Calculator. Import calculate from `@markflowjs/data/math` and det, inv, derivative and unit from mathjs 15.1.1 installed by your app. Call `calculate({det,inv,derivative,unit},{op:'differentiate',expression:'sin(x)+x^2'})` for cos(x) + 2 * x. Use at most eight additive terms from sin(x), cos(x), exp(x), integer constants and monomials through degree 12. Square matrices are limited to 8×8. Conversion supports mm, cm, m, km, g, kg, ms, s, min, h, K, degC and degF. Unsupported operations, invalid dimensions and failed inverses return null. The engine is a trusted host dependency.
+
+{{types:data/math}}
+
+## Statistical assumptions {#statistics}
+
+Rows are observations unless the schema explicitly asks for summaries. Supply contiguous equal-width bins to histogram and ordered five-number summaries to box. ECDF retains tied observations. KDE uses a Gaussian kernel and bandwidth 1.06 × sample SD × n^−0.2. Q–Q pairs sorted samples of equal size. P–P compares empirical CDFs at pooled values. Agreement shows paired means and differences with sample limits ±1.96 SD about the mean difference. Survival uses Kaplan–Meier with event 1 and censoring 0, including ties. Use for exploration, with no inference of significance.
+
+Bollinger bands use 20 prices and two population standard deviations. Drawdown is percent below the running peak. Depth requires sorted positive prices, bids before asks and one positive quantity per level. The phase trace expects paired states in traversal order. Progress and gauge accept 0–100. Bump expects three distinct ranks per observation. Route coordinates are longitude then latitude.

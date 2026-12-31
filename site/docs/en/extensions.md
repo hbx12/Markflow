@@ -23,3 +23,5 @@ Malformed registrations throw TypeError. Duplicate add, missing replacement and 
 ## Host aliases {#aliases}
 
 In the candidate, pass `iconAliases({shield:['protection','درع']}, registry.props.renderIcon)` from the same entry to renderIcon. Canonical names and aliases must be unique. The host controls the group and keeps the accessible label.
+
+Inspect registry.capabilities for immutable ID, kind and version entries. Share only approved descriptors with a model. The list does not authorize tools or include callbacks.

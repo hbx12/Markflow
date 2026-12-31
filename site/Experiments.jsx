@@ -8,6 +8,7 @@ import { Icon, Copy, Tool } from './ui.jsx'
 import Lab, { Guard } from './Lab.jsx'
 import './experiments.css'
 
+const Calculator = lazy(()=>import('./Calculator.jsx'))
 const Polynomial = lazy(()=>import('./Polynomial.jsx'))
 const MathView = lazy(()=>import('./ExperimentMath.jsx'))
 const Flow = lazy(()=>import('./ExperimentMermaid.jsx'))
@@ -27,6 +28,7 @@ const hosts = { action:Action, registry:Registry, history:History, inspect:Inspe
 
 function Addon({id,doc,t,palette,radius}) {
   const block = doc.blocks[0]
+  const [calc,setCalc] = useState(false)
   const [enabled,toggle] = useState(true)
   const fallback = <>
     <p role="status">{enabled?t('Unsupported · showing source','غير مدعوم · يعرض المصدر'):t('Disabled · showing source','معطّل · يعرض المصدر')}</p>
@@ -46,7 +48,11 @@ function Addon({id,doc,t,palette,radius}) {
         </Renderer></Suspense>
       </Guard>
     </div>:fallback}
-    {id==="math" && <Suspense fallback={waiting}><Polynomial t={t}/></Suspense>}
+    {id==="math" && <>
+      <Suspense fallback={waiting}><Polynomial t={t}/></Suspense>
+      <button type="button" aria-expanded={calc} onClick={()=>setCalc(!calc)}>{t('Calculator','الحاسبة')}</button>
+      {calc && <Guard label={fallback}><Suspense fallback={waiting}><Calculator t={t}/></Suspense></Guard>}
+    </>}
   </>
 }
 
@@ -80,11 +86,17 @@ function Result({id,text,t,palette,radius}) {
         <input type="checkbox" checked={checked} onChange={()=>update(!checked)}/>{label}</label>)}
       <small dir="ltr">{id==='markdown'?doc.dialect:doc.blocks.at(-1)?.state}</small>
     </div>
-    <div dir={rtl?'rtl':'ltr'}>
+    <div dir={rtl?'rtl':'ltr'} onClick={event=>{
+      const anchor = event.target.closest('a[role="doc-noteref"],a[role="doc-backlink"]')
+      if (!anchor) return
+      event.preventDefault()
+      document.getElementById(anchor.hash.slice(1))?.focus()
+    }}>
       <Markflow document={doc} steps={{locale:t('en','ar')}} headless={headless} copy={{locale:t('en','ar')}}
         renderIcon={id==='diagram' && !custom?null:undefined}
         renderDiagram={id==='diagram' && !custom?null:undefined}
-        renderBlock={id==='markdown' && tech ? technical({alerts:true,tabs:true}) : id==='styles' && custom?(block,view)=>block.kind==='heading'
+        renderBlock={id==='markdown' && tech ? technical({alerts:true,tabs:true,footnotes:{document:doc,prefix:'mf-example',
+          backLabel:t('Back to reference','عودة إلى المرجع')}}) : id==='styles' && custom?(block,view)=>block.kind==='heading'
           ? <div className="xp-pass"><Icon name="globe"/>{view()}</div>:view():undefined}/>
     </div>
   </>

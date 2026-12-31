@@ -3,10 +3,14 @@ import {init} from 'echarts'
 import {chartOptions} from '@markflowjs/data/charts'
 
 export default function ReportChart({rows,kind,t}) {
+  return <Canvas options={chartOptions(rows,'amount',kind)} t={t}/>
+}
+
+export function Canvas({options,t}) {
   const ref = useRef(null)
-  const options = chartOptions(rows,'amount',kind)
+  const [failed,fail] = React.useState(null)
   useEffect(()=>{
-    if (!options) return
+    if (!options || !ref.current) return
     const element = ref.current
     const chart = init(element,null,{renderer:'svg'})
     const observer = new ResizeObserver(()=>chart.resize())
@@ -15,10 +19,11 @@ export default function ReportChart({rows,kind,t}) {
       observer.observe(element)
     } catch {
       chart.dispose()
+      fail(options)
       return
     }
     return ()=>{observer.disconnect();chart.dispose()}
   },[options])
-  return options ? <div ref={ref} style={{height:260}}/> :
-    <p role="status">{t('Use the table for these values.','راجع الجدول لهذه القيم.')}</p>
+  return options && failed!==options ? <div ref={ref} style={{height:260}}/> :
+    <p role="status">{t('Cannot render. Check source rows.','تعذر الرسم. تحقق من الصفوف.')}</p>
 }

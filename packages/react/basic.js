@@ -2,7 +2,7 @@ import { createElement as h, Fragment, memo } from 'react'
 import { markdown } from './markdown.js'
 
 const Block = memo(function Block({ block, renderBlock, renderText }) {
-  const view = () => markdown(block, renderText)
+  const view = note => markdown(block, renderText, undefined, typeof note === "function" ? note : undefined)
   return renderBlock ? renderBlock(block, view) : view()
 })
 

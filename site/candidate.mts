@@ -16,3 +16,8 @@ if (!chartOptions(tablePage(updated).rows,'n','column') || updated.rows[0].n !==
     polynomial([0,1],0,1).derivative[0] !== 1 || doc.source !== 'مرحبا' ||
     ![technical({tabs:true}),iconAliases({shield:['درع']}),MathView,MermaidView]
       .every(value=>typeof value==='function')) throw Error('Candidate contract failed')
+
+import { calculate } from '@markflowjs/data/math'
+import { projectChart, chartRegistry } from '@markflowjs/data/charts'
+if (chartRegistry().length!==48 || !projectChart([{id:'x',value:30}],'gauge') ||
+    typeof calculate!=='function') throw Error('Missing optional modules')
