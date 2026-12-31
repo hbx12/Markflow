@@ -2,6 +2,10 @@
 
 Markflow turns Markdown into a document you can inspect, update and render. Start with one complete reply, then replace the string with events as they arrive.
 
+Add it to an existing React app:
+
+{{run:npm install @markflowjs/core @markflowjs/react}}
+
 [Install 0.2.0 and explore the examples](#docs/preview) · [Upgrade and rollback](#docs/preview/upgrade)
 
 [Formatted DOM and Web Components](#docs/dom) · [Display adapters and replay](#docs/readers) · [Local add-on](#docs/extensions/addon)

@@ -12,9 +12,14 @@ const Experiments = React.lazy(() => import('./Experiments.jsx'))
 const Lab = React.lazy(() => import('./Lab.jsx'))
 const Docs = React.lazy(() => import("./Docs.jsx"))
 
-const installCommand = 'npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/react@0.2.0'
+const installCommands = {
+  npm: 'npm install @markflowjs/core @markflowjs/react',
+  npx: 'npx npm@latest install @markflowjs/core @markflowjs/react'
+}
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 function App() {
+  const [installer, setInstaller] = useState('npm')
+  const installCommand = installCommands[installer]
   const [draft, edit] = useState(null)
   const [hash, route] = useState(location.hash)
   const [lang, language] = useState(localStorage.lang==='ar'?'ar':'en')
@@ -73,10 +78,15 @@ function App() {
               <a className="primary" href="#docs/start">{t('Get started','ابدأ الآن')}<Icon name="arrow"/></a>
               <a className="secondary" href="#play"><Icon name="play"/>{t('Playground','جرّب الآن')}</a>
             </div>
+            <div className="install-method" role="group" aria-label={t('Install command','أمر التثبيت')}>
+              {Object.keys(installCommands).map(name =>
+                <button key={name} aria-pressed={name === installer} onClick={()=>setInstaller(name)}>{name}</button>
+              )}
+            </div>
             <div className="quick-install" dir="ltr">
               <span aria-hidden="true">$</span>
               <code>{installCommand}</code>
-              <Copy value={installCommand} t={t} iconLabel={t('Copy Markflow 0.2.0 install command for React','نسخ أمر تثبيت Markflow 0.2.0 لمشروع React')}/>
+              <Copy key={installer} value={installCommand} t={t} iconLabel={t('Copy install command for React','نسخ أمر تثبيت Markflow لمشروع React')}/>
             </div>
           </div>
         </div>:<div className="lead">

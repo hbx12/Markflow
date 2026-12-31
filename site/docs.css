@@ -57,6 +57,7 @@ main.wrap:has(.reader) { width:min(1350px,94%); }
 .reader .snippet .cap bdi { overflow-wrap:anywhere; flex:1 }
 .reader .snippet pre { max-height:520px; overflow:auto; border-radius:0 0 10px 10px; font-size:14px; line-height:1.75; scrollbar-width:thin }
 .reader .snippet pre code { white-space:pre; font:inherit; background:transparent }
+.reader .snippet[data-terminal] pre code { white-space:pre-wrap; overflow-wrap:anywhere }
 .live-doc { margin:22px 0; border:1px solid var(--border); border-radius:12px; overflow:hidden }
 .live-doc .cap { border-bottom:1px solid var(--border); min-height:42px; background:var(--panel) }
 .live-doc>.markflow { padding:24px }

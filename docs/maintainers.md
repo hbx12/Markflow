@@ -20,6 +20,8 @@ After public launch, review [GitHub branch protection](https://docs.github.com/e
 
 ## Package release
 
+A commit can update the site without publishing packages. Only an owner-approved stable GitHub release followed by protected environment approval publishes updates to npm.
+
 [Markflow v0.2.0](https://github.com/hbx12/Markflow/releases/tag/v0.2.0) shipped through the [protected workflow](https://github.com/hbx12/Markflow/actions/runs/52902116748). The combined digest of the Core, Data and React registry integrities matched the tested artifacts: `9f4b2477bb6d9a20cfd0dd26d1e4830ece62ab11c18a3c1b84b8f2582a7f0b73`. The [0.1.0 bootstrap record](first-release.md) is historical. Never republish an existing version.
 
 ### Reproduce and review

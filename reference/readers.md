@@ -2,7 +2,7 @@
 
 Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
 
-**Requires 0.2.0.** Start in the [standalone app](preview.md#standalone-example-app). The optional `@markflowjs/core/adapters` entry imports no SDK or renderer. Install the readers below to run all fixtures. In production load just the relevant package on the server or via a host-controlled dynamic import. No provider, key, fetch or tool execution is required.
+**Requires 0.2.0.** Start in the [standalone app](preview.md#standalone-example-with-pinned-versions). The optional `@markflowjs/core/adapters` entry imports no SDK or renderer. Install the readers below to run all fixtures. In production load just the relevant package on the server or via a host-controlled dynamic import. No provider, key, fetch or tool execution is required.
 
 ## Install readers
 

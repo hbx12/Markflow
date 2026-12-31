@@ -4,13 +4,13 @@ For a first render choose [React](#docs/start) or [Core DOM](#docs/dom). For the
 
 ## Install from npm {#registry}
 
-In an existing React app install matching versions together. Verify a single shared Core with npm ls @markflowjs/core.
+Install Core and the renderer together in an existing React app. For reports, also run `npm install @markflowjs/data`.
 
-{{run:npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/data@0.2.0 @markflowjs/react@0.2.0}}
+{{run:npm install @markflowjs/core @markflowjs/react}}
 
 [Formatted DOM and Web Components](#docs/dom) · [Display adapters and replay](#docs/readers) · [Local add-on](#docs/extensions/addon)
 
-## Standalone example app {#pack}
+## Standalone example with pinned versions {#pack}
 
 With Node 24 and npm 11, save **preview.sh** and run `sh preview.sh` from any folder. Change into the printed temporary directory. The script installs the three packages from npm with React and React DOM 19.3.1. Expect one shared Core 0.2.0.
 

@@ -165,7 +165,7 @@ def journey(browser, base):
         if lang=="en":
             click("English")
             click("Dark mode")
-        for width in [320,390,1360]:
+        for width in [320,353,390,430,1360]:
             page.set_viewport_size({"width":width,"height":860})
             for name in links:
                 link(name)
@@ -174,11 +174,24 @@ def journey(browser, base):
                 if name == links[0]:
                     pill = page.locator(".quick-install")
                     expect(pill).to_have_css("direction", "ltr")
-                    button = pill.get_by_role("button", name="Copy Markflow 0.2.0 install command for React" if lang=="en" else "نسخ أمر تثبيت Markflow 0.2.0 لمشروع React")
-                    button.press("Enter")
-                    expect(button).to_be_focused()
-                    expect(pill.get_by_role("status")).to_have_text("Copied" if lang=="en" else "تم النسخ")
-                    assert page.evaluate("navigator.clipboard.readText()") == "npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/react@0.2.0"
+                    methods = page.locator(".install-method")
+                    expect(methods.locator('[aria-pressed=true]')).to_have_text("npm")
+                    for method, command, lines in [
+                        ("npm", "npm install @markflowjs/core @markflowjs/react", 2),
+                        ("npx", "npx npm@latest install @markflowjs/core @markflowjs/react", 3),
+                    ]:
+                        methods.get_by_role("button", name=method).press("Enter")
+                        expect(methods.locator('[aria-pressed=true]')).to_have_text(method)
+                        code = pill.locator("code")
+                        assert code.text_content() == command
+                        assert code.evaluate("""(el, lines) => el.scrollWidth <= el.clientWidth &&
+                            el.clientHeight <= lines * parseFloat(getComputedStyle(el).lineHeight) + 13""", lines), (lang,width,method)
+                        button = pill.get_by_role("button", name="Copy install command for React" if lang=="en" else "نسخ أمر تثبيت Markflow لمشروع React")
+                        button.press("Enter")
+                        expect(button).to_be_focused()
+                        expect(pill.get_by_role("status")).to_have_text("Copied" if lang=="en" else "تم النسخ")
+                        assert page.evaluate("navigator.clipboard.readText()") == command
+                    methods.get_by_role("button", name="npm").click()
                 for href in page.locator("a").evaluate_all("els=>els.map(a=>a.href)"):
                     assert href.startswith(base+"#") or href == "https://github.com/hbx12/Markflow", href
     link("Home")

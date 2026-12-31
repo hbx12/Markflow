@@ -37,9 +37,9 @@ def check_page(root, browser, mode, sample):
         page = browser.new_page(permissions=["clipboard-read", "clipboard-write"])
         page.goto(base + "#docs/start")
         expect(page.locator(".live-doc strong")).to_have_text("بالعالم", timeout=12000)
-        expect(page.locator(".outline a")).to_have_count(3)
-        page.locator(".snippet button").first.click()
-        expect(page.locator(".snippet [role=status]").first).to_have_text("Copied")
+        expect(page.locator(".outline a")).to_have_count(5)
+        page.locator(".snippet button").last.click()
+        expect(page.locator(".snippet [role=status]").last).to_have_text("Copied")
         assert page.evaluate("navigator.clipboard.readText()").replace("\r\n","\n") == sample
         page.locator(".copy-page").click()
         expect(page.locator(".copy-page")).to_have_text("Copied")

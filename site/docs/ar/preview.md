@@ -4,13 +4,13 @@
 
 ## التثبيت من npm {#registry}
 
-في تطبيق React موجود، ثبّت الحزم معًا وتحقق من وجود نسخة مشتركة واحدة من Core عبر npm ls @markflowjs/core.
+في تطبيق React موجود، ثبّت النواة والعارض معًا. لأمثلة التقارير أضف `npm install @markflowjs/data`.
 
-{{run:npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/data@0.2.0 @markflowjs/react@0.2.0}}
+{{run:npm install @markflowjs/core @markflowjs/react}}
 
 [عرض DOM منسق وعناصر الويب](#docs/dom) · [محوّلات العرض والاستعادة](#docs/readers) · [إضافة محلية](#docs/extensions/addon)
 
-## تطبيق مستقل للأمثلة {#pack}
+## مثال مستقل بإصدارات محددة {#pack}
 
 مع Node 24 وnpm 11 احفظ **preview.sh** وشغّل `sh preview.sh` من أي مجلد. انتقل للمجلد المؤقت المطبوع. يثبّت السكربت الحزم الثلاث من npm مع React وReact DOM بإصدار 19.3.1. توقّع نسخة Core مشتركة واحدة بإصدار 0.2.0.
 

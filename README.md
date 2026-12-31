@@ -19,15 +19,24 @@ Markflow is a streaming Markdown engine for JavaScript and TypeScript. It keeps 
 
 **0.2.0 on npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react) · [Try Core](#stream-your-first-reply)
 
-[![Weekly npm downloads for @markflowjs/core](https://img.shields.io/npm/dw/%40markflowjs%2Fcore?label=core%20downloads)](https://www.npmjs.com/package/@markflowjs/core)
+[![Monthly npm downloads for @markflowjs/core](https://img.shields.io/npm/dm/%40markflowjs%2Fcore?label=%40markflowjs%2Fcore%20downloads)](https://www.npmjs.com/package/@markflowjs/core)
 
 **Quick install for React 18.3.1 or 19**
 
 ```sh
-npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/react@0.2.0
+npm install @markflowjs/core @markflowjs/react
 ```
 
-Core only: `npm install --save-exact @markflowjs/core@0.2.0`. [Data](reference/data.md) is optional.
+<details>
+<summary>Via npx using the latest npm CLI</summary>
+
+```sh
+npx npm@latest install @markflowjs/core @markflowjs/react
+```
+
+</details>
+
+Core only: `npm install @markflowjs/core`. [Data](reference/data.md) is optional.
 
 [Build a standalone app with npm](reference/preview.md) to try [formatted Markdown without React](reference/dom.md), [reader integrations and replay](reference/readers.md), [reading after cancel](reference/stream.md#keep-reading-after-cancel), [technical Markdown](reference/formats.md), [host extensions](reference/extensions.md), [math and Mermaid](reference/preview.md#math-on-demand) and [tables and plots](reference/preview.md#tables-and-plots).
 
@@ -80,7 +89,7 @@ Use **Node.js 24 and npm 11** in Bash or PowerShell. Start with Core alone in a 
 mkdir reply-demo
 cd reply-demo
 npm init -y
-npm install --save-exact @markflowjs/core@0.2.0
+npm install @markflowjs/core
 ```
 
 Save this as `reply.mjs` in that folder and run `node reply.mjs`.
@@ -118,7 +127,7 @@ If you implement the TypeScript `Extensions` interface, add `scope` and `capabil
 This example uses React 19 with matching Core and React renderer versions. Data is optional.
 
 ```sh
-npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/data@0.2.0 @markflowjs/react@0.2.0 react@19 react-dom@19
+npm install @markflowjs/core @markflowjs/react react react-dom
 ```
 
 In the [React starter](reference/start.md), save this as `Reply.jsx` and render `<Reply />` from `main.jsx`. The host sets the reading direction and language. Paragraphs detect their own direction and code stays LTR.
