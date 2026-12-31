@@ -6,7 +6,7 @@
   <a href="README.ar.md" lang="ar" dir="rtl">العربية</a> ·
   <a href="https://hbx12.github.io/Markflow/">Website</a> ·
   <a href="https://hbx12.github.io/Markflow/#docs/start">Docs</a> ·
-  <a href="reference/index.md">API reference</a> ·
+  <a href="reference/index.md">Branch API reference</a> ·
   <a href="https://hbx12.github.io/Markflow/#play">Playground</a> ·
   <a href="#stream-your-first-reply">Quickstart</a> ·
   <a href="reference/chat.md">Build a chat</a> ·
@@ -17,7 +17,7 @@
 
 Markflow is a streaming Markdown engine for JavaScript and TypeScript. It keeps the source and the parsed document together as an AI chat reply arrives, even when a chunk ends halfway through a link or code fence.
 
-**0.1.0 on npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react) · [Try Core](#stream-your-first-reply)
+**0.1.1 on npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react) · [Try Core](#stream-your-first-reply)
 
 [![Weekly npm downloads for @markflowjs/core](https://img.shields.io/npm/dw/%40markflowjs%2Fcore?label=core%20downloads)](https://www.npmjs.com/package/@markflowjs/core)
 
@@ -28,6 +28,14 @@ npm install @markflowjs/core @markflowjs/react
 ```
 
 Core only: `npm install @markflowjs/core`. [Data](reference/data.md) is optional.
+
+**0.2.0 source** · Until all three 0.2.0 packages are available on npm, use 0.1.1 or try the archives in a separate app. Once available, install this version in a React app with the following command.
+
+```sh
+npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/data@0.2.0 @markflowjs/react@0.2.0
+```
+
+[Build a standalone app from the package archives](reference/preview.md) to try [formatted Markdown without React](reference/dom.md), [reader integrations and replay](reference/readers.md), [reading after cancel](reference/stream.md#keep-reading-after-cancel), [technical Markdown](reference/formats.md), [host extensions](reference/extensions.md), [math and Mermaid](reference/preview.md#math-on-demand) and [tables and plots](reference/preview.md#tables-and-plots).
 
 The examples use synthetic replies and need no model account.
 
@@ -78,7 +86,7 @@ Use **Node.js 24 and npm 11** in Bash or PowerShell. Start with Core alone in a 
 mkdir reply-demo
 cd reply-demo
 npm init -y
-npm install --save-exact @markflowjs/core@0.1.0
+npm install --save-exact @markflowjs/core@0.1.1
 ```
 
 Save this as `reply.mjs` in that folder and run `node reply.mjs`.
@@ -99,10 +107,10 @@ Expect `finished البوابة **B4**`. The stars stay in the source. A Markdow
 
 ## Arabic, RTL and custom rendering
 
-For the full example set in a browser project, install all three packages. Data is optional. React requires Core 0.1.0 and React 19.
+The 0.1.1 compatibility examples use all three packages in a browser project. Data is optional. The 0.1.1 renderer requires Core 0.1.1 and React 19.
 
 ```sh
-npm install --save-exact @markflowjs/core@0.1.0 @markflowjs/data@0.1.0 @markflowjs/react@0.1.0 react@19 react-dom@19
+npm install --save-exact @markflowjs/core@0.1.1 @markflowjs/data@0.1.1 @markflowjs/react@0.1.1 react@19 react-dom@19
 ```
 
 In the [React starter](reference/start.md), save this as `Reply.jsx` and render `<Reply />` from `main.jsx`. The host sets the reading direction and language. Paragraphs detect their own direction and code stays LTR.
@@ -140,13 +148,13 @@ Set panel, border, text, code and focus colors on the same parent. Omit `copy` o
 
 In the [React starter](reference/start.md), render each updated document with `<Markflow document={doc} />`. For a custom DOM view, begin with `element.textContent = doc.source` and map supported blocks explicitly. Never grant action permissions from Markdown.
 
-Follow the [Vanilla JavaScript and TypeScript guide](reference/vanilla.md) to leave React out entirely. The [Vue and Svelte examples](reference/hosts.md) use host-owned text views. Math and Mermaid use optional site adapters. Check [compatibility](reference/compatibility.md) before choosing an integration.
+Follow the [Vanilla JavaScript and TypeScript guide](reference/vanilla.md) to leave React out entirely. The npm [Vue and Svelte examples](reference/hosts.md) use host text views. With npm 0.1.1 the site owns the math and Mermaid adapters. Version 0.2.0 adds optional React entries for host-supplied engines. Check [compatibility](reference/compatibility.md) before choosing an integration.
 
 ## Verify the archives and tutorial
 
 Follow the [test setup](CONTRIBUTING.md#test-your-change) in a trusted checkout. Run `python3 scripts/check.py --packages` for unit and archive checks or `python3 scripts/check.py` for the full browser and consumer journey. The full run replaces the browser clipboard.
 
-The [reference index](reference/index.md) includes expanded samples and declarations for developers and agents. Use [Context7](https://context7.com/hbx12/markflow) with library ID `/hbx12/markflow`. Check generated advice against the 0.1.0 reference.
+The [reference index](reference/index.md) includes expanded samples and declarations for developers and agents. Use [Context7](https://context7.com/hbx12/markflow) with library ID `/hbx12/markflow`. Check generated advice against the declarations for your installed version. The source reference covers 0.2.0. The remote index may lag.
 
 [Contributor checks](.github/workflows/checks.yml) skip private repositories. The workflow checks pull requests, pushes to main and manual runs. The [maintainer checklist](docs/maintainers.md) covers separate release decisions.
 

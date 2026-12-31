@@ -1,12 +1,12 @@
 # Markflow developer reference
 
-Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1
 
-Generated from the bilingual site catalog. Use Context7 library ID /hbx12/markflow or visit https://hbx12.github.io/Markflow/#docs/start.
+Generated from the bilingual site catalog. The live site and Context7 library /hbx12/markflow can differ from this branch. For the published starter visit https://hbx12.github.io/Markflow/#docs/start.
 
 ## Questions to check before writing code
 
-- Which install path applies? [React](start.md) needs matching Core. [Vanilla](vanilla.md) uses Core and Data. [Vue and Svelte](hosts.md) supply their own text bindings.
+- Which install path applies? [React](start.md) needs matching Core. [Vanilla](vanilla.md) uses Core and Data. [Vue and Svelte](hosts.md) use host text bindings on npm 0.1.1. For 0.2.0 see [formatted DOM](dom.md) and [reader fixtures](readers.md).
 
 - Does the transport send cumulative text? Use a snapshot. Append deltas only. Verify `gap 1` then `finished Gate B4` in [Streaming](stream.md).
 
@@ -16,18 +16,31 @@ Generated from the bilingual site catalog. Use Context7 library ID /hbx12/markfl
 
 - Is the denominator zero? Check [Data](data.md) status before reading a decimal. Expect 75.00 for 300 divided by 4.
 
-## Public imports
+## 0.2.0 imports
 
-- `@markflowjs/core` · [Core API](core.md) · `applyInput`, `createDocument`, `parseDocument` · Types `Block`, `Dialect`, `Document`, `Input`, `Revision`, `Span`
+[0.2.0 setup and feature map](preview.md). This inventory follows the checkout. Do not assume every path or prop exists in npm 0.1.1.
+
+- `@markflowjs/core` · [Core API](core.md) · `applyInput`, `assistantSnapshot`, `createDocument`, `parseDocument` · Types `Block`, `Dialect`, `Document`, `Input`, `Revision`, `Span`
+- `@markflowjs/core/adapters` · [Display adapters and replay](readers.md) · `assistantParts`, `openText`, `runView`, `textCard`, `textSurface` · Types `DisplayMessage`, `DisplayPart`, `RunView`
 - `@markflowjs/core/commonmark` · [Core API](core.md) · `applyInput`, `createDocument`, `parseDocument`
+- `@markflowjs/core/dom` · [Formatted DOM without React](dom.md) · `mountMarkdown`
 - `@markflowjs/core/inspector` · [Inspector](inspector.md) · `createInspector` · Types `InspectorEvent`
 - `@markflowjs/core/semantic` · [Icons & diagrams](diagram.md) · `iconParts`, `readDiagram` · Types `Diagram`, `DiagramStep`, `SemanticIcon`, `StepDiagram`
 - `@markflowjs/data` · [Data API](data.md) · `createDataset`, `projectRows`, `ratioOfSums`, `sortRows` · Types `Column`, `Dataset`, `Ratio`, `Row`
+- `@markflowjs/data/charts` · [Data API](data.md) · `chartOptions`, `chartRegistry`, `projectChart` · Types `ChartKind`
+- `@markflowjs/data/layouts` · [Data API](data.md) · `layoutMarks`, `layoutRegistry` · Types `Mark`
+- `@markflowjs/data/math` · [Data API](data.md) · `calculate` · Types `Calculation`, `MathEngine`
+- `@markflowjs/data/plots` · [Data API](data.md) · `plotRegistry`, `plotSpec`
+- `@markflowjs/data/polynomial` · [Data API](data.md) · `polynomial`, `sampleReal` · Types `RealModel`
+- `@markflowjs/data/tables` · [Data API](data.md) · `anchoredTop`, `editCell`, `exportCSV`, `filterRows`, `importRows`, `measureRows`, `pageSource`, `pivot`, `rowWindow`, `selectRows`, `tablePage`
 - `@markflowjs/react` · [React API](react.md) · `Markflow` · Types `CopyKind`, `CopyOptions`, `MarkflowProps`, `StepControl`, `StepOptions`
 - `@markflowjs/react/basic` · [React API](react.md) · `Markflow` · Types `BasicProps`
-- `@markflowjs/react/extensions` · [Extension registry](extensions.md) · `createExtensions` · Types `Extensions`
+- `@markflowjs/react/extensions` · [Extension registry](extensions.md) · `createExtensions`, `iconAliases` · Types `ExtensionContext`, `Extensions`
 - `@markflowjs/react/highlight` · [Code colors](highlight.md) · `createHighlight`
+- `@markflowjs/react/math` · [Icons & diagrams](diagram.md) · `FormulaEditor`, `MathView`
+- `@markflowjs/react/mermaid` · [Icons & diagrams](diagram.md) · `MermaidView`
 - `@markflowjs/react/message` · [Sources & history](messages.md) · `ArchivedMessage`, `MessageView`, `snapshotMessage` · Types `Channels`, `Message`, `MessageSnapshot`, `Source`, `ToolResult`
+- `@markflowjs/react/technical` · [Markdown & RTL](formats.md) · `academic`, `bibliography`, `sectionIndex`, `technical`
 - `@markflowjs/react/theme.css` · [Optional stylesheet](styles.md) · `--markflow-accent`, `--markflow-border`, `--markflow-code`, `--markflow-code-panel`, `--markflow-focus`, `--markflow-font`, `--markflow-mono`, `--markflow-panel`, `--markflow-radius`, `--markflow-text`
 
 ## Start here
@@ -37,8 +50,11 @@ Generated from the bilingual site catalog. Use Context7 library ID /hbx12/markfl
 - [Build a mini chat](chat.md)
 - [Vanilla JavaScript & TypeScript](vanilla.md)
 - [Vue and Svelte examples](hosts.md)
+- [Formatted DOM without React](dom.md)
+- [Using Markflow 0.2.0](preview.md)
 - [Streaming](stream.md)
 - [AI SDK](sdk.md)
+- [Display adapters and replay](readers.md)
 
 ## Rendering
 

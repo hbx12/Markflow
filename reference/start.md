@@ -1,12 +1,12 @@
 # Getting started with React
 
-Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
 Render a bilingual message with Node.js 24, npm 11 and a POSIX shell. No checkout required.
 
 ## Install from npm
 
-Use Bash, Git Bash or WSL for these commands. Run the block in the current shell so the directory change persists. If you run it as a script, change into the printed folder afterward. The React package requires the exact Core peer `0.1.0` and React 19. The starter uses React DOM for the browser.
+Use Bash, Git Bash or WSL for these commands. Run the block in the current shell so the directory change persists. If you run it as a script, change into the printed folder afterward. The React package requires the exact Core peer `0.1.1` and React 19. The starter uses React DOM for the browser.
 
 Stay in the printed temporary directory. Data is optional and included for later tutorials.
 
@@ -17,12 +17,12 @@ app=$(mktemp -d)
 cd "$app"
 pwd
 npm init -y
-npm install --save-exact @markflowjs/core@0.1.0 @markflowjs/data@0.1.0 @markflowjs/react@0.1.0 react@19.3.1 react-dom@19.3.1
+npm install --save-exact @markflowjs/core@0.1.1 @markflowjs/data@0.1.1 @markflowjs/react@0.1.1 react@19.3.1 react-dom@19.3.1
 npm install -D vite@8.4.6
 echo '<meta charset="UTF-8"><meta name="viewport" content="width=device-width"><div id="root"></div><script type="module" src="./main.jsx"></script>' > index.html
 ~~~~
 
-Expect index.html and node_modules. Run `npm ls @markflowjs/core` to verify the renderer shares Core 0.1.0.
+Expect index.html and node_modules. Run `npm ls @markflowjs/core` to verify the renderer shares Core 0.1.1.
 
 ## First render
 

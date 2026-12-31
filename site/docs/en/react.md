@@ -4,7 +4,7 @@ Import `Markflow` from `@markflowjs/react`. It takes a required Document and ret
 
 ## Props and defaults {#props}
 
-Headless keeps React, semantic rendering and selection handling. It also omits the code header. Set `steps={false}` for static D2 instructions. [Choose labels and icons](#docs/diagram/steps) independently of copy labels. Basic only exposes document, headless, renderBlock and renderText.
+Headless keeps React, semantic rendering and selection handling. It also omits the code header. Set `steps={false}` for static D2 instructions. [Choose labels and icons](#docs/diagram/steps) independently of copy labels. Basic only exposes document, headless, renderBlock and renderText in 0.1.1. Version 0.2.0 also accepts [cancelView](#docs/stream/reading).
 
 - **headless** defaults to false. Set it to true to remove the wrapper and built-in copy controls. **copy** defaults to off. See [copy options](#docs/copy).
 

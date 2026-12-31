@@ -36,9 +36,9 @@ def install(tmp, script):
         # Release checks must exercise the tested tarballs, even before a version exists on npm.
         text = source.read_text()
         for name in ("core", "data", "react"):
-            spec = f"@markflowjs/{name}@0.1.0"
+            spec = f"@markflowjs/{name}@0.1.1"
             if spec in text:
-                archive = f"markflowjs-{name}-0.1.1.tgz"
+                archive = f"markflowjs-{name}-0.2.0.tgz"
                 shutil.copyfile(Path(sys.argv[2]) / archive, tmp / archive)
                 text = text.replace(spec, f'"$TMPDIR/{archive}"')
         source = tmp / script
@@ -62,7 +62,7 @@ def setup(tmp):
         path = app / "node_modules/@markflowjs" / package
         assert path.is_dir() and path.resolve() == path
         if len(sys.argv) > 2:
-            archive = Path(sys.argv[2]) / f"markflowjs-{package}-0.1.1.tgz"
+            archive = Path(sys.argv[2]) / f"markflowjs-{package}-0.2.0.tgz"
             assert integrity(app, package) == "sha512-" + base64.b64encode(
                 hashlib.sha512(archive.read_bytes()).digest()).decode()
     subprocess.run(["npm", "ls", "@markflowjs/core", "--all"], cwd=app, check=True)
@@ -79,6 +79,11 @@ def setup(tmp):
     shutil.copyfile(site / "consumer.mts", app / "consumer.mts")
     subprocess.run(["node", "node_modules/typescript/bin/tsc", "--noEmit", "--strict",
                     "--module", "nodenext", "--target", "es2022", "consumer.mts"], cwd=app, check=True)
+    if len(sys.argv) > 2:
+        shutil.copyfile(site / "candidate.mts", app / "candidate.mts")
+        subprocess.run(["node", "node_modules/typescript/bin/tsc", "--noEmit", "--strict",
+                        "--module", "nodenext", "--target", "es2022", "candidate.mts"], cwd=app, check=True)
+        subprocess.run(["node", "candidate.mts"], cwd=app, check=True)
     for key, expected in outputs.items():
         result = subprocess.check_output(["node", key + ".mjs"], cwd=app, text=True).strip()
         assert result == expected, (key, result)
@@ -132,11 +137,8 @@ def journey(page, base):
             assert page.evaluate("getSelection().toString().trim()") == "رسالة Hello"
         expect(code).to_have_css("direction", "ltr")
         assert code.text_content() == expected
-        # The registry starter uses 0.1.0, which falls back to plain text on CRLF.
-        # CI always exercises the candidate tarballs and requires real token colors.
-        if len(sys.argv) > 2:
-            expect(code.locator("span").first).to_be_visible()
-            assert code.evaluate("e=>new Set([...e.children].map(t=>getComputedStyle(t).color)).size") > 1
+        expect(code.locator("span").first).to_be_visible()
+        assert code.evaluate("e=>new Set([...e.children].map(t=>getComputedStyle(t).color)).size") > 1
         mixed.get_by_role("button", name=label).click()
         assert page.evaluate("navigator.clipboard.readText()") == expected
     expect(page.locator("strong")).to_have_text(["Before", "After"])
@@ -219,6 +221,104 @@ def test_browser(app, visit):
         server.wait()
 
 
+
+def preview(page, base):
+    scripts = []
+    page.on("request", lambda r: scripts.append(r.url) if r.resource_type=="script" else None)
+    page.goto(base)
+    expect(page.get_by_text("Gate",exact=True)).to_be_visible()
+    def fetched(engine):
+        return any(engine in url for url in scripts)
+    assert not fetched("katex") and not fetched("mermaid"), scripts
+    cold = len(scripts)
+    page.get_by_text("Fraction",exact=True).click()
+    expect(page.locator("mfrac")).to_have_count(1,timeout=15000)
+    assert fetched("katex") and not fetched("mermaid"), scripts
+    math = len(scripts)
+    page.get_by_text("Flow",exact=True).click()
+    page.wait_for_function("document.querySelector('img[data-flowchart]')?.naturalWidth > 0")
+    assert fetched("mermaid"), scripts
+    print("Preview script requests (cold / fraction / flow cumulative)", cold, math, len(scripts))
+    page.route("**/*katex*", lambda route: route.abort())
+    page.reload()
+    page.get_by_text("Fraction",exact=True).click()
+    expect(page.get_by_text("Engine unavailable")).to_be_visible()
+    expect(page.locator("pre").first).to_have_text(r"\frac{1}{2}")
+
+
+def verify_preview(app):
+    assert subprocess.check_output(["node", "scope.mjs"], cwd=app, text=True).strip() == "true true true true"
+    subprocess.run(["sh", "engines.sh"], cwd=app, check=True)
+    report = subprocess.check_output(["node", "report.mjs"], cwd=app, text=True)
+    assert report.splitlines() == ["75.00", '"id","amount"', '"A","100"', '"B","200"',
+                                   "[ 100, 200 ]", "scatter3d", "2"], report
+    test_browser(app, preview)
+    assert subprocess.check_output(["node","cancel.mjs"], cwd=app, text=True).strip() == "cancelled true true"
+    subprocess.run(["sh", "analysis.sh"], cwd=app, check=True)
+    analysis = subprocess.check_output(["node", "analysis.mjs"], cwd=app, text=True)
+    assert analysis.splitlines() == ["[[2],[1]]", "3", "true"], analysis
+    print("Passed preview archives, scoped SSR, cancellation, engine loading, reports and calculations.")
+
+
+def dom_journey(page, base):
+    page.goto(base)
+    root = page.locator("article")
+    status = page.locator("output")
+    expect(root.locator("h2")).to_have_text("Gate B4")
+    page.get_by_text("Replay",exact=True).click()
+    strong = root.locator("strong")
+    expect(strong).to_have_text("مفتوحة")
+    expect(root.locator("p").first).to_have_css("direction","rtl")
+    expect(root.locator("code").first).to_have_css("direction","ltr")
+    strong.evaluate("el=>getSelection().selectAllChildren(el)")
+    expect(root.locator("tbody td").last).to_have_text("3")
+    page.get_by_text("Cancel",exact=True).click()
+    expect(status).to_have_text("cancelled")
+    assert page.evaluate("getSelection().toString()") == "مفتوحة"
+    page.wait_for_timeout(600)
+    expect(status).to_have_text("cancelled")
+    page.get_by_text("Replay",exact=True).click()
+    strong.evaluate("el=>getSelection().selectAllChildren(el)")
+    expect(status).to_have_text("finished",timeout=10000)
+    assert page.evaluate("getSelection().toString()") == "مفتوحة"
+    expect(root.locator("li a")).to_have_attribute("href","https://example.org/")
+    expect(root.locator("blockquote em")).to_have_text("Ready")
+    expect(root.locator("pre code")).to_have_text("const x = 2")
+    expect(root.locator("pre")).to_have_css("direction","ltr")
+    expect(root.locator("img,script,button,iframe")).to_have_count(0)
+    expect(root).to_contain_text('<img src="/blocked">')
+    assert not any("blocked" in r for r in page.evaluate("performance.getEntriesByType('resource').map(e=>e.name)"))
+
+
+def check_dom(app, host):
+    entry = (copies / "reply.mjs").read_text()
+    if host!="dom":
+        module = {"element":"element.mjs","vue":"vue-dom.mjs","svelte":"svelte-dom.mjs"}[host]
+        shutil.copyfile(copies / module, app / module)
+        if host=="svelte":
+            shutil.copyfile(copies / "Dom.svelte",app / "Dom.svelte")
+        entry = entry.replace("mountMarkdown as attach } from '@markflowjs/core/dom'", "attach } from './"+module+"'")
+    (app / "reply.mjs").write_text(entry)
+    (app / "index.html").write_text((app / "index.html").read_text().replace("vanilla.mjs","reply.mjs"))
+    test_browser(app, dom_journey)
+    print("Passed formatted DOM stream:", host)
+
+
+def check_readers(app):
+    subprocess.run(["sh","readers.sh"], cwd=app,check=True)
+    def example(name):
+        shutil.copyfile(copies / name, app / name)
+        return subprocess.check_output(["node",name],cwd=app,text=True).splitlines()
+    parts = json.loads(example("resume.mjs")[0])
+    assert [item["kind"] for item in parts] == ["text","tool","source","text"]
+    assert [p.get("markdown") for p in parts] == ["Gate",None,None,"**B4**"]
+    assert parts[1]["callId"]=="call" and parts[2]["sourceId"]=="schedule"
+    assert example("restore.mjs")[-1] == "true true true true"
+    assert example("surfaces.mjs") == ["B4","Waiting","A1 B4","null","B4","Unsupported"]
+    assert example("run.mjs") == ["Gate lookup finished true"]
+    print("Passed AI SDK resume, SpecStream, A2UI, OpenUI and AG-UI display fixtures.")
+
+
 def check_vanilla(page, base):
     page.goto(base)
     status = page.locator("output")
@@ -250,7 +350,7 @@ def verify_host(app, host):
             yield from installed(child)
     assert not {"react", "react-dom", "@markflowjs/react"}.intersection(installed(tree))
     for package in ("core", "data"):
-        assert tree["dependencies"]["@markflowjs/" + package]["version"] == ("0.1.1" if len(sys.argv) > 2 else "0.1.0")
+        assert tree["dependencies"]["@markflowjs/" + package]["version"] == ("0.2.0" if len(sys.argv) > 2 else "0.1.1")
         assert not (app / "node_modules/@markflowjs" / package).is_symlink()
     def check(page, base):
         check_vanilla(page, base)
@@ -286,6 +386,11 @@ def verify_vanilla(tmp, react):
         entry = variant / "vanilla.mjs"
         entry.write_text(entry.read_text().replace("./view.mjs", "./" + host + "-view.mjs"))
         verify_host(variant, host)
+        if len(sys.argv)>2:
+            check_dom(variant,host)
+    if len(sys.argv)>2:
+        check_dom(app,'dom')
+        check_dom(app,'element')
 
 
 with tempfile.TemporaryDirectory() as folder:
@@ -297,3 +402,21 @@ with tempfile.TemporaryDirectory() as folder:
     test_browser(app, journey)
     print("Passed first render, chat lifecycle, history, recovery and six component examples.")
     verify_vanilla(Path(folder), app)
+
+    if len(sys.argv) > 2:
+        # Use exactly the artifacts checked above. Exercise the documented setup in a separate app.
+        command = (copies / "preview.sh").read_text()
+        pack = next(line for line in command.splitlines() if line.startswith("npm pack "))
+        command = command.replace(pack, 'cp "$TMPDIR"/markflowjs-*.tgz "$app/"')
+        subprocess.run(["sh", "-ec", command + '\nprintf "%s" "$app" > "$TMPDIR/location"'],
+                       cwd=site.parent, check=True)
+        preview_app = Path((Path(folder) / "location").read_text())
+        for file in ("Preview.jsx","report.mjs","engines.sh","scope.mjs","analysis.sh","analysis.mjs","cancel.mjs"):
+            shutil.copyfile(copies / file, preview_app / file)
+        for package in ("core","data","react"):
+            assert integrity(preview_app,package) == integrity(app,package)
+        verify_preview(preview_app)
+        for file in ("readers.sh", "gate-addon.mjs", "addon.mjs"):
+            shutil.copyfile(copies / file, preview_app / file)
+        assert subprocess.check_output(["node","addon.mjs"],cwd=preview_app,text=True).strip()=="true true true"
+        check_readers(preview_app)

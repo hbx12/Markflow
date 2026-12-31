@@ -23,9 +23,15 @@ def package(name, archives):
     folder = ROOT / "packages" / name
     run(folder, "npm", "ci")
     run(folder, "npm", "test")
-    meta = json.loads((folder / "package.json").read_text())
+    def unique_keys(pairs):
+        obj = dict(pairs)
+        assert len(obj) == len(pairs), f"Duplicate key in {name} manifest"
+        return obj
+
+    meta = json.loads((folder / "package.json").read_text(), object_pairs_hook=unique_keys)
+    assert len(set(meta["files"])) == len(meta["files"])
     assert meta["name"] == "@markflowjs/" + name
-    assert "private" not in meta and meta["version"] == "0.1.1"
+    assert "private" not in meta and meta["version"] == "0.2.0"
     assert meta["publishConfig"] == {"access": "public"}
     assert meta["homepage"] == f"https://github.com/hbx12/Markflow/blob/main/reference/{name}.md"
     assert meta["license"] == "Apache-2.0"
@@ -34,8 +40,8 @@ def package(name, archives):
     for field in ("dependencies", "peerDependencies", "optionalDependencies"):
         assert not any(v.startswith(("file:", "link:", "workspace:")) for v in meta.get(field, {}).values())
     if name == "react":
-        assert meta["peerDependencies"]["@markflowjs/core"] == "0.1.1"
-        assert meta["peerDependencies"]["react"] == "^19.0.0"
+        assert meta["peerDependencies"]["@markflowjs/core"] == "0.2.0"
+        assert meta["peerDependencies"]["react"] == "^18.3.1 || ^19.0.0"
         assert meta["peerDependenciesMeta"]["shiki"]["optional"] is True
 
     expected = {"package.json", "README.md", "NOTICE", "LICENSE"}
@@ -54,7 +60,7 @@ def package(name, archives):
                                  str(archives), *option, capture=True))
         paths = {f["path"] for f in result["files"]}
         assert paths == expected, paths ^ expected
-    with tarfile.open(archives / f"markflowjs-{name}-0.1.1.tgz") as tar:
+    with tarfile.open(archives / f"markflowjs-{name}-0.2.0.tgz") as tar:
         assert sorted(tar.getnames()) == sorted("package/" + p for p in expected)
         for member in tar:
             assert member.isfile()
@@ -82,6 +88,10 @@ def main():
             return
         run(SITE, "npm", "ci")
         run(SITE, "node", "docs/reference.mjs", "--check")
+        for option in ([], ["--prior"]):
+            queries = run(ROOT, "node", "scripts/reference-tasks.mjs", *option, capture=True)
+            assert len(queries.splitlines()) == 64
+        run(SITE, "node", "check_charts.mjs")
         config = json.loads((ROOT / "context7.json").read_text())
         assert config["folders"] == ["reference"] and "reference" not in config["excludeFolders"]
         assert config["$schema"] == "https://context7.com/schema/context7.json"

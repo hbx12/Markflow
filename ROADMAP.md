@@ -1,6 +1,6 @@
 # Markflow priorities
 
-These are review priorities, without release dates. See [0.1.0](CHANGELOG.md#010) for features already in the checkout.
+These are review priorities, without release dates. See [0.1.1](CHANGELOG.md#011) for features already in the checkout.
 
 | Priority | Evidence we need |
 | --- | --- |

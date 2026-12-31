@@ -22,8 +22,8 @@ function table(node, renderChildren) {
     h('tbody', null, body.map((item, index) => row(item.children, index, false))))
 }
 
-export function markdown(block, renderText, icons) {
-  if (block.state === 'fallback') return h('pre', { dir: 'auto' }, block.raw)
+export function markdown(block, renderText, icons, note, reading = false) {
+  if (!reading && block.state === 'fallback') return h('pre', { dir: 'auto' }, block.raw)
   let prose = true
   const definitions = new Map(block.dependsOn.map((id, i) => [id, block.targets[i]]))
 
@@ -84,8 +84,8 @@ export function markdown(block, renderText, icons) {
       case 'image':
       case 'imageReference': return node.alt || '[image]'
       case 'table': return table(node, children)
-      case 'footnoteReference': return h('sup', null, node.label ?? node.identifier)
-      case 'footnoteDefinition': return h('aside', null, node.label || node.identifier, ' ', children(node))
+      case 'footnoteReference': return note?.(node) ?? h('sup', null, node.label ?? node.identifier)
+      case 'footnoteDefinition': return note?.(node,()=>children(node)) ?? h('aside', null, node.label || node.identifier, ' ', children(node))
       default: return node.value ?? (node.children ? children(node) : null)
     }
   }

@@ -2,11 +2,11 @@
 
 # <img src="site/mark.svg" width="36" alt=""> مارك فلو · Markflow
 
-[English](README.md) · [الموقع](https://hbx12.github.io/Markflow/) · [الوثائق](https://hbx12.github.io/Markflow/#docs/start) · [مرجع الواجهات](reference/index.md) · [دليل المساهمة](CONTRIBUTING.md) · [التغييرات](CHANGELOG.md)
+[English](README.md) · [الموقع](https://hbx12.github.io/Markflow/) · [الوثائق](https://hbx12.github.io/Markflow/#docs/start) · [مرجع واجهات الفرع](reference/index.md) · [دليل المساهمة](CONTRIBUTING.md) · [التغييرات](CHANGELOG.md)
 
 تخيّل أن أول دفعة من رد المحادثة تنتهي عند `**`، ثم تصل كلمة ورمزا الإغلاق في الدفعة التالية. يحتفظ Markflow بالنص كما وصل، ويحدّث بنية المستند مع كل دفعة مقبولة. تقدر تعرض النتيجة المنسقة للمستخدم وتنسخ النص الأصلي بعلامات التنسيق.
 
-**إصدار 0.1.0 متاح على npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react)
+**إصدار 0.1.1 متاح على npm** · [Core](https://www.npmjs.com/package/@markflowjs/core) · [Data](https://www.npmjs.com/package/@markflowjs/data) · [React](https://www.npmjs.com/package/@markflowjs/react)
 
 [![تنزيلات حزمة النواة الأسبوعية على npm](https://img.shields.io/npm/dw/%40markflowjs%2Fcore?label=core%20downloads)](https://www.npmjs.com/package/@markflowjs/core)
 
@@ -22,7 +22,19 @@ npm install @markflowjs/core @markflowjs/react
 
 للنواة فقط استخدم `npm install @markflowjs/core`. حزمة [البيانات](reference/data.md) اختيارية.
 
-استخدم معرّف المكتبة `/hbx12/markflow` في [Context7](https://context7.com/hbx12/markflow) وراجع الإجابات مع [مرجع الإصدار](reference/index.md).
+**مصدر 0.2.0** · إلى أن تتوفر الحزم الثلاث بإصدار 0.2.0 على npm، استخدم 0.1.1 أو جرّب الأرشيفات في تطبيق منفصل. بعد توفرها، ثبّتها معًا في تطبيق React بهذا الأمر.
+
+<div dir="ltr">
+
+```sh
+npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/data@0.2.0 @markflowjs/react@0.2.0
+```
+
+</div>
+
+[أنشئ تطبيقًا مستقلًا من أرشيفات الحزم](reference/preview.md) وجرّب [عرض ماركداون المنسّق دون React](reference/dom.md) و[تكاملات القراءة وإعادة العرض](reference/readers.md) و[القراءة بعد الإلغاء](reference/stream.md#keep-reading-after-cancel) و[المستندات التقنية](reference/formats.md) و[إضافات المضيف](reference/extensions.md) و[الرياضيات وMermaid](reference/preview.md#math-on-demand) و[الجداول والرسوم](reference/preview.md#tables-and-plots).
+
+استخدم معرّف المكتبة `/hbx12/markflow` في [Context7](https://context7.com/hbx12/markflow) وتحقّق من توافق الإجابات مع الإصدار المثبّت لديك.
 
 الأمثلة تستخدم بيانات تجريبية ولا تحتاج حساب نموذج أو مفتاح API. اختر «العربية» من شريط الموقع لقراءة الأدلة بالعربي. ملفات المرجع داخل المستودع بالإنجليزية.
 
@@ -35,7 +47,7 @@ npm install @markflowjs/core @markflowjs/react
 - **Core** مستقل عن إطار العرض. [دليل البث](reference/stream.md) يشرح الدفعات المتتابعة واستبدال النص كاملًا والإلغاء.
 - **React** عارض اختياري. [ابدأ برسالة واحدة](reference/start.md) ثم أضف [إعادة المحاولة وسجل المحادثة](reference/chat.md). طابق نسخة Core المطلوبة بالضبط.
 - **Data** يعالج الصفوف والفرز والنسب دون React. [مثال التقرير](reference/data.md) يوضح طريقة حساب النسبة من مجموع القيم وكيفية التعامل مع المقام صفر. التطبيق يرسم المخطط البياني.
-- إذا كنت تبني واجهتك بنفسك، جرّب [JavaScript أو TypeScript مع DOM](reference/vanilla.md). أمثلة [Vue وSvelte](reference/hosts.md) تعرض النص بمكونات التطبيق.
+- إذا كنت تبني واجهتك بنفسك، جرّب [JavaScript أو TypeScript مع DOM](reference/vanilla.md). تعرض أمثلة [Vue وSvelte](reference/hosts.md) المنشورة النص بمكونات التطبيق.
 
 ## شغّل أول رسالة
 
@@ -47,7 +59,7 @@ npm install @markflowjs/core @markflowjs/react
 mkdir reply-ar
 cd reply-ar
 npm init -y
-npm install --save-exact @markflowjs/core@0.1.0
+npm install --save-exact @markflowjs/core@0.1.1
 ```
 
 <div dir="rtl">
@@ -75,12 +87,12 @@ console.log(doc.source)
 
 ## العربية واتجاه النص والتخصيص
 
-لتجربة الحزم الثلاث في مشروع متصفح، ثبّتها مع React 19. حزمة البيانات اختيارية، ويتطلب العارض النواة بإصدار 0.1.0 بالضبط.
+لتجربة أمثلة التوافق مع 0.1.1 في مشروع متصفح، ثبّت الحزم الثلاث مع React 19. حزمة البيانات اختيارية، ويتطلب العارض النواة بإصدار 0.1.1 بالضبط.
 
 </div>
 
 ```sh
-npm install --save-exact @markflowjs/core@0.1.0 @markflowjs/data@0.1.0 @markflowjs/react@0.1.0 react@19 react-dom@19
+npm install --save-exact @markflowjs/core@0.1.1 @markflowjs/data@0.1.1 @markflowjs/react@0.1.1 react@19 react-dom@19
 ```
 
 <div dir="rtl">

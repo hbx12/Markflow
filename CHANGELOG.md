@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.1.1 (release candidate)
+## 0.2.0 (prepared for release)
+
+- [Installation and source archives](reference/preview.md). React accepts React 18.3.1 or newer 18.x and React 19 with exactly Core 0.2.0. Reading after cancel is opt-in. Literal fallback remains the default.
+- Optional Core DOM mounts for formatted Markdown and reader projections for five restricted local message paths. Host frameworks and SDKs remain outside Core.
+- Optional technical and academic renderers, scoped capabilities and aliases, host-loaded math and Mermaid views. If you implement the TypeScript `Extensions` interface yourself, add `scope` and `capabilities` or use `createExtensions()`.
+- Data adds table queries, measured rows, projections, chart specifications and bounded calculations. Applications supply drawing engines, access control and persistence. See [verified limits](docs/candidate.md).
+
+## 0.1.1
 
 - Core can reuse stable Markdown prefixes during append. Long paragraphs and reference-dependent documents may still require full parsing.
 - React preserves CRLF and CR separators during highlighting, including open fences and exact code copies.

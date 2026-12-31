@@ -76,7 +76,37 @@ function registry(entries) {
     }
   }
 
+  // A scope is bound to one host session. A captured handler checks revocation too.
+  function scope({allow,locale='en',dir='auto',history=false,aliases={},onAction}={}) {
+    if (!Array.isArray(allow)||!allow.every(id=>entries.has(id)) ||
+        typeof locale!=='string'||!['auto','rtl','ltr'].includes(dir)||typeof history!=='boolean')
+      throw TypeError('Invalid extension scope')
+    let active=true
+    const visible=new Map()
+    for (const id of allow) {
+      const entry=entries.get(id)
+      if (history && entry.kind==='component') continue
+      const context=Object.freeze({locale,dir,history,
+        request:entry.kind==='component' && typeof onAction==='function' ?
+          value=>active ? onAction(id,value) : undefined : undefined})
+      visible.set(id,{...entry,render:data=>entry.render(data,context)})
+    }
+    for (const [name,values] of Object.entries(aliases)) {
+      if (visible.get(name)?.kind!=='icon'||!Array.isArray(values)||values.some(key=>entries.has(key)))
+        throw TypeError('Invalid scoped alias')
+    }
+    const allowed=registry(visible)
+    const render=iconAliases(aliases,allowed.props.renderIcon)
+    const props=Object.freeze({
+      renderIcon:icon=>active?render(icon):null,
+      renderBlock:(block,view)=>active?allowed.props.renderBlock(block,view):view()
+    })
+    return Object.freeze({props,revoke(){active=false}})
+  }
+
   return Object.freeze({
+    scope,
+    capabilities: Object.freeze(Array.from(entries, ([id,{kind,version}])=>Object.freeze({id,kind,version}))),
     add: definition => register(definition, false),
     replace: definition => register(definition, true),
     props: Object.freeze({ renderIcon, renderBlock }),
@@ -85,4 +115,18 @@ function registry(entries) {
 
 export function createExtensions() {
   return registry(new Map())
+}
+
+// Resolve names only inside a host-owned icon renderer. No component lookup.
+export function iconAliases(groups, render = builtin => builtinGraphic(builtin.name)) {
+  const names = new Map()
+  const valid = value => typeof value === 'string' && /^[\p{L}\p{N}_:.-]{1,64}$/u.test(value)
+  for (const [canonical, aliases] of Object.entries(groups)) {
+    if (!Array.isArray(aliases)) throw TypeError('Expected icon aliases')
+    for (const name of [canonical, ...aliases]) {
+      if (!valid(name) || names.has(name)) throw TypeError('Invalid or duplicate icon name')
+      names.set(name, canonical)
+    }
+  }
+  return icon => render({ ...icon, name:names.get(icon.name) ?? icon.name }) ?? null
 }

@@ -38,6 +38,7 @@ export default function Lab({ t, theme, draft, edit, reduced, embedded = false, 
   const [speed, rate] = useState(115)
   const [split, compare] = useState(false)
   const [headless, bare] = useState(false)
+  const [readable, preserve] = useState(true)
   const [color, paint] = useState(true)
   const [copy, tools] = useState(true)
   const [rtl, flip] = useState(t(false,true))
@@ -78,7 +79,7 @@ export default function Lab({ t, theme, draft, edit, reduced, embedded = false, 
     : cancelled ? t('Cancelled','ملغى') : active ? t('Paused','متوقف') : run ? t('Complete','اكتمل') : t('Preview','معاينة')
   const errorLabel = t('Cannot render this input. Edit the source to retry.','تعذّر العرض. عدّل النص للمحاولة مجددًا.')
   const hint = !text ? t('Type or paste Markdown to begin.','اكتب نصًا أو الصقه للبدء.') : text.length > limit ? t('Shorten the input to 4,096 UTF-16 units. Your draft is intact.','اختصر النص إلى ٤٠٩٦ وحدة UTF-16. المسودة محفوظة في المحرر.')
-    : invalid ? errorLabel : cancelled ? t('Showing the received source. Replay starts a new generation.','يظهر النص المستلم. تبدأ الإعادة جيلًا جديدًا.')
+    : invalid ? errorLabel : cancelled && readable ? t('Reading the received Markdown without extensions. Replay starts a new generation.','تقرأ الجزء المستلم دون إضافات. تبدأ الإعادة جيلًا جديدًا.') : cancelled ? t('Showing the received source. Replay starts a new generation.','يظهر النص المستلم. تبدأ الإعادة جيلًا جديدًا.')
     : doc.blocks.some(b=>b.state==='fallback') ? t('Incomplete block kept as text. Check the closing fence.','كتلة غير مكتملة معروضة كنص. تحقّق من علامة الإغلاق.')
     : doc.blocks.some(b=>b.state==='open') ? t('Open block · more text may change this view.','كتلة مفتوحة · قد يتغير العرض مع وصول المزيد.')
     : t('Edit to preview the full text. Play sends up to 9 code points per tick.','عدّل لمعاينة النص كاملًا. يرسل التشغيل حتى ٩ نقاط ترميز لكل دفعة.')
@@ -90,7 +91,7 @@ export default function Lab({ t, theme, draft, edit, reduced, embedded = false, 
       <p>{t('Paste Markdown, then stream it one chunk at a time. Your draft stays in this tab until reload.','الصق النص وجرّب بثّه دفعة بدفعة. تبقى المسودة في التبويب حتى إعادة التحميل.')}</p>
     </div>}
     <div className="switches">
-      {[[rtl,flip,'RTL'],[headless,bare,'Headless'],[copy,tools,t('Copy controls','أدوات النسخ')],[color,paint,t('Highlight','التلوين')]].map(([on,toggle,label])=>
+      {[[rtl,flip,'RTL'],[headless,bare,'Headless'],[copy,tools,t('Copy controls','أدوات النسخ')],[color,paint,t('Highlight','التلوين')],[readable,preserve,t('Keep formatting on cancel','احتفظ بالتنسيق عند الإلغاء')]].map(([on,toggle,label])=>
         <label key={label}><input type="checkbox" checked={on} disabled={toggle===tools && headless} onChange={()=>toggle(!on)}/>{label}</label>)}
       {!embedded && <button aria-pressed={split} onClick={()=>compare(!split)}><Icon name="compare"/>{t('Compare with Streamdown','قارن مع Streamdown')}</button>}
     </div>
@@ -118,10 +119,10 @@ export default function Lab({ t, theme, draft, edit, reduced, embedded = false, 
           <textarea aria-label="Markdown" aria-describedby="input-note" aria-invalid={invalid} dir={rtl && !codeInput?'rtl':'ltr'} value={text} spellCheck={false} onChange={e=>change(e.target.value)}/>
         </section>
         {['Markflow',...(split?['Streamdown']:[])].map(name=><section key={name}>
-          <div className="cap"><Icon name="eye"/>{name}</div>
+          <div className="cap"><Icon name="eye"/>{name}{cancelled && name==='Markflow' && <Copy value={doc.source} t={t}/>}</div>
           <div className={'pane output'+(name==='Streamdown'?' other':'')} tabIndex={0} dir={rtl?'rtl':'ltr'}>
             {!invalid && <Guard revision={revision.current} label={errorLabel}>
-              {name==='Markflow'?<Markflow steps={{locale:t('en','ar')}} codeHeader document={doc} headless={headless} copy={copy && {locale:t('en','ar')}} renderBlock={color?highlights[theme]:undefined}/>:
+              {name==='Markflow'?<Markflow cancelView={readable?'markdown':'source'} steps={{locale:t('en','ar')}} codeHeader document={doc} headless={headless} copy={copy && {locale:t('en','ar')}} renderBlock={color?highlights[theme]:undefined}/>:
                 <Suspense fallback={t('Loading…','تحميل…')}><Compare custom text={doc.source} playing={playing} color={color}/></Suspense>}
             </Guard>}
           </div>
@@ -129,8 +130,9 @@ export default function Lab({ t, theme, draft, edit, reduced, embedded = false, 
       </div>
     </div>
     {headless && <p className="note">{t('Headless removes the Markflow wrapper and copy controls. Site styles still apply.','يزيل Headless حاوية Markflow وأزرار نسخها. تبقى أنماط الموقع.')}</p>}
-    {split && <p className="note">{t('Both receive the current prefix. Markflow 0.1.1 uses document events. Streamdown 2.8.4 receives text in streaming mode and may repair unfinished syntax. Its custom view skips HTML and disables images and links. Headless and copy settings affect Markflow only.','يصل النص نفسه إلى الطرفين. يتلقى Markflow 0.1.1 أحداث المستند وStreamdown 2.8.4 النص بوضع البث وقد يكمل الصيغ الناقصة. عطّلنا HTML والصور والروابط في عرضه المخصص. إعدادا Headless والنسخ خاصان بـ Markflow.')} {color?'Shiki 4.8.2 · @streamdown/code 2.0.2. ':''}<a href="#compare">{t('Compare standard samples','قارن العينات القياسية')} ↗</a></p>}
+    {split && <p className="note">{t('Both receive the current prefix. Markflow 0.2.0 uses document events. Streamdown 2.8.4 receives text in streaming mode and may repair unfinished syntax. Its custom view skips HTML and disables images and links. Headless and copy settings affect Markflow only.','يصل النص نفسه إلى الطرفين. يتلقى Markflow 0.2.0 أحداث المستند وStreamdown 2.8.4 النص بوضع البث وقد يكمل الصيغ الناقصة. عطّلنا HTML والصور والروابط في عرضه المخصص. إعدادا Headless والنسخ خاصان بـ Markflow.')} {color?'Shiki 4.8.2 · @streamdown/code 2.0.2. ':''}<a href="#compare">{t('Compare standard samples','قارن العينات القياسية')} ↗</a></p>}
     {!embedded && <a className="edit-link" href="#experiments/code"><Icon name="pulse"/>{t('Try guided experiments','استكشف التجارب الموجّهة')} ↗</a>}
+    {!embedded && <a className="edit-link" href="#docs/preview">{t('Explore the 0.2.0 APIs','استكشف واجهات 0.2.0')} ↗</a>}
     <a className="edit-link" href="#docs/stream">{t('How streaming works','كيف يعمل البث')} <Icon name="arrow"/></a>
   </div>
 }

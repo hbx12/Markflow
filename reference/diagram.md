@@ -1,6 +1,6 @@
 # Icons & diagrams
 
-Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
 The full renderer recognizes icons in prose and validated diagram fences. Use `@markflowjs/core/semantic` to inspect the same data outside React.
 
@@ -96,9 +96,9 @@ console.log(iconParts(text, text).find(part => typeof part !== 'string').label)
 
 ## Limits
 
-Mermaid is a site adapter. In **site/Experiments.jsx**, pass a trusted palette to Flow, for example `palette={ { ...palette, stroke: '#126659', arrow: '#126659' } }`. The adapter accepts six-digit hex colors for surface, node, stroke, text, edge and arrow. Keep colors outside Markdown. The experiment lets you try your own accent and corners.
+Use [Preview.jsx](preview.md#math-on-demand) from the local archives. Pass a host-owned palette to MermaidView from `@markflowjs/react/mermaid`. Set stroke and arrow to #126659, for example. Each surface, node, stroke, text, edge and arrow color requires a hash and six hex digits. Never take colors from Markdown.
 
-[Try the optional Mermaid adapter](https://hbx12.github.io/Markflow/#experiments/mermaid). It accepts one closed mermaid fence of up to 2,048 UTF-16 units with up to 24 simple flowchart edges. Disable the site adapter to inspect the source. Directives, URLs and arbitrary styles stay unsupported. The host redraws the sanitized image on color changes.
+[Try the optional Mermaid adapter](https://hbx12.github.io/Markflow/#experiments/mermaid). It accepts one closed mermaid fence of up to 2,048 UTF-16 units with up to 24 simple flowchart edges. Disable the host adapter to inspect the source. Directives, URLs and arbitrary styles stay unsupported. The host redraws the sanitized image on color changes.
 
 The JSON body is limited to 32 KiB and eight nesting levels. Use 1–24 unique nodes, up to 48 edges with known endpoints and no groups beyond an empty list. IDs allow 1–64 Unicode letters or numbers and underscore, colon, dot or hyphen. Labels are nonblank, up to 256 UTF-16 units, without control or bidi override characters. D2 needs 1–48 unique steps with text and distinct existing node IDs in each nonempty focus list.
 
@@ -120,4 +120,40 @@ export function readDiagram(block: Block): Diagram | undefined
 export type StepDiagram = Diagram & { version: 'D2'; steps: DiagramStep[] }
 export function readDiagram(block: Block, options: { steps: boolean }): Diagram | StepDiagram | undefined
 export function iconParts(value: string, raw: string): (string | SemanticIcon)[]
+~~~~
+
+## Optional engines
+
+Requires 0.2.0. Lazy-load the host wrapper as in [math](https://hbx12.github.io/Markflow/#experiments/math) and [flowcharts](https://hbx12.github.io/Markflow/#experiments/mermaid). Pass the KaTeX module to MathView from `@markflowjs/react/math` as engine. Up to 512 TeX characters become filtered MathML in the browser. Pass an async function returning SVG from a trusted, strict Mermaid instance to MermaidView from `@markflowjs/react/mermaid`. Use six-digit hex colors. Supply the original fence as children for fallback. Neither module installs an engine.
+
+**@markflowjs/react/math · TypeScript**
+
+~~~~ts
+import type { ReactNode } from 'react'
+export function MathView(props: {
+  engine: { renderToString(source: string, options: object): string }
+  source: string
+  display?: boolean
+  children?: ReactNode
+}): ReactNode
+export function FormulaEditor(props:{
+  engine:Parameters<typeof MathView>[0]['engine'];source:string;onChange:(source:string)=>void
+  label:string;invalidLabel:string
+}):import('react').ReactElement
+~~~~
+
+**@markflowjs/react/mermaid · TypeScript**
+
+~~~~ts
+import type { ReactNode } from 'react'
+export function MermaidView(props: {
+  render: (source: string) => Promise<string>
+  source: string
+  palette: Record<'surface'|'text'|'node'|'stroke'|'edge'|'arrow', string>
+  zoomLabel: string
+  className?: string
+  radius?: number
+  children?: ReactNode
+  waiting?: ReactNode
+}): ReactNode
 ~~~~

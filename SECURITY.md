@@ -2,7 +2,7 @@
 
 ## Scope
 
-Markflow 0.1.0 is published on npm. There is no separate maintenance branch. Include the exact package version or commit you tested. Reports about the current packages, examples, documentation tooling and site are welcome.
+Markflow 0.1.1 is published on npm. There is no separate maintenance branch. Include the exact package version or commit you tested. Reports about the current packages, examples, documentation tooling and site are welcome.
 
 ## Report privately
 

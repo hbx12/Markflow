@@ -4,7 +4,7 @@
 
 ## Manifest review
 
-Each library manifest has version `0.1.0`, omits `private` and sets `"publishConfig": { "access": "public" }`. Verify ESM, Apache-2.0, the public declarations, file lists and repository directory under `git+https://github.com/hbx12/Markflow.git`.
+At bootstrap each library manifest had version `0.1.0`, omitted `private` and set `"publishConfig": { "access": "public" }`. Verify ESM, Apache-2.0, the public declarations, file lists and repository directory under `git+https://github.com/hbx12/Markflow.git`.
 
 | Manifest | Published archive | Runtime contract |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ The [release workflow](../.github/workflows/publish.yml) excludes bootstrap `v0.
 ### One-time setup after bootstrap
 
 1. Create the [GitHub environment](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) `npm-release` first. Restrict deployments to tags matching `v*` only, require reviewer `hbx12` and disallow bypass. Allow self-review for the sole owner to approve their own release. Protect release tags and review changes to workflows and scripts before tagging. Keep automation disabled if protection is unavailable.
-2. In npm package settings, add a [Trusted Publisher](https://docs.npmjs.com/trusted-publishers/) for **each** of `@markflowjs/core`, `@markflowjs/data` and `@markflowjs/react`. Select GitHub Actions, owner **hbx12**, repository **Markflow**, workflow filename **publish.yml** (filename only), environment **npm-release**, publish and stage publish permissions without dist-tag management. Verify each saved binding. Validation is pending until a successful OIDC publish. Do not store an npm token.
+2. In npm package settings, add a [Trusted Publisher](https://docs.npmjs.com/trusted-publishers/) for **each** of `@markflowjs/core`, `@markflowjs/data` and `@markflowjs/react`. Select GitHub Actions, owner **hbx12**, repository **Markflow**, workflow filename **publish.yml** (filename only), environment **npm-release**, publish and stage publish permissions without dist-tag management. Verify each saved binding. Verify validation after the first successful OIDC publish. Do not store an npm token.
 3. Only after review, set the GitHub **environment variable** `NPM_RELEASE_ENABLED` to `true` exclusively in that protected environment. Remove it to stop future runs. An unconfigured environment alone cannot enable publication. Use GitHub-hosted runners with Node 24.22.3 and npm 11.19.1 (OIDC minimum Node 22.14.0 and npm 11.5.1).
 
 ### Rehearse and approve
@@ -58,14 +58,14 @@ Update all three versions, exact React Core peer, locks, archive filenames, vers
 ```sh
 python scripts/test_release.py
 python scripts/check.py --artifacts ../verified-archives
-python scripts/release.py v0.1.1 ../verified-archives
+python scripts/release.py v0.2.0 ../verified-archives
 ```
 
 For a later stable version, only the owner publishes a full [GitHub release](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#release) with tag `vX.Y.Z` and exact title `Markflow vX.Y.Z` on the reviewed main tip. Hold main there until verification completes. The build job tests all three archives without OIDC. Review the SHA-512 values in the summary against the rehearsal before approving. The environment job alone receives OIDC and downloads that run's artifact by ID. It checks the combined digest and live release, then publishes those same files in Core → Data → React order with provenance and lifecycle scripts disabled.
 
 ### Interrupted release
 
-Stop on any error. Check all three version histories, latest tags, SHA-512 integrity and provenance on npm against the approved run. Allow for registry processing. Never retry an uncertain write or move the tag. The workflow polls reads for up to a minute when a newly published version is absent. Missing package metadata, conflicting bytes, missing provenance, non-prefix releases or newer stable versions block continuation.
+Stop on any error. Check all three version histories, latest tags, SHA-512 integrity and provenance on npm against the approved run. Allow for registry processing. Never retry an uncertain write or move the tag. The workflow checks at most 16 times per package, ten seconds apart with a 160-second read budget per package, when a newly published version is absent. Missing package metadata, conflicting bytes, missing provenance, non-prefix releases or newer stable versions block continuation.
 
 After manual verification, only the owner should **re-run failed jobs** on the same release within the five-day artifact window and approve again. An exact matching prefix can be skipped only on a rerun. All three matching means no writes. If the artifact expired or refs changed, stop for a separate recovery review. For a conflicting immutable version, prepare a new coordinated version instead of overwriting it. Verify provenance, integrity and a fresh install after completion.
 

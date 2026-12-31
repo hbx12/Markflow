@@ -1,5 +1,15 @@
 # @markflowjs/data
 
+Install in your application:
+
+```sh
+npm install --save-exact @markflowjs/data@0.2.0
+```
+
+If your registry does not yet list 0.2.0, [pack the matching source](https://github.com/hbx12/Markflow/blob/main/reference/preview.md) or stay on 0.1.1 with its bundled declarations. Keep all installed Markflow packages at the same version.
+
+Try report.mjs with the tables, charts, plots and polynomial entries. Rendering engines remain optional host dependencies.
+
 A dependency-free ESM library for sharing immutable rows between tables, charts and calculations. Run `npm ci` and `npm test` in the source checkout under `packages/data`.
 
 ```js

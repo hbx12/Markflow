@@ -1,12 +1,12 @@
 # React API
 
-Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
 Import `Markflow` from `@markflowjs/react`. It takes a required Document and returns a React element. Use React 19 with the matching Core peer. A raw Markdown string must go through [parseDocument](core.md#parsedocument) first.
 
 ## Props and defaults
 
-Headless keeps React, semantic rendering and selection handling. It also omits the code header. Set `steps={false}` for static D2 instructions. [Choose labels and icons](diagram.md#step-diagrams) independently of copy labels. Basic only exposes document, headless, renderBlock and renderText.
+Headless keeps React, semantic rendering and selection handling. It also omits the code header. Set `steps={false}` for static D2 instructions. [Choose labels and icons](diagram.md#step-diagrams) independently of copy labels. Basic only exposes document, headless, renderBlock and renderText in 0.1.1. Version 0.2.0 also accepts [cancelView](stream.md#keep-reading-after-cancel).
 
 - **headless** defaults to false. Set it to true to remove the wrapper and built-in copy controls. **copy** defaults to off. See [copy options](copy.md).
 
@@ -59,6 +59,7 @@ export interface StepOptions {
 }
 
 export interface MarkflowProps {
+  cancelView?: 'source' | 'markdown'
   steps?: false | StepOptions
   codeHeader?: boolean | ((language: string, block: Block) => ReactNode)
   copy?: boolean | CopyOptions
@@ -81,7 +82,7 @@ export function Markflow(props: MarkflowProps): ReactElement
 import type { ReactElement } from 'react'
 import type { MarkflowProps } from './index.js'
 
-export type BasicProps = Pick<MarkflowProps, 'document' | 'headless' | 'renderBlock' | 'renderText'>
+export type BasicProps = Pick<MarkflowProps, 'document' | 'headless' | 'cancelView' | 'renderBlock' | 'renderText'>
 export function Markflow(props: BasicProps): ReactElement
 ~~~~
 

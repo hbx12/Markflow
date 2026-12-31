@@ -2,7 +2,7 @@
   "name": "@markflowjs/data",
   "description": "Validate, sort and project typed rows and calculate exact ratios for interactive reports in JavaScript and TypeScript.",
   "keywords": ["data-tables", "reporting", "typescript", "javascript", "sorting", "ratios"],
-  "version": "0.1.1",
+  "version": "0.2.0",
   "license": "Apache-2.0",
   "publishConfig": { "access": "public" },
   "homepage": "https://github.com/hbx12/Markflow/blob/main/reference/data.md",
@@ -14,11 +14,23 @@
   "bugs": { "url": "https://github.com/hbx12/Markflow/issues" },
   "type": "module",
   "exports": {
+    "./layouts": { "types": "./layouts.d.ts", "import": "./layouts.js" },
+    "./plots": { "types": "./plots.d.ts", "import": "./plots.js" },
+    "./math": { "types": "./math.d.ts", "import": "./math.js" },
+    "./polynomial": { "types": "./polynomial.d.ts", "import": "./polynomial.js" },
+    "./charts": { "types": "./charts.d.ts", "import": "./charts.js" },
+    "./tables": { "types": "./tables.d.ts", "import": "./tables.js" },
     ".": {
       "types": "./index.d.ts",
       "import": "./index.js"
     }
   },
-  "files": ["LICENSE", "NOTICE", "index.js", "index.d.ts"],
+  "files": [
+    "layouts.js", "layouts.d.ts",
+    "plots.js", "plots.d.ts",
+    "math.js", "math.d.ts",
+    "polynomial.js", "polynomial.d.ts",
+    "charts.js", "charts.d.ts",
+    "tables.js", "tables.d.ts","LICENSE", "NOTICE", "index.js", "index.d.ts"],
   "scripts": { "test": "node --test" }
 }

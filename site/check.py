@@ -51,8 +51,9 @@ def journey(browser, base):
             .map(e=>getComputedStyle(e).color))])""")
 
     if "--experiments" in sys.argv:
-        from check_experiments import experiments
+        from check_experiments import experiments,mobile_resources
         experiments(page, base)
+        mobile_resources(browser,base)
         assert not errors, errors
         page.close()
         return

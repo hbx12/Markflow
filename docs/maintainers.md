@@ -1,6 +1,6 @@
 # Maintainer checklist
 
-Version 0.1.0 is published on npm. The three Trusted Publisher connections are saved and await validation on the first approved OIDC publication. The 0.1.1 candidate is not on npm. Each transition below needs an explicit owner decision. A passing check grants no publishing authority.
+Version 0.1.1 is published on npm. This source targets 0.2.0. Each transition below needs an explicit owner decision. A passing check grants no publishing authority.
 
 ## Before opening the repository
 
@@ -20,7 +20,7 @@ After public launch, review [GitHub branch protection](https://docs.github.com/e
 
 ## Package release
 
-Review the [published 0.1.0 manifests and release gates](first-release.md) before changing any package. The [post-bootstrap workflow](../.github/workflows/publish.yml) requires [separate activation and approval](first-release.md#later-trusted-publishing).
+Review the [published 0.1.0 manifests and release gates](first-release.md) before changing any package. The [post-bootstrap workflow](../.github/workflows/publish.yml) requires [protected environment approval](first-release.md#later-trusted-publishing).
 
 1. Verify publishing rights in the approved `@markflowjs` npm organization, availability of each name, access, billing and maintainer 2FA. Review a coordinated SemVer version, compatibility notes, migration and rollback. The three candidate packages are publishable. Keep the site private and never publish from the working directory.
 2. Check versions, React's exact Core peer, local examples, locks, reference and snapshot assertions together. Check that only approved distribution packages target public access. Verify the repository URL and package directories, exports, types, optional peers, licenses and absence of local dependency paths in distribution metadata.

@@ -1,6 +1,6 @@
 # Core API
 
-Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
 Use `@markflowjs/core` for GFM by default. Import `@markflowjs/core/commonmark` for the same three operations restricted to CommonMark. Neither path requires React.
 
@@ -64,6 +64,11 @@ export type Document = Revision & Readonly<{
 export function createDocument(revision: Revision & { dialect?: Dialect }): Document
 export function applyInput(document: Document, input: Input): Document
 export function parseDocument(source: string, options?: Partial<Revision> & { dialect?: Dialect }): Document
+export function assistantSnapshot(document: Document, generation: number, message: {
+  id: string
+  role: string
+  parts: readonly { type: string; text?: unknown }[]
+}): Document
 ~~~~
 
 ## CommonMark declarations

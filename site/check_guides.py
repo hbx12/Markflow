@@ -146,4 +146,4 @@ def guides(page, base, output=None):
     page.locator(".tools button").last.click()
     expect(page.locator("html")).to_have_attribute("dir","ltr")
     page.set_viewport_size({"width":1360,"height":800})
-    print("24 guides × 2 locales, navigation, search, clipboard and live examples passed")
+    print("27 guides × 2 locales, navigation, search, clipboard and live examples passed")

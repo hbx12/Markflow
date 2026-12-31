@@ -1,6 +1,6 @@
 # Security
 
-Markflow 0.1.1 · Source snapshot · npm examples pinned to 0.1.0 · [Reference](index.md)
+Markflow 0.2.0 · Source · compatibility starters use 0.1.1 · [Reference](index.md)
 
 Treat generated text, URLs, tool output and restored data as untrusted until validated for their intended use. Parsing does not confer authorization.
 

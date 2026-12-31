@@ -157,8 +157,8 @@ export function Stream({ t, compare, reduced, theme }) {
       <Replay explore={!compare && selected===3} key={selected} text={samples[selected][2]} {...{t,compare,reduced,theme}}/>
     </Suspense>
     <p className="note">{compare
-      ? t('Markflow 0.1.1 + Shiki 4.8.2 · Streamdown 2.8.4 (streaming, default controls) + @streamdown/code 2.0.2. Same Markdown, up to 9 code points every 115 ms. Sample data only. This compares rendering, not speed.',
-      'Markflow 0.1.1 مع Shiki 4.8.2 مقابل Streamdown 2.8.4 بوضع البث وأدواته الافتراضية مع @streamdown/code 2.0.2. النص نفسه بدفعات حتى 9 نقاط ترميز كل 115 مللي ثانية. البيانات تجريبية والمقارنة للعرض فقط.')
+      ? t('Markflow 0.2.0 + Shiki 4.8.2 · Streamdown 2.8.4 (streaming, default controls) + @streamdown/code 2.0.2. Same Markdown, up to 9 code points every 115 ms. Sample data only. This compares rendering, not speed.',
+      'Markflow 0.2.0 مع Shiki 4.8.2 مقابل Streamdown 2.8.4 بوضع البث وأدواته الافتراضية مع @streamdown/code 2.0.2. النص نفسه بدفعات حتى 9 نقاط ترميز كل 115 مللي ثانية. البيانات تجريبية والمقارنة للعرض فقط.')
       : exploreHint(t,selected)} <a href={'#docs/'+['stream','highlight','styles','diagram'][selected]}>{t('View guide','افتح الدليل')} ↗</a></p>
   </>
 }

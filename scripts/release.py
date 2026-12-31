@@ -104,10 +104,12 @@ def prefix(version, hashes, records):
     return count
 
 
-def registry(version, hashes):
+def registry(version, hashes, deadline=None):
     records = {}
     for name in PACKAGES:
-        with urlopen(REGISTRY + "@markflowjs%2f" + name, timeout=20) as response:
+        timeout = 20 if deadline is None else min(20, deadline - time.monotonic())
+        require(timeout > 0, "Registry verification timed out. Stop and inspect.")
+        with urlopen(REGISTRY + "@markflowjs%2f" + name, timeout=timeout) as response:
             records[name] = json.load(response)
     return prefix(version, hashes, records)
 
@@ -144,13 +146,20 @@ def main():
                         "--access=public", "--tag=latest", "--ignore-scripts", "--provenance",
                         "--fetch-retries=0"], check=True,
                        env={key: val for key, val in os.environ.items() if key != "GH_TOKEN"})
-        # Poll reads only. Never repeat an uncertain write.
-        for attempt in range(7):
-            observed = registry(version, hashes)
-            if observed == index + 1:
-                break
-            require(observed == index and attempt < 6, "Registry verification pending. Stop and inspect.")
-            time.sleep(10)
+        wait_for_visibility(index, version, hashes)
+
+
+def wait_for_visibility(index, version, hashes):
+    """Retry only a still-unchanged prefix. Reserve four minutes of the job for other work."""
+    deadline = time.monotonic() + 160
+    for attempt in range(16):
+        observed = registry(version, hashes, deadline)
+        if observed == index + 1:
+            return
+        require(observed == index, "Registry drift after publish")
+        remaining = deadline - time.monotonic()
+        require(attempt < 15 and remaining > 10, "Registry verification pending. Stop and inspect.")
+        time.sleep(10)
 
 
 if __name__ == "__main__":

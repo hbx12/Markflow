@@ -1,5 +1,7 @@
 # Troubleshooting
 
+[Render formatted Markdown without React](#docs/dom) with 0.2.0.
+
 Reproduce a problem with a short synthetic message and the exact event sequence. Avoid sharing real prompts, credentials or private IDs.
 
 ## Why is the page blank? {#install}

@@ -1,13 +1,26 @@
+import { tablePage } from '@markflowjs/data/tables'
 import React, { useState } from 'react'
 import { createDocument } from '@markflowjs/core'
 import { createInspector } from '@markflowjs/core/inspector'
 import { Markflow } from '@markflowjs/react'
 import { createExtensions } from '@markflowjs/react/extensions'
 import { MessageView, ArchivedMessage, snapshotMessage } from '@markflowjs/react/message'
-import { createDataset, sortRows, ratioOfSums, projectRows } from '@markflowjs/data'
+import { createDataset, ratioOfSums, projectRows } from '@markflowjs/data'
 import { Copy } from './ui.jsx'
 
+const WindowTable = React.lazy(()=>import("./WindowTable.jsx"))
+const LayoutLab = React.lazy(()=>import("./LayoutLab.jsx").catch(()=>({default:({t})=><p role="status">{t("D3 unavailable","تعذر تحميل D3")}</p>})))
+const PlotLab = React.lazy(()=>import("./PlotLab.jsx").catch(()=>({default:({t})=><p role="status">{t("Plotly unavailable","تعذر تحميل Plotly")}</p>})))
+const Explorer = React.lazy(()=>import('./ChartExplorer.jsx'))
+const Chart = React.lazy(()=>import("./ReportChart.jsx").catch(()=>({default:()=>null})))
+const kinds = ['column','bar','line','step','area','scatter','pie','donut','funnel','radial','treemap']
+
 export function Report({text,t}) {
+  const [windowed,toggleWindow] = useState(false)
+  const [layouts,showLayouts] = useState(false)
+  const [plots,load] = useState(false)
+  const [explore,open] = useState(false)
+  const [kind, choose] = useState('')
   const [filter, select] = useState('')
   const [descending, sort] = useState(true)
   let dataset
@@ -22,7 +35,7 @@ export function Report({text,t}) {
     return <p role="alert">{t('Use up to 30 rows, unique text IDs and nonnegative integer amounts and orders.',
       'استخدم حتى ٣٠ صفًا بمعرّفات نصية فريدة ومبالغ وأعداد طلبات صحيحة غير سالبة.')}</p>
   }
-  const rows = sortRows(dataset.rows.filter(r=>!filter || r.id===filter),'amount',descending)
+  const {rows} = tablePage(dataset,{selected:filter?[filter]:undefined,sort:'amount',descending})
   const result = ratioOfSums(rows,'amount','orders')
   const max = Math.max(1,...rows.map(r=>r.amount))
   const report = projectRows(dataset,{fields:['id','amount','orders'],rowIds:rows.map(r=>r.id)})
@@ -34,6 +47,23 @@ export function Report({text,t}) {
       </select>
       <button onClick={()=>sort(!descending)}>{t('Amount','المبلغ')} {descending?'↓':'↑'}</button>
     </div>
+    <label>{t('Amount chart','رسم المبالغ')}
+      <select aria-label={t('Chart type','نوع الرسم')} value={kind} onChange={e=>choose(e.target.value)}>
+        <option value="">{t('Table only','الجدول فقط')}</option>
+        {kinds.map((key,i)=><option key={key} value={key}>{t(key,
+          ['أعمدة','أشرطة','خط','درجات','مساحة','نقاط','دائرة','حلقة','قمع','شعاعي','خريطة شجرية'][i])}</option>)}
+      </select>
+    </label>
+    {kind && <React.Suspense fallback={null}><Chart rows={report} kind={kind} t={t}/></React.Suspense>}
+    <button type="button" aria-expanded={explore} onClick={()=>open(!explore)}>
+      {t('Chart datasets','بيانات الرسوم')}</button>
+    {explore && <React.Suspense fallback={null}><Explorer t={t}/></React.Suspense>}
+    <button type="button" aria-expanded={plots} onClick={()=>load(!plots)}>{t("Scientific plots","رسوم علمية")} · Plotly</button>
+    {plots && <React.Suspense fallback={null}><PlotLab t={t}/></React.Suspense>}
+    <button type="button" aria-expanded={layouts} onClick={()=>showLayouts(!layouts)}>{t("Layouts","تخطيطات")} · D3</button>
+    {layouts && <React.Suspense fallback={null}><LayoutLab t={t}/></React.Suspense>}
+    <button type="button" aria-expanded={windowed} onClick={()=>toggleWindow(!windowed)}>{t("Virtual table","جدول افتراضي")}</button>
+    {windowed && <React.Suspense fallback={null}><WindowTable t={t}/></React.Suspense>}
     <div className="xp-metric">
       <small>{t('Average per order','متوسط الطلب')}</small>
       <output>{result.status==='ready'?result.decimal:result.status==='zero-denominator'
@@ -61,10 +91,20 @@ const registries = [base,compact,createExtensions()]
 
 export function Registry({doc,t}) {
   const [mode, change] = useState(0)
+  const [history, replay] = useState(false)
+  const registry=registries[mode]
+  const locale=t('en','ar')
+  const scope=React.useMemo(()=>registry.scope({
+    allow:registry.capabilities.map(item=>item.id),history,locale,dir:locale==='ar'?'rtl':'ltr',
+    aliases:mode===2?{}:{'trip:plane':['plane','طائرة']}
+  }),[registry,history,locale,mode])
   return <>
     <div className="xp-controls">{[t('Original','الأصل'),t('Replace','استبدال'),t('Disable','تعطيل')].map((label,i)=>
       <button key={i} aria-pressed={mode===i} onClick={()=>change(i)}>{label}</button>)}</div>
-    <Markflow steps={{locale:t('en','ar')}} document={doc} {...registries[mode].props}/>
+    <p dir="ltr">{registries[mode].capabilities.map(item=>item.id+" v"+item.version).join(" · ")}</p>
+    <label><input type="checkbox" checked={history} onChange={e=>replay(e.target.checked)}/>
+      {t('Read-only history','سجل للقراءة فقط')}</label>
+    <Markflow steps={{locale}} document={doc} {...scope.props}/>
     <p className="note">{t('Only gates like B4 pass. Unrecognized cards remain code.','تُقبل بوابات مثل B4 فقط. تبقى البطاقة غير المعروفة كودًا.')}</p>
   </>
 }
