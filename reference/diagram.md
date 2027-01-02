@@ -1,8 +1,9 @@
 # Icons & diagrams
 
-Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
+Markflow · npm 0.2.0 · source 0.3.0 · TypeScript and runnable examples · [Reference](index.md)
 
 The full renderer recognizes icons in prose and validated diagram fences. Use `@markflowjs/core/semantic` to inspect the same data outside React.
+[Browse the icon library](icons.md) · optional React entry in 0.3.0.
 
 ## iconParts
 

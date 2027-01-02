@@ -105,7 +105,7 @@ def guides(page, base, output=None):
             assert page.locator(".outline a").count()==path.read_text().count("\n## "),path
             assert '{{sample:' not in page.locator("article").inner_text()
             for link in page.locator("article a").evaluate_all("els=>els.map(e=>e.href)"):
-                assert link.startswith(base+"#") or link in {
+                assert link == base+"lucide-license.txt" or link.startswith(base+"#") or link in {
                     "https://developercertificate.org/", "https://www.apache.org/licenses/LICENSE-2.0"}, link
             if lang=="en" and path.stem not in ("chat","start"):
                 for snippet in page.locator(".snippet").all():
@@ -120,6 +120,33 @@ def guides(page, base, output=None):
                 text = page.evaluate("navigator.clipboard.readText()")
                 assert text.startswith("# "+title("vanilla")) and "target.replaceChildren" in text
                 expect(page.locator(".guide-paths [aria-current]")).to_have_text("Vanilla JS / TS")
+            if path.stem=="icons":
+                expect(page.locator(".glyph-grid button")).to_have_count(24)
+                field = page.locator(".glyph-search input")
+                field.fill("كاميرا" if lang=="ar" else "camera")
+                page.locator(".glyph-grid button").filter(has_text="camera").first.press("Enter")
+                expect(page.locator(".glyph-canvas svg")).to_be_visible()
+                page.locator(".glyph-options button").nth(2).press("Enter")
+                expect(page.locator(".glyph-canvas svg")).to_have_css("width","64px")
+                page.locator(".glyph-options button").last.press("Enter")
+                expect(page.locator(".glyph-options button").last).to_have_attribute("aria-pressed","true")
+                page.locator(".glyph-mode button").last.press("Enter")
+                expect(page.locator(".glyph-mode [role=status]")).to_have_text("تم النسخ" if lang=="ar" else "Copied")
+                token = page.evaluate("navigator.clipboard.readText()")
+                assert token == (":icon[camera, كاميرا]:" if lang=="ar" else ":icon[camera, camera]:")
+                if output:
+                    (output/"icon-token.txt").write_text(token,encoding="utf8")
+                page.locator(".glyph-mode button").nth(1).click()
+                expect(page.locator(".glyphs figure svg")).to_have_count(2)
+                page.locator(".glyph-mode button").nth(2).click()
+                expect(page.locator(".glyph-source")).to_contain_text("createIconRenderer([Camera])")
+                field.fill("no-match-8124")
+                expect(page.locator(".glyph-grid button")).to_have_count(0)
+                field.fill("")
+                page.locator(".glyph-search select").select_option("0")
+                page.locator(".glyph-pager button").last.press("Enter")
+                expect(page.locator(".glyph-pager span")).to_contain_text("25–")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if path.stem=="diagram":
                 expect(page.locator(".live-doc figure")).to_be_visible()
             if path.stem=="formats":
@@ -147,4 +174,4 @@ def guides(page, base, output=None):
     page.locator(".tools button").last.click()
     expect(page.locator("html")).to_have_attribute("dir","ltr")
     page.set_viewport_size({"width":1360,"height":800})
-    print("27 guides × 2 locales, navigation, search, clipboard and live examples passed")
+    print("28 guides × 2 locales, navigation, search, clipboard and live examples passed")

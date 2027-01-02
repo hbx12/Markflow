@@ -1,6 +1,6 @@
 # Formatted DOM without React
 
-Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
+Markflow · npm 0.2.0 · source 0.3.0 · TypeScript and runnable examples · [Reference](index.md)
 
 Mount formatted Markdown into an HTML element with `@markflowjs/core/dom`. No React, JSX or stylesheet is required. Compare [Vanilla](vanilla.md) and [Vue and Svelte](hosts.md) for host-controlled text rendering.
 

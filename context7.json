@@ -3,7 +3,7 @@
   "url": "https://context7.com/hbx12/markflow",
   "public_key": "pk_OiqIii15EXuMvZwI5AxaM",
   "projectTitle": "Markflow",
-  "description": "Markflow 0.2.0 for streaming Markdown, framework-independent Core, optional DOM rendering, Data and React. Includes npm setup, TypeScript and RTL examples.",
+  "description": "Markflow 0.2.0 for streaming Markdown, framework-independent Core, optional DOM rendering, Data and React. Includes npm setup, TypeScript and RTL examples. Optional React icons require 0.3.0 source.",
   "folders": [
     "reference"
   ],
@@ -29,6 +29,7 @@
     "package-lock.json"
   ],
   "rules": [
+    "Use @markflowjs/react/icons only with matching 0.3.0 source archives. Import named glyphs selected by the host. Never inject SVG from messages.",
     "Use @markflowjs/core@0.2.0, @markflowjs/data@0.2.0 and @markflowjs/react@0.2.0 as needed. The React renderer requires its exact Core peer and React ^18.3.1 or ^19.0.0.",
     "Use the documented package entry points. For formatted browser output without React use @markflowjs/core/dom. Vue and Svelte examples mount into host-owned containers. SDK adapters project data for display only.",
     "Preserve source and RTL direction. Keep rendering and styling host-configurable. Load @markflowjs/react/math and @markflowjs/react/mermaid only with trusted host-supplied engines. Preserve the source on failure.",

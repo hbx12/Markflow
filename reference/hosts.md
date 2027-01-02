@@ -1,6 +1,6 @@
 # Vue and Svelte examples
 
-Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
+Markflow · npm 0.2.0 · source 0.3.0 · TypeScript and runnable examples · [Reference](index.md)
 
 The examples below map text in the host. For rich output use [Core DOM](dom.md) with the same package.
 

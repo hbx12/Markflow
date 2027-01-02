@@ -1,6 +1,6 @@
 # React API
 
-Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
+Markflow · npm 0.2.0 · source 0.3.0 · TypeScript and runnable examples · [Reference](index.md)
 
 Import `Markflow` from `@markflowjs/react`. It takes a required Document and returns a React element. Use React `^18.3.1 || ^19.0.0` with the matching Core peer. A raw Markdown string must go through [parseDocument](core.md#parsedocument) first.
 

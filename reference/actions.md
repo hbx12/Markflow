@@ -1,6 +1,6 @@
 # Host actions
 
-Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
+Markflow · npm 0.2.0 · source 0.3.0 · TypeScript and runnable examples · [Reference](index.md)
 
 An action is a decision by the host. Markdown can describe a booking but cannot confirm it. Even a fenced action request stays text or code.
 

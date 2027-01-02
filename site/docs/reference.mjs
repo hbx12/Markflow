@@ -26,8 +26,8 @@ for (const guides of Object.values(source.pages)) {
 }
 const files = new Map()
 const heading = label => label.toLowerCase().replace(/[^a-z0-9 -]/g, '').replaceAll(' ', '-')
-const version = '0.2.0'
-const stamp = 'Markflow ' + version + ' · npm · TypeScript and runnable examples'
+const version = '0.3.0'
+const stamp = 'Markflow · npm 0.2.0 · source ' + version + ' · TypeScript and runnable examples'
 const code = text => '`' + text + '`'
 const link = page => '[' + page.title + '](' + page.slug + '.md)'
 
@@ -79,9 +79,17 @@ for (const name of ['core','data','react']) {
     const symbols = [...types.matchAll(/^export (function|type|interface) (\w+)/gm)]
     const names = kind => [...new Set(symbols.filter(m=>(m[1]==='function')===kind).map(m=>m[2]))].sort()
     const runtime = Object.keys(await import(specifier)).sort()
-    assert.deepEqual(runtime,names(true),specifier)
+    const glyphs = []
+    if (key === 'react/icons') {
+      for (const file of ['glyphs.js','glyphs.d.ts']) {
+        assert.equal(read(new URL(file,pkg)), read(new URL(file,installed)), file)
+      }
+      for (const [,symbol] of read(new URL('glyphs.d.ts',pkg)).matchAll(/^export const (\w+): IconGlyph$/gm)) glyphs.push(symbol)
+      assert.equal(glyphs.length,1456)
+    }
+    assert.deepEqual(runtime,[...names(true),...glyphs].sort(),specifier)
     count += runtime.length
-    inventory.push('- '+code(specifier)+' · '+link(owners[0])+' · '+runtime.map(code).join(', ')+
+    inventory.push('- '+code(specifier)+' · '+link(owners[0])+' · '+names(true).map(code).join(', ') + (glyphs.length ? ' and '+glyphs.length+' named glyphs' : '')+
       (names(false).length?' · Types '+names(false).map(code).join(', '):''))
   }
 }
@@ -95,7 +103,7 @@ const index = [
   '- Who controls presentation? [Host CSS](styles.md) and [React callbacks](react.md) control output. Check [copy](copy.md), [Shiki](highlight.md) and the [step player](diagram.md) separately.',
   '- Who can act? Only the [host](actions.md). Check [validated extensions](extensions.md) and [display-only history](messages.md) before connecting untrusted input.',
   '- Is the denominator zero? Check [Data](data.md) status before reading a decimal. Expect 75.00 for 300 divided by 4.',
-  '## 0.2.0 imports', '[0.2.0 setup and feature map](preview.md). Use the 0.2.0 declarations and match the Core peer exactly.', inventory.join('\n')
+  '## Source imports', '[0.2.0 setup and feature map](preview.md). Match the Core peer exactly. [Optional icons](icons.md) require 0.3.0 source.', inventory.join('\n')
 ]
 source.groups.forEach(([title],i)=>index.push('## '+title,pages.filter(p=>p.group===i).map(p=>'- '+link(p)).join('\n')))
 files.set('index.md',index.join('\n\n')+'\n')

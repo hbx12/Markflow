@@ -1,6 +1,6 @@
 # Copy controls
 
-Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
+Markflow · npm 0.2.0 · source 0.3.0 · TypeScript and runnable examples · [Reference](index.md)
 
 Copy is opt-in. Pass the boolean prop `copy` to Markflow for both code and tables, or configure each kind. The host still owns whole-message copy.
 

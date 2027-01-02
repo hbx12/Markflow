@@ -3,10 +3,16 @@
 Install in your application:
 
 ```sh
-npm install --save-exact @markflowjs/data@0.2.0
+npm install @markflowjs/data
 ```
 
-If your registry does not yet list 0.2.0, [pack the matching source](https://github.com/hbx12/Markflow/blob/main/reference/preview.md) or stay on 0.1.1 with its bundled declarations. Keep all installed Markflow packages at the same version.
+Alternatively, run npm through npx. Markflow has no CLI.
+
+```sh
+npx npm@latest install @markflowjs/data
+```
+
+[Upgrade an existing app](https://hbx12.github.io/Markflow/#docs/start/upgrade).
 
 Try report.mjs with the tables, charts, plots and polynomial entries. Rendering engines remain optional host dependencies.
 

@@ -1,6 +1,6 @@
 # Streaming
 
-Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
+Markflow · npm 0.2.0 · source 0.3.0 · TypeScript and runnable examples · [Reference](index.md)
 
 Feed one ordered sequence into each message generation. Use the latest returned document for every operation.
 

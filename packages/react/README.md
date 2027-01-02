@@ -3,14 +3,33 @@
 Install in your application with React 18.3.1 or 19:
 
 ```sh
-npm install --save-exact @markflowjs/core@0.2.0 @markflowjs/react@0.2.0
+npm install @markflowjs/core @markflowjs/react
 ```
 
-If your registry does not yet list 0.2.0, [pack the matching source](https://github.com/hbx12/Markflow/blob/main/reference/preview.md) or stay on 0.1.1 with its bundled declarations. Keep all installed Markflow packages at the same version.
+Alternatively, run npm through npx. Markflow has no CLI.
+
+```sh
+npx npm@latest install @markflowjs/core @markflowjs/react
+```
+
+[Upgrade an existing app](https://hbx12.github.io/Markflow/#docs/start/upgrade).
+
+## Optional icons
+
+```jsx
+import { Camera, createIconRenderer } from '@markflowjs/react/icons'
+
+const renderIcon = createIconRenderer([Camera])
+// Pass renderIcon={renderIcon} to Markflow. Use :icon[camera, Photo]: or "icon":"camera" on a diagram node.
+```
+
+[Browse the collection](https://hbx12.github.io/Markflow/#docs/icons). Keep the bundled LUCIDE-LICENSE (Lucide ISC and Feather MIT) with redistributed graphics.
+
+## Rendering
 
 Try Preview.jsx with @markflowjs/react/technical, /math and /mermaid. Supply trusted engines and retain source on failed loads. Use cancelView="markdown" to keep reading on cancellation.
 
-Use React ^18.3.1 or ^19 with Core exactly 0.2.0. Import the optional stylesheet once in the host.
+Use React ^18.3.1 or ^19 with Core exactly 0.3.0. Import the optional stylesheet once in the host.
 
 ```jsx
 import React from 'react'

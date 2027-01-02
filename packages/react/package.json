@@ -2,7 +2,7 @@
   "name": "@markflowjs/react",
   "description": "Render streaming Markdown in React with RTL text, copy controls, step diagrams and optional Shiki syntax highlighting.",
   "keywords": ["react", "markdown", "streaming", "ai-chat", "gfm", "rtl", "syntax-highlighting", "shiki", "typescript"],
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "Apache-2.0",
   "publishConfig": { "access": "public" },
   "homepage": "https://github.com/hbx12/Markflow/blob/main/reference/react.md",
@@ -14,6 +14,7 @@
   "bugs": { "url": "https://github.com/hbx12/Markflow/issues" },
   "type": "module",
   "exports": {
+    "./icons": { "types": "./icons.d.ts", "import": "./icons.js" },
     "./mermaid": { "types": "./mermaid.d.ts", "import": "./mermaid.js" },
     "./math": { "types": "./math.d.ts", "import": "./math.js" },
     "./technical": { "types": "./technical.d.ts", "import": "./technical.js" },
@@ -40,6 +41,7 @@
     "./theme.css": "./theme.css"
   },
   "files": [
+    "icons.js", "icons.d.ts", "glyphs.js", "glyphs.d.ts", "LUCIDE-LICENSE",
     "mermaid.js", "mermaid.d.ts",
     "math.js", "math.d.ts",
     "technical.js", "technical.d.ts",
@@ -71,7 +73,7 @@
   },
   "peerDependencies": {
     "shiki": "^4.8.2",
-    "@markflowjs/core": "0.2.0",
+    "@markflowjs/core": "0.3.0",
     "react": "^18.3.1 || ^19.0.0"
   },
   "devDependencies": {

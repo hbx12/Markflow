@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- React adds [named icon imports](reference/icons.md) for prose and diagram nodes. Only the gallery loads the whole collection. Built-in graphics and text fallbacks stay unchanged.
+- Match React's Core peer exactly at 0.3.0. Core and Data are coordinated version bumps with refreshed installation instructions.
+
 ## 0.2.0
 
 [GitHub release](https://github.com/hbx12/Markflow/releases/tag/v0.2.0) · [Upgrade and rollback](reference/preview.md#upgrade-and-rollback)
