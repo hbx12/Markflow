@@ -1,6 +1,6 @@
 # Using Markflow 0.2.0
 
-Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
+Markflow · npm 0.2.0 · source 0.3.0 · TypeScript and runnable examples · [Reference](index.md)
 
 For a first render choose [React](start.md) or [Core DOM](dom.md). For the full set of examples, create the standalone app below.
 

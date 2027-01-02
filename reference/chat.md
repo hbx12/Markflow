@@ -1,6 +1,6 @@
 # Build a mini chat
 
-Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
+Markflow · npm 0.2.0 · source 0.3.0 · TypeScript and runnable examples · [Reference](index.md)
 
 Use the [starter app](start.md). This exercise simulates an assistant locally with a fixed flight reply. No inference runs and the question stays in your browser.
 

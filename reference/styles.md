@@ -1,6 +1,6 @@
 # Renderer & Headless
 
-Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
+Markflow · npm 0.2.0 · source 0.3.0 · TypeScript and runnable examples · [Reference](index.md)
 
 Choose the layer you want to own. The same document can be rendered with default styles or with your own components.
 

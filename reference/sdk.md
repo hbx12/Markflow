@@ -1,6 +1,6 @@
 # AI SDK
 
-Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
+Markflow · npm 0.2.0 · source 0.3.0 · TypeScript and runnable examples · [Reference](index.md)
 
 [Try the 0.2.0 readers and replay](readers.md) for ordered text, tool and source parts. This page starts with the published 0.2.0 text path.
 

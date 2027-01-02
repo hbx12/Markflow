@@ -31,7 +31,7 @@ def package(name, archives):
     meta = json.loads((folder / "package.json").read_text(), object_pairs_hook=unique_keys)
     assert len(set(meta["files"])) == len(meta["files"])
     assert meta["name"] == "@markflowjs/" + name
-    assert "private" not in meta and meta["version"] == "0.2.0"
+    assert "private" not in meta and meta["version"] == "0.3.0"
     assert meta["publishConfig"] == {"access": "public"}
     assert meta["homepage"] == f"https://github.com/hbx12/Markflow/blob/main/reference/{name}.md"
     assert meta["license"] == "Apache-2.0"
@@ -40,11 +40,14 @@ def package(name, archives):
     for field in ("dependencies", "peerDependencies", "optionalDependencies"):
         assert not any(v.startswith(("file:", "link:", "workspace:")) for v in meta.get(field, {}).values())
     if name == "react":
-        assert meta["peerDependencies"]["@markflowjs/core"] == "0.2.0"
+        assert meta["peerDependencies"]["@markflowjs/core"] == "0.3.0"
         assert meta["peerDependencies"]["react"] == "^18.3.1 || ^19.0.0"
         assert meta["peerDependenciesMeta"]["shiki"]["optional"] is True
 
     expected = {"package.json", "README.md", "NOTICE", "LICENSE"}
+    if name == "react":
+        expected.add("LUCIDE-LICENSE")
+        assert (folder / "LUCIDE-LICENSE").read_bytes() == (SITE / "public/lucide-license.txt").read_bytes()
     for path in meta["files"]:
         if path == "src":
             expected.update("src/" + p.name for p in (folder / path).glob("*.js"))
@@ -60,8 +63,13 @@ def package(name, archives):
                                  str(archives), *option, capture=True))
         paths = {f["path"] for f in result["files"]}
         assert paths == expected, paths ^ expected
-    with tarfile.open(archives / f"markflowjs-{name}-0.2.0.tgz") as tar:
+    with tarfile.open(archives / f"markflowjs-{name}-0.3.0.tgz") as tar:
         assert sorted(tar.getnames()) == sorted("package/" + p for p in expected)
+        readme = tar.extractfile("package/README.md").read().decode()
+        names = "@markflowjs/core @markflowjs/react" if name == "react" else "@markflowjs/" + name
+        assert readme.split("```sh\n", 1)[1].splitlines()[0] == "npm install " + names
+        assert "npx npm@latest install " + names in readme and "#docs/start/upgrade" in readme
+        assert "--save-exact" not in readme and "0.1.1" not in readme
         for member in tar:
             assert member.isfile()
             path = member.name.removeprefix("package/")

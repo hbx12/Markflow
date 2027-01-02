@@ -1,6 +1,7 @@
 # Icons & diagrams
 
 The full renderer recognizes icons in prose and validated diagram fences. Use `@markflowjs/core/semantic` to inspect the same data outside React.
+[Browse the icon library](#docs/icons) · optional React entry in 0.3.0.
 
 ## iconParts {#icons}
 

@@ -3,10 +3,16 @@
 Install in your application:
 
 ```sh
-npm install --save-exact @markflowjs/core@0.2.0
+npm install @markflowjs/core
 ```
 
-If your registry does not yet list 0.2.0, [pack the matching source](https://github.com/hbx12/Markflow/blob/main/reference/preview.md) or stay on 0.1.1 with its bundled declarations. Keep all installed Markflow packages at the same version.
+Alternatively, run npm through npx. Markflow has no CLI.
+
+```sh
+npx npm@latest install @markflowjs/core
+```
+
+[Upgrade an existing app](https://hbx12.github.io/Markflow/#docs/start/upgrade).
 
 Keep the active generation separate from archived messages. React reading mode uses the cancelled tree without changing document.source.
 

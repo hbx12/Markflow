@@ -53,6 +53,8 @@ The examples use synthetic replies and need no model account.
 
 ## What you can build
 
+[Icon library for 0.3.0 source](reference/icons.md) · Choose from 1,456 optional Lucide glyphs for inline text and diagram nodes. The five built-ins need no extra import. The npm 0.2.0 starter below supports built-ins only.
+
 | Capability | How it works |
 | --- | --- |
 | **Streaming chat** | [Typed events](reference/stream.md) append deltas or replace cumulative snapshots. Finish or cancel a generation, start a fresh one to retry, and [replay saved replies](reference/chat.md). Inspect transitions with the [optional inspector](reference/inspector.md). |

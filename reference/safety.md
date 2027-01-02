@@ -1,6 +1,6 @@
 # Security
 
-Markflow 0.2.0 · npm · TypeScript and runnable examples · [Reference](index.md)
+Markflow · npm 0.2.0 · source 0.3.0 · TypeScript and runnable examples · [Reference](index.md)
 
 Treat generated text, URLs, tool output and restored data as untrusted until validated for their intended use. Parsing does not confer authorization.
 

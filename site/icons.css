@@ -1,0 +1,44 @@
+.glyphs { margin-block:20px 36px; font:14px/1.5 system-ui,sans-serif; container-type:inline-size }
+.glyphs :is(.glyph-detail,.glyph-options,.glyph-options>div,.glyph-mode,.glyph-search,.glyph-search label,.glyph-pager) { display:flex; align-items:center }
+.glyph-detail { background:var(--panel); border:1px solid var(--border); border-radius:14px 14px 0 0; overflow:hidden }
+.glyph-canvas {
+  display:grid; place-items:center; width:32%; min-height:140px; align-self:stretch;
+  background:radial-gradient(var(--border) 1px,transparent 1.3px) center/13px 13px;
+  border-inline-end:1px solid var(--border)
+}
+.glyphs .glyph-canvas .markflow p { color:var(--ink); font-size:var(--size); line-height:1; margin:0 }
+.glyph-canvas svg { display:block }
+.glyph-adjust { flex:1; min-width:0; padding:16px 22px }
+.glyph-adjust strong { font:600 19px/1.4 var(--mono); display:block; text-align:match-parent }
+.glyph-options { flex-wrap:wrap; gap:8px 20px; margin-top:12px }
+.glyphs button { color:var(--muted); font:inherit }
+.glyphs button[aria-pressed=true] { background:var(--soft); color:var(--fg); box-shadow:inset 0 0 0 1px var(--border) }
+.glyph-options i { width:16px; height:16px; border-radius:50% }
+.glyph-mode { padding:6px; border-inline:1px solid var(--border); position:relative }
+.glyph-mode button:last-of-type { margin-inline-start:auto; color:var(--accent) }
+.glyph-source { background:var(--panel); border:1px solid var(--border); border-radius:0 0 14px 14px; padding:14px; white-space:pre-wrap; font:14px/1.6 var(--mono); overflow-wrap:anywhere; max-height:165px; overflow:auto }
+.glyphs .glyph-search { gap:10px; margin-block:24px 14px }
+.glyph-search label,.glyph-search select { border:1px solid var(--border); padding:0 12px; height:44px; border-radius:9px; color:var(--fg); background:var(--panel); font:inherit }
+.glyph-search label { flex:1; min-width:0; gap:8px }
+.glyph-search input { width:100%; min-width:0; padding:4px }
+.glyph-search svg { flex-shrink:0; color:var(--muted) }
+.glyph-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px }
+.glyph-grid button { flex-direction:column; font:23px var(--mono); border:1px solid var(--border); color:var(--fg); padding:14px 4px; min-height:80px; min-width:0 }
+.glyph-grid span { font:11px/1.3 var(--mono); max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--muted) }
+.glyph-grid button:is([aria-pressed=true],:hover) { border-color:var(--accent); color:var(--accent); background:color-mix(in srgb,var(--accent) 6%,var(--bg)) }
+.glyph-pager { justify-content:space-between; margin-block:10px; font-size:13px }
+.glyph-pager button:disabled { opacity:.55; cursor:default }
+.glyphs small { color:var(--muted) }
+.glyphs small a { text-decoration:underline }
+@container (max-width:630px) {
+  .glyph-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
+@container (max-width:510px) {
+  .glyph-adjust { padding:12px }
+  .glyph-adjust strong { font-size:16px }
+  .glyph-search { flex-wrap:wrap }
+  .glyph-search label { flex-basis:100% }
+  .glyph-search select { width:100% }
+  .glyph-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .glyph-mode button { padding-inline:7px }
+}

@@ -95,6 +95,13 @@ def playground(page, base):
     status = page.locator(".status")
     mark = page.locator(".output").first
     source = "## Gate ✈️\n\nمرحبا **B4**\n\n~~~js\nconst gate = 'B4'\n~~~"
+    editor.fill(":icon[camera, كاميرا]:")
+    expect(mark.locator("bdi")).to_have_text("كاميرا")
+    assert not page.evaluate("performance.getEntriesByType('resource').some(r=>r.name.includes('/iconSet-'))")
+    page.get_by_label("Icon library",exact=True).check()
+    expect(mark.get_by_role("img",name="كاميرا")).to_be_visible()
+    page.get_by_label("Icon library",exact=True).uncheck()
+    expect(mark.locator("bdi")).to_have_text("كاميرا")
     live_code(page, editor, mark)
     reply="مرحبا **B4**\n\n- item\n\n~~~js\n"+"let count = 1;\n"*20
     editor.fill(reply)

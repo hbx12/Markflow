@@ -38,7 +38,7 @@ def install(tmp, script):
         for name in ("core", "data", "react"):
             spec = f"@markflowjs/{name}@0.2.0"
             if spec in text:
-                archive = f"markflowjs-{name}-0.2.0.tgz"
+                archive = f"markflowjs-{name}-0.3.0.tgz"
                 shutil.copyfile(Path(sys.argv[2]) / archive, tmp / archive)
                 text = text.replace(spec, f'"$TMPDIR/{archive}"')
         source = tmp / script
@@ -55,7 +55,7 @@ def install(tmp, script):
     assert {key.split("/")[-1] for key in tree if key.startswith("node_modules/@markflowjs/")} == expected
     for name in expected:
         entry = tree["node_modules/@markflowjs/" + name]
-        assert entry["version"] == "0.2.0" and not entry.get("link")
+        assert entry["version"] == ("0.3.0" if len(sys.argv) > 2 else "0.2.0") and not entry.get("link")
         if len(sys.argv) == 2:
             assert entry["resolved"].startswith("https://registry.npmjs.org/@markflowjs/")
     return app
@@ -75,7 +75,7 @@ def setup(tmp):
         path = app / "node_modules/@markflowjs" / package
         assert path.is_dir() and path.resolve() == path
         if len(sys.argv) > 2:
-            archive = Path(sys.argv[2]) / f"markflowjs-{package}-0.2.0.tgz"
+            archive = Path(sys.argv[2]) / f"markflowjs-{package}-0.3.0.tgz"
             assert integrity(app, package) == "sha512-" + base64.b64encode(
                 hashlib.sha512(archive.read_bytes()).digest()).decode()
     subprocess.run(["npm", "ls", "@markflowjs/core", "--all"], cwd=app, check=True)
@@ -161,6 +161,12 @@ def journey(page, base):
     click("Confirm")
     click("Retry")
     expect(page.locator("output")).to_have_text("done")
+    if len(sys.argv) > 2:
+        page.goto(base+"icons.html")
+        expect(page.locator("figure svg")).to_have_count(2)
+        expect(page.get_by_role("img",name="كاميرا")).to_be_visible()
+        expect(page.locator("#selected")).to_contain_text("Fallback")
+        expect(page.locator("#selected svg")).to_have_count(1)
 
 
 def react_pages(app):
@@ -362,7 +368,7 @@ def verify_host(app, host):
             yield from installed(child)
     assert not {"react", "react-dom", "@markflowjs/react"}.intersection(installed(tree))
     for package in ("core", "data"):
-        assert tree["dependencies"]["@markflowjs/" + package]["version"] == "0.2.0"
+        assert tree["dependencies"]["@markflowjs/" + package]["version"] == ("0.3.0" if len(sys.argv) > 2 else "0.2.0")
         assert not (app / "node_modules/@markflowjs" / package).is_symlink()
     def check(page, base):
         check_vanilla(page, base)
@@ -411,6 +417,9 @@ with tempfile.TemporaryDirectory() as folder:
     os.environ.update(TMPDIR=folder, npm_config_prefer_offline="true", npm_config_ignore_scripts="true",
                       npm_config_fund="false", npm_config_audit="false", npm_config_loglevel="error")
     app = setup(Path(folder))
+    if len(sys.argv) > 2:
+        from check_icons import check_icons
+        check_icons(app, copies)
     react_pages(app)
     test_browser(app, journey)
     print("Passed first render, chat lifecycle, history, recovery and six component examples.")

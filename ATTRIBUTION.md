@@ -1,6 +1,6 @@
 # Third-party credits
 
-Markflow uses the MIT-licensed mdast and micromark ecosystem for parsing and React for rendering. The library archives reference dependencies rather than bundling their code. The optional Shiki adapter uses a peer dependency.
+Markflow uses the MIT-licensed mdast and micromark ecosystem for parsing and React for rendering. These runtimes remain external dependencies. The optional Shiki adapter uses a peer dependency.
 
 The site uses Streamdown and @streamdown/code (Vercel, Apache-2.0), Shiki (Pine Wu and Anthony Fu, MIT) and Tailwind CSS (MIT). Vite generates THIRD_PARTY_LICENSES.md in the site build. Preserve the inventory and applicable license and notice files when distributing built assets. Review individual grammar and theme credits as well. Dependencies retain their own terms.
 
@@ -14,3 +14,5 @@ The optional calculator uses mathjs 15.1.1. Distribute the [math notices](site/p
 The scientific gallery loads Plotly.js 3.3.1 on demand. Distribute its [MIT notice](site/public/plotly-license.txt) with the site.
 
 Optional SVG layouts use D3 7.9.0 and d3-hexbin 0.2.2. Include the [layout notices](site/public/layout-notices.txt) when redistributing the site.
+
+The React archive includes selected geometry from [Lucide](https://github.com/lucide-icons/lucide) via lucide-static 1.98.0. Keep both the ISC and Feather MIT notices in [LUCIDE-LICENSE](packages/react/LUCIDE-LICENSE) and the [site copy](site/public/lucide-license.txt). Reproduce the converted glyphs with `npm pack lucide-static@1.98.0` followed by `python scripts/icons.py lucide-static-1.98.0.tgz`. The script checks the archive digest, selects canonical node names by the bilingual term list, excludes the built-ins and numbered variants, and accepts only fixed geometric primitives.

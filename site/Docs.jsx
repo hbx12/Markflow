@@ -7,6 +7,7 @@ import { highlights } from './highlight.js'
 import { Icon, Copy } from './ui.jsx'
 import './docs.css'
 
+const IconGallery = React.lazy(()=>import('./IconGallery.jsx'))
 const url = (slug, section) => '#docs/'+slug+(section ? '/'+section : '')
 
 function Directory({ pages, active, t }) {
@@ -114,7 +115,12 @@ export default function Docs({ t, lang, theme, slug, section }) {
   },[page,section])
   function render(block, view) {
     if (block.kind==='heading') {
-      if (block.data.depth===1) return <h1 id="guide-title" tabIndex={-1}>{page.title}</h1>
+      if (block.data.depth===1) return <>
+        <h1 id="guide-title" tabIndex={-1}>{page.title}</h1>
+        {page.slug==='icons' && <React.Suspense fallback={<p role="status">{t('Loading icons…','تحميل الأيقونات…')}</p>}>
+          <IconGallery t={t} lang={lang}/>
+        </React.Suspense>}
+      </>
       const entry = page.sections[headings.indexOf(block)]
       return <h2 id={'topic-'+entry.id} tabIndex={-1}>
         <a href={url(page.slug,entry.id)}>{entry.label}<span aria-hidden="true"> #</span></a>
@@ -141,7 +147,7 @@ export default function Docs({ t, lang, theme, slug, section }) {
     <Contents key={"outline-"+page.slug} {...{page,section:current,t}}/>
     <article key={page.slug}>
       <div className="guide-meta">
-        <span>{t(en,ar)} <bdi dir="ltr">npm 0.2.0</bdi></span>
+        <span>{t(en,ar)} <bdi dir="ltr">{page.slug==='icons' ? t('0.3.0 source','مصدر 0.3.0') : 'npm 0.2.0'}</bdi></span>
         <Copy value={page.markdown+'\n'} t={t} label={t('Copy Markdown','نسخ Markdown')}/>
       </div>
       {['overview','start','vanilla','hosts','dom'].includes(page.slug) &&
@@ -152,7 +158,7 @@ export default function Docs({ t, lang, theme, slug, section }) {
               {['React','Vanilla JS / TS','Vue / Svelte','DOM · 0.2'][i]}
             </a>)}
         </div>}
-      {!['preview','data','overview','compatibility'].includes(page.slug) && <a className="preview-path" href="#docs/preview">{t('0.2.0 setup & examples','تثبيت 0.2.0 والأمثلة')} ↗</a>}
+      {!['icons','preview','data','overview','compatibility'].includes(page.slug) && <a className="preview-path" href="#docs/preview">{t('0.2.0 setup & examples','تثبيت 0.2.0 والأمثلة')} ↗</a>}
       <Markflow document={doc} renderBlock={render}/>
       <a className="edit-link" href={experiment?'#experiments/'+experiment:'#experiments'}><Icon name="pulse"/>{experiment?t('Try this feature','جرّب هذه الميزة'):t('Try live experiments','جرّب الأمثلة الحية')} ↗</a>
       <div className="neighbors">

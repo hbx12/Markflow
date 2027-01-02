@@ -1,6 +1,6 @@
 # Markflow developer reference
 
-Markflow 0.2.0 · npm · TypeScript and runnable examples
+Markflow · npm 0.2.0 · source 0.3.0 · TypeScript and runnable examples
 
 Generated from the bilingual site catalog. Check that answers from Context7 library /hbx12/markflow match the installed version. For the React starter visit https://hbx12.github.io/Markflow/#docs/start.
 
@@ -16,9 +16,9 @@ Generated from the bilingual site catalog. Check that answers from Context7 libr
 
 - Is the denominator zero? Check [Data](data.md) status before reading a decimal. Expect 75.00 for 300 divided by 4.
 
-## 0.2.0 imports
+## Source imports
 
-[0.2.0 setup and feature map](preview.md). Use the 0.2.0 declarations and match the Core peer exactly.
+[0.2.0 setup and feature map](preview.md). Match the Core peer exactly. [Optional icons](icons.md) require 0.3.0 source.
 
 - `@markflowjs/core` · [Core API](core.md) · `applyInput`, `assistantSnapshot`, `createDocument`, `parseDocument` · Types `Block`, `Dialect`, `Document`, `Input`, `Revision`, `Span`
 - `@markflowjs/core/adapters` · [Display adapters and replay](readers.md) · `assistantParts`, `openText`, `runView`, `textCard`, `textSurface` · Types `DisplayMessage`, `DisplayPart`, `RunView`
@@ -37,6 +37,7 @@ Generated from the bilingual site catalog. Check that answers from Context7 libr
 - `@markflowjs/react/basic` · [React API](react.md) · `Markflow` · Types `BasicProps`
 - `@markflowjs/react/extensions` · [Extension registry](extensions.md) · `createExtensions`, `iconAliases` · Types `ExtensionContext`, `Extensions`
 - `@markflowjs/react/highlight` · [Code colors](highlight.md) · `createHighlight`
+- `@markflowjs/react/icons` · [Icon library](icons.md) · `createIconRenderer` and 1456 named glyphs · Types `IconGlyph`
 - `@markflowjs/react/math` · [Icons & diagrams](diagram.md) · `FormulaEditor`, `MathView`
 - `@markflowjs/react/mermaid` · [Icons & diagrams](diagram.md) · `MermaidView`
 - `@markflowjs/react/message` · [Sources & history](messages.md) · `ArchivedMessage`, `MessageView`, `snapshotMessage` · Types `Channels`, `Message`, `MessageSnapshot`, `Source`, `ToolResult`
@@ -62,6 +63,7 @@ Generated from the bilingual site catalog. Check that answers from Context7 libr
 - [Copy controls](copy.md)
 - [Code colors](highlight.md)
 - [Renderer & Headless](styles.md)
+- [Icon library](icons.md)
 - [Icons & diagrams](diagram.md)
 
 ## Host integration
